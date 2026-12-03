@@ -596,38 +596,62 @@ $('exportXlsx').onclick=()=>{
      setStatus(data.length?'Carteira sincronizada com o Supabase':'Banco conectado',data.length?(when?'Última atualização: '+when:'Dados carregados.'):'A carteira na nuvem está vazia. Entre como administrador e importe a planilha ou recupere os dados locais.');
    } else {
      data=[]; metas=[];
+     // Se a linha singleton ainda não existe, tenta recuperar um backup local do administrador.
+     if(isAdmin && localStorage.getItem('centralGestaoObrasRD_reset_v1')!=='1'){
+       try{
+         const raw=localStorage.getItem('centralGestaoObrasRD_cloud_backup_v1')||localStorage.getItem('centralGestaoObrasRD_v2');
+         const local=raw?JSON.parse(raw):null;
+         const localData=Array.isArray(local)?local:(Array.isArray(local?.data)?local.data:[]);
+         if(localData.length){
+           data=localData;
+           if(local && !Array.isArray(local) && Array.isArray(local.metas)) metas=local.metas;
+           if(typeof refreshFilters==='function') refreshFilters();
+           if(typeof updateServiceCounts==='function') updateServiceCounts();
+           if(typeof render==='function') render();
+           setStatus('Backup local recuperado','Tentando criar a carteira compartilhada no Supabase...');
+           const recovered=await persistLocal();
+           if(recovered) return;
+           setStatus('Backup local recuperado, mas não sincronizado','Verifique as políticas RLS de INSERT/UPDATE no SQL fornecido. Não feche esta página antes de exportar um backup.');
+           return;
+         }
+       }catch(recoveryError){ console.warn('Não foi possível recuperar o backup local:',recoveryError); }
+     }
      if(typeof render==='function') render();
-     setStatus('Banco conectado','A carteira está vazia. Importe a planilha usando a conta administradora.');
+     setStatus('Registro da carteira não encontrado','A tabela está acessível, mas falta a linha id=1. Entre como administrador e aplique o SQL de configuração antes de importar.');
    }
  };
- // Persistência na nuvem: cria a linha singleton se ainda não existir e atualiza se já existir.
- // A confirmação só é exibida depois que o Supabase retorna a linha gravada.
+ // Persistência segura: serializa as gravações e cria/atualiza a linha singleton id=1.
+ // A política RLS precisa permitir SELECT público e INSERT/UPDATE somente para o UID administrador.
  persistLocal = function(){
    if(!isAdmin){ setStatus('Modo consulta','Somente o administrador pode salvar alterações.'); return Promise.resolve(false); }
-   const payload={data,metas};
-   // Cópia de segurança local; o indicador de sucesso na nuvem só aparece após confirmação do Supabase.
-   try{
-     localStorage.setItem('centralGestaoObrasRD_v2',JSON.stringify(data));
-     localStorage.setItem('centralGestaoObrasRD_cloud_backup_v1',JSON.stringify(payload));
-   }catch(localError){ console.warn('Backup local indisponível:',localError); }
+   // Proteção contra apagar acidentalmente uma carteira preenchida por uma tela que carregou vazia.
+   const explicitReset=localStorage.getItem('centralGestaoObrasRD_reset_v1')==='1';
+   if(data.length===0 && !explicitReset){
+     setStatus('Salvamento bloqueado','A carteira está vazia. Para evitar apagar os dados da nuvem, recarregue os dados antes de salvar ou use Zerar carteira.');
+     return Promise.resolve(false);
+   }
    saveQueue=saveQueue.then(async()=>{
-     // A linha id=1 é criada pelo SQL de implantação. UPDATE é compatível com a política RLS
-     // existente (que concede UPDATE ao proprietário), ao contrário de upsert, que também exige INSERT.
+     // Captura o estado no momento em que esta gravação entra na fila.
+     const payload={data:JSON.parse(JSON.stringify(data)),metas:JSON.parse(JSON.stringify(metas||[]))};
+     try{
+       localStorage.setItem('centralGestaoObrasRD_v2',JSON.stringify(payload.data));
+       localStorage.setItem('centralGestaoObrasRD_cloud_backup_v1',JSON.stringify(payload));
+     }catch(localError){ console.warn('Backup local indisponível:',localError); }
+     const row={id:1,payload,updated_at:new Date().toISOString(),updated_by:ADMIN_UID};
      const {data:saved,error}=await client.from('carteira_state')
-       .update({payload,updated_at:new Date().toISOString(),updated_by:ADMIN_UID})
-       .eq('id',1)
+       .upsert(row,{onConflict:'id'})
        .select('id,updated_at')
-       .maybeSingle();
+       .single();
      if(error) throw error;
-     if(!saved || Number(saved.id)!==1) throw new Error('O Supabase não atualizou a linha id=1. Confirme se a tabela carteira_state foi criada e se a política UPDATE do administrador está ativa.');
+     if(!saved || Number(saved.id)!==1) throw new Error('O Supabase não confirmou a gravação da carteira_state (id=1). Confira as políticas RLS de INSERT e UPDATE indicadas no arquivo SQL.');
      const info=document.getElementById('saveInfo');
      if(info) info.textContent='Salvo no Supabase às '+new Date(saved.updated_at||Date.now()).toLocaleTimeString('pt-BR');
      setStatus('Alterações salvas e compartilhadas','Gravação confirmada pelo Supabase. Os demais usuários receberão os dados.');
      return true;
    }).catch(err=>{
      console.error('Falha ao salvar carteira:',err);
-     setStatus('Erro ao salvar no Supabase',err.message||'Verifique a conexão e as permissões UPDATE da tabela carteira_state.');
-     alert('A cópia local foi preservada, mas o Supabase não confirmou a gravação: '+(err.message||err));
+     setStatus('Erro ao salvar no Supabase',err.message||'Verifique a conexão e as permissões da tabela carteira_state.');
+     alert('O Supabase não confirmou a gravação. A cópia local foi preservada quando possível. Detalhe: '+(err.message||err));
      return false;
    });
    return saveQueue;
