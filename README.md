@@ -1,5 +1,4 @@
-[index (1).html](https://github.com/user-attachments/files/35773300/index.1.html)
-
+[index (2).html](https://github.com/user-attachments/files/35773491/index.2.html)
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
@@ -560,6 +559,17 @@ $('exportXlsx').onclick=()=>{
  };
  ['click','change','input','keydown','focusin'].forEach(type=>document.addEventListener(type,deny,true));
  const LOCAL_BACKUP_KEY = 'centralGestaoObrasRD_v2';
+ // Mantém a área principal visível quando os projetos vêm do Supabase/backup,
+ // sem exigir uma nova importação de Excel a cada atualização da página.
+ const updateDataVisibility = () => {
+   const hasData=Array.isArray(data) && data.length>0;
+   const emptyPanel=document.getElementById('noData');
+   const appPanel=document.getElementById('app');
+   if(emptyPanel) emptyPanel.style.display=hasData?'none':'block';
+   if(appPanel) appPanel.style.display=hasData?'block':'none';
+   const updated=document.getElementById('updated');
+   if(updated && hasData) updated.textContent='Carteira carregada · '+data.length+' projetos';
+ };
  const restoreLocalBackup = () => {
    try {
      const raw=localStorage.getItem(LOCAL_BACKUP_KEY);
@@ -568,6 +578,7 @@ $('exportXlsx').onclick=()=>{
      if(!backup || !Array.isArray(backup.data)) return false;
      data=backup.data;
      metas=Array.isArray(backup.metas)?backup.metas:[];
+     updateDataVisibility();
      if(typeof refreshFilters==='function') refreshFilters();
      if(typeof updateServiceCounts==='function') updateServiceCounts();
      if(typeof render==='function') render();
@@ -586,6 +597,7 @@ $('exportXlsx').onclick=()=>{
      data=Array.isArray(payload.data)?payload.data:[];
      metas=Array.isArray(payload.metas)?payload.metas:[];
      saveLocalBackup();
+     updateDataVisibility();
      if(typeof refreshFilters==='function') refreshFilters();
      if(typeof updateServiceCounts==='function') updateServiceCounts();
      if(typeof render==='function') render();
@@ -596,6 +608,7 @@ $('exportXlsx').onclick=()=>{
      if(isAdmin) await persistLocal();
    } else {
      data=[]; metas=[];
+     updateDataVisibility();
      if(typeof render==='function') render();
      setStatus('Banco conectado','A carteira está vazia. Importe a planilha usando a conta administradora.');
    }
