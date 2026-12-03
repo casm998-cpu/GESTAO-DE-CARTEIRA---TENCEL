@@ -1,4 +1,6 @@
-[index (1).html](https://github.com/user-attachments/files/35819908/index.1.html)[Uploading index (1).html…]<!doctype html>
+[index (1).html](https://github.com/user-attachments/files/35820037/index.1.html)
+
+<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -733,5 +735,4 @@ body:not(.admin-mode) .projects-table td.actions { display:none; }
 .projects-table .column-filters select[multiple]{width:100%;min-width:0;box-sizing:border-box;height:30px;padding:4px 3px;font-size:10px;background:#fff;border:1px solid #cfd8e3;border-radius:5px;cursor:pointer}
 .projects-table .column-filters select[multiple]:focus{height:auto;min-height:110px;position:relative;z-index:20}
 .projects-table .column-filters .date-filter select[multiple]:focus{min-height:110px}
-</style>()
-
+</style>
