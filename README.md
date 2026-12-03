@@ -1,5 +1,4 @@
-[index_corrigido.html](https://github.com/user-attachments/files/35822155/index_corrigido.html)
-<!doctype html>
+[index (3).html](https://github.com/user-attachments/files/35838435/index.3.html)[Uploa<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -74,7 +73,7 @@ td.actions{position:sticky;right:0;background:#fff}
 @media(max-width:650px){.brand-lockup{align-items:flex-start;gap:11px}.brand-logo{width:118px;max-height:48px}.brand-lockup h1{font-size:19px}}
 
 /* Alinhamento final das tabelas e filtros independentes */
-.projects-table{min-width:2100px;table-layout:fixed}.projects-table th,.projects-table td{box-sizing:border-box;padding:10px 8px;vertical-align:middle}.projects-table th{white-space:normal;line-height:1.25;text-align:center}.projects-table td{white-space:normal}.projects-table .editcell{box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:34px;padding:6px 7px}.projects-table textarea.editcell{height:54px;min-height:54px;resize:vertical;white-space:normal}.projects-table .obs-edit{min-width:190px}.projects-table td.computed{text-align:center;white-space:nowrap}.projects-table td.actions{text-align:center;white-space:nowrap}.finance-table{min-width:760px}.finance-table th,.finance-table td{text-align:right;vertical-align:middle;padding:11px 14px}.finance-table th:first-child,.finance-table td:first-child,.finance-table th:nth-child(2),.finance-table td:nth-child(2){text-align:left}.finance-table input.money-input{box-sizing:border-box;width:170px;min-width:150px;text-align:right}.final-table input.money-input{box-sizing:border-box;width:155px;min-width:135px;text-align:right}#finance-cycle-filter,#finalizing-cycle-filter{min-width:190px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.projects-table{min-width:2100px;table-layout:fixed}.projects-table th,.projects-table td{box-sizing:border-box;padding:10px 8px;vertical-align:middle}.projects-table th{white-space:normal;line-height:1.25;text-align:center}.projects-table td{white-space:normal}.projects-table .editcell{box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:34px;padding:6px 7px}.projects-table textarea.editcell{height:54px;min-height:54px;resize:vertical;white-space:normal}.projects-table .obs-edit{min-width:190px}.table-observation,.cycle-issue{box-sizing:border-box;width:100%;min-width:190px;min-height:52px;padding:7px;border:1px solid var(--line);border-radius:6px;font:inherit;resize:vertical;background:#fff;color:inherit}.projects-table td.computed{text-align:center;white-space:nowrap}.projects-table td.actions{text-align:center;white-space:nowrap}.finance-table{min-width:760px}.finance-table th,.finance-table td{text-align:right;vertical-align:middle;padding:11px 14px}.finance-table th:first-child,.finance-table td:first-child,.finance-table th:nth-child(2),.finance-table td:nth-child(2){text-align:left}.finance-table input.money-input{box-sizing:border-box;width:170px;min-width:150px;text-align:right}.final-table input.money-input{box-sizing:border-box;width:155px;min-width:135px;text-align:right}#finance-cycle-filter,#finalizing-cycle-filter{min-width:190px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff}
 
 /* Ajustes finais solicitados: Referência mais ampla e PI compacto */
 .projects-table th:nth-child(5),.projects-table td:nth-child(5){width:270px!important;min-width:270px!important;max-width:270px!important}
@@ -175,8 +174,8 @@ td.actions{position:sticky;right:0;background:#fff}
 </div>
 <div class="panel tablepanel">
  <div class="tabletop"><h3>Projetos por ciclo</h3><div><label for="finalizing-cycle-filter">FILTRAR ESTA ABA POR CICLO</label><select id="finalizing-cycle-filter"><option value="">Todos os ciclos</option></select></div><span class="small muted" id="finalizing-count">0 projetos</span></div>
- <div class="editbar"><span class="hint">Edite o valor do As Built diretamente na última coluna. Os totais são recalculados automaticamente.</span><button class="secondary rowbtn" id="saveFinalizing">Salvar valores</button><button class="ghost rowbtn" id="exportFinalizing">Exportar esta aba para Excel</button></div>
- <div class="tablewrap"><table class="final-table"><thead><tr><th>PROJETOS</th><th>STATUS</th><th>TIPO</th><th>CICLO</th><th>DATA DE CONCLUSÃO</th><th>VALOR ORÇ.</th><th>VALOR AS BUILT</th></tr></thead><tbody id="finalizingTable"></tbody><tfoot><tr><td id="ft-total-projects">Total: 0</td><td>—</td><td>—</td><td>—</td><td>—</td><td id="ft-budget">R$ 0,00</td><td id="ft-asbuilt">R$ 0,00</td></tr></tfoot></table></div>
+ <div class="editbar"><span class="hint">Edite o As Built e registre o imprevisto quando o projeto não for finalizado dentro do ciclo.</span><button class="secondary rowbtn" id="saveFinalizing">Salvar valores</button><button class="ghost rowbtn" id="exportFinalizing">Exportar esta aba para Excel</button></div>
+ <div class="tablewrap"><table class="final-table"><thead><tr><th>PROJETOS</th><th>STATUS</th><th>TIPO</th><th>CICLO</th><th>DATA DE CONCLUSÃO</th><th>VALOR ORÇ.</th><th>VALOR AS BUILT</th><th>IMPREVISTO / MOTIVO DA NÃO FINALIZAÇÃO</th></tr></thead><tbody id="finalizingTable"></tbody><tfoot><tr><td id="ft-total-projects">Total: 0</td><td>—</td><td>—</td><td>—</td><td>—</td><td id="ft-budget">R$ 0,00</td><td id="ft-asbuilt">R$ 0,00</td><td>—</td></tr></tfoot></table></div>
 </div>
 </section>
 <section class="page" id="page-targets">
@@ -211,7 +210,7 @@ td.actions{position:sticky;right:0;background:#fff}
  <div class="bulkbox"><div><strong>Cadastro massivo</strong><div class="small muted">Importe Excel ou CSV com vários projetos de uma só vez. A carteira selecionada define o tipo de todos os registros importados.</div></div><input id="bulkFile" type="file" accept=".xlsx,.xls,.csv"><button id="bulkImport" class="secondary">Importar projetos em lote</button><button id="downloadTemplate" class="ghost">Baixar modelo Excel</button></div>
  <div id="bulkInfo" class="small muted" style="margin-top:8px"></div>
 </div>
-<div class="tablewrap"><table class="projects-table"><thead><tr><th>PROJETO</th><th>TIPO DE SERVIÇO</th><th>STATUS SGO</th><th>PROJ</th><th>REFERÊNCIA</th><th>CIDADE</th><th>PI</th><th>TIPO DE PROJETO</th><th>DATA REGULATÓRIA</th><th>DIAS RESTANTES</th><th>PRAZO</th><th>ANO</th><th>DATA DE CONCLUSÃO</th><th>CICLO</th><th>FOTOS ANEXADAS?</th><th>SITUAÇÃO</th><th>OBSERVAÇÃO</th><th>AÇÃO</th></tr>
+<div class="tablewrap"><table class="projects-table"><thead><tr><th>PROJETO</th><th>TIPO DE SERVIÇO</th><th>STATUS SGO</th><th>PROJ</th><th>REFERÊNCIA</th><th>CIDADE</th><th>PI</th><th>TIPO DE PROJETO</th><th>DATA REGULATÓRIA</th><th>DIAS RESTANTES</th><th>PRAZO</th><th>ANO</th><th>DATA DE CONCLUSÃO</th><th>CICLO</th><th>FOTOS ANEXADAS?</th><th>SITUAÇÃO</th><th>OBSERVAÇÃO</th></tr>
 <tr class="column-filters">
 <th><select multiple size="1" data-col-filter="project" title="Selecione uma ou mais opções"></select></th>
 <th><select multiple size="1" data-col-filter="type" title="Selecione uma ou mais opções"></select></th>
@@ -228,7 +227,7 @@ td.actions{position:sticky;right:0;background:#fff}
 <th><div class="date-filter"><select multiple size="1" data-col-filter="doneDate" title="Selecione uma ou mais datas"></select><select data-date-sort="doneDate"><option value="">Ordenar data</option><option value="asc">Mais antigo → mais novo</option><option value="desc">Mais novo → mais antigo</option></select></div></th>
 <th><select multiple size="1" data-col-filter="cycle" title="Selecione uma ou mais opções"></select></th>
 <th><select multiple size="1" data-col-filter="photos" title="Selecione uma ou mais opções"></select></th>
-<th><select multiple size="1" data-col-filter="status" title="Selecione uma ou mais opções"></select></th><th></th><th></th></tr></thead><tbody id="alltable"></tbody></table></div></div>
+<th><select multiple size="1" data-col-filter="status" title="Selecione uma ou mais opções"></select></th><th></th></tr></thead><tbody id="alltable"></tbody></table></div></div>
 </section>
 <section class="page" id="page-finance">
  <div class="kpis">
@@ -267,6 +266,7 @@ function moneySourceValue(row,kind){
  return key===undefined?'':row[key];
 }
 function str(v){if(v===null||v===undefined)return '';if(v instanceof Date&&!isNaN(v))return v.toLocaleDateString('pt-BR');if(typeof v==='number'&&v>20000&&v<80000)return new Date(Math.round((v-25569)*86400000)).toLocaleDateString('pt-BR');return String(v).trim()}
+function normalizeEmptyDates(rows){(rows||[]).forEach(r=>{if(!str(get(r,'reg')))setField(r,'reg','-');if(!str(get(r,'doneDate')))setField(r,'doneDate','-')});return rows}
 function dateVal(v){if(v instanceof Date&&!isNaN(v))return new Date(v.getFullYear(),v.getMonth(),v.getDate());if(typeof v==='number'&&v>20000&&v<80000)return new Date(Math.round((v-25569)*86400000));let s=String(v??'').trim();if(!s||s==='-')return null;let iso=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(iso)return new Date(+iso[1],+iso[2]-1,+iso[3]);let m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return new Date(+m[3],+m[2]-1,+m[1]);let d=new Date(s);return isNaN(d)?null:new Date(d.getFullYear(),d.getMonth(),d.getDate())}
 function daysTo(r){let d=dateVal(get(r,'reg'));if(!d)return null;return Math.ceil((d-new Date(new Date().setHours(0,0,0,0)))/86400000)}
 function daysRemainingFormula(r){const n=daysTo(r);return n===null?'':n}
@@ -293,7 +293,7 @@ function fill(id,vals,all){let el=$(id),old=el.value;el.innerHTML=`<option value
 function filtered(){let q=norm($('q').value),doneDate=$('f-doneDate').value;return data.filter(r=>(!$('f-type').value||((str(get(r,'type'))||'Não classificado')===$('f-type').value))&&(!q||['project','city','obs','statusSGO','projectType'].some(k=>norm(str(get(r,k))).includes(q)))&&(!$('f-city').value||str(get(r,'city'))===$('f-city').value)&&(!$('f-status').value||str(get(r,'status'))===$('f-status').value)&&(!$('f-statusSGO').value||str(get(r,'statusSGO'))===$('f-statusSGO').value)&&(!doneDate||isoDate(get(r,'doneDate'))===doneDate)&&(!$('f-projectType').value||str(get(r,'projectType'))===$('f-projectType').value)&&(!$('f-pi').value||str(get(r,'pi'))===$('f-pi').value)&&(!$('f-reference').value||str(get(r,'reference'))===$('f-reference').value)&&(!$('f-cycle').value||str(get(r,'cycle'))===$('f-cycle').value)&&(!$('f-photos').value||norm(str(get(r,'photos')))===$('f-photos').value))}
 function group(rows,k){let m={};rows.forEach(r=>{let x=str(get(r,k))||'Não informado';m[x]=(m[x]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
 function chart(id,type,entries,horizontal=false){if(chartRefs[id])chartRefs[id].destroy();let el=$(id);if(!el)return;chartRefs[id]=new Chart(el,{type,data:{labels:entries.map(x=>x[0]),datasets:[{label:'Projetos',data:entries.map(x=>x[1]),backgroundColor:['#2563a6','#2c9caa','#d39a37','#7d79b7','#ca6d62','#4d9b70','#8192a5','#bd83a7','#8da94a','#a88762','#4f7599','#b7a24a'],borderWidth:0,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:horizontal?'y':'x',plugins:{legend:{display:type==='doughnut',position:'bottom'}},scales:type==='doughnut'?{}:{x:{ticks:{autoSkip:true,maxRotation:0}},y:{beginAtZero:true,ticks:{precision:0}}}}})}
-function table(id,rows,keys){$(id).innerHTML=rows.length?rows.slice(0,1500).map(r=>'<tr>'+keys.map(k=>{let v=str(get(r,k));if(k==='status')v=tag(v);else if(k==='reg'||k==='doneDate'){const d=dateVal(get(r,k));v=d?d.toLocaleDateString('pt-BR'):'—';}else v=esc(v)||'—';return `<td class="${k==='obs'?'obs':''}">${v}</td>`}).join('')+'</tr>').join(''):'<tr><td colspan="'+keys.length+'" class="empty">Nenhum registro encontrado.</td></tr>'}
+function table(id,rows,keys){$(id).innerHTML=rows.length?rows.slice(0,1500).map(r=>'<tr>'+keys.map(k=>{let v=str(get(r,k));if(k==='status')v=tag(v);else if(k==='reg'||k==='doneDate'){const d=dateVal(get(r,k));v=d?d.toLocaleDateString('pt-BR'):'-';}else v=esc(v)||'—';if(k==='obs'){const idx=data.indexOf(r);return `<td class="obs"><textarea class="table-observation" data-table-obs="${idx}" rows="2" aria-label="Editar observação">${esc(str(get(r,'obs')))}</textarea></td>`}return `<td class="${k==='obs'?'obs':''}">${v}</td>`}).join('')+'</tr>').join(''):'<tr><td colspan="'+keys.length+'" class="empty">Nenhum registro encontrado.</td></tr>'}
 function set(id,v){$(id).textContent=v}
 function render(){updateServiceCounts();populateIndependentCycleFilters();let d=filtered(),n=d.length,executed=d.filter(done),canceled=d.filter(cancel),open=d.filter(isOpen),photos=d.filter(r=>norm(str(get(r,'photos')))==='SIM');
 set('k-total',n);set('k-done',executed.length);set('k-done-pct',(n?Math.round(executed.length/n*100):0)+'% da carteira');set('k-open',open.length);set('k-cancel',canceled.length);set('k-photos',(n?Math.round(photos.length/n*100):0)+'%');
@@ -309,7 +309,7 @@ let program=d.filter(r=>['VIABILIZADO','FINALIZAR','REPROGRAMAR','SUSPENSO','EM 
 let withObs=open.filter(r=>str(get(r,'obs'))&&str(get(r,'obs'))!=='-'),noObs=open.length-withObs.length;[['b-withobs',withObs.length],['b-noobs',noObs],['b-suspended',d.filter(r=>norm(str(get(r,'status')))==='SUSPENSO').length],['b-viability',d.filter(r=>norm(str(get(r,'status')))==='EM VIABILIDADE').length],['b-reprogram',reprog.length],['b-nophoto',d.filter(r=>norm(str(get(r,'photos')))!=='SIM').length]].forEach(x=>set(x[0],x[1]));
 let reasons={};withObs.forEach(r=>{let s=str(get(r,'obs')).replace(/\s+/g,' ');let label=s.length>58?s.slice(0,58)+'…':s;reasons[label]=(reasons[label]||0)+1});chart('c-reasons','bar',Object.entries(reasons).sort((a,b)=>b[1]-a[1]).slice(0,10),true);chart('c-pendingpi','bar',group(open,'pi'));set('pendingcount',open.length+' projetos');table('pendingtable',open,['project','city','pi','status','deadline','photos','obs']);
 let noncancel=d.filter(r=>!cancel(r)),execPhoto=executed.filter(r=>norm(str(get(r,'photos')))==='SIM'),noDate=executed.filter(r=>!dateVal(get(r,'doneDate')));[['e-done',executed.length],['e-open',open.length],['e-photo',(executed.length?Math.round(execPhoto.length/executed.length*100):0)+'%'],['e-nodate',noDate.length],['e-cancel',canceled.length],['e-rate',(noncancel.length?Math.round(executed.length/noncancel.length*100):0)+'%']].forEach(x=>set(x[0],x[1]));
-chart('c-execpi','bar',group(executed,'pi'));chart('c-execcycle','bar',group(executed,'cycle'));set('execcount',executed.length+' projetos');table('exectable',executed,['project','city','pi','doneDate','cycle','photos','obs']);
+const executionStatuses=new Set(['EM VIABILIDADE','PEND PROGRAMACAO','FINALIZAR','PROGRAMACAO PARCIAL']);const executionRows=d.filter(r=>executionStatuses.has(norm(str(get(r,'status')))));chart('c-execpi','bar',group(executionRows,'pi'));chart('c-execcycle','bar',group(executionRows,'cycle'));set('execcount',executionRows.length+' projetos');table('exectable',executionRows,['project','city','pi','doneDate','cycle','photos','obs']);
 let buckets={'Vencidos':0,'Até 15 dias':0,'16 a 30 dias':0,'Acima de 30 dias':0,'Sem data':0};open.forEach(r=>{let x=daysTo(r);if(x===null)buckets['Sem data']++;else if(x<0)buckets.Vencidos++;else if(x<=15)buckets['Até 15 dias']++;else if(x<=30)buckets['16 a 30 dias']++;else buckets['Acima de 30 dias']++});
 [['t-overdue',buckets.Vencidos],['t-15',buckets['Até 15 dias']],['t-30',buckets['16 a 30 dias']],['t-30plus',buckets['Acima de 30 dias']],['t-nodate',buckets['Sem data']]].forEach(x=>set(x[0],x[1]));chart('c-deadline','doughnut',Object.entries(buckets));chart('c-month','bar',group(d,'cycle'));
 let metaText=metas.length?metas.join(' | '):'Nenhuma meta tabular identificada';set('targetinfo',metaText);set('t-target',metas.length?'Ver':'—');set('t-targetlabel',metas.length?'Meta localizada em outra aba':'Sem meta identificada');
@@ -337,7 +337,7 @@ $('file').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)retu
  // em vez de anexá-los novamente e duplicar os totais do gráfico. Mantém cadastros locais ausentes no Excel.
  const importedKeys=new Set(imported.map(r=>headerNorm(r['PROJETO'])+'|'+headerNorm(r['TIPO'])));
  const localOnly=data.filter(r=>!importedKeys.has(headerNorm(r['PROJETO'])+'|'+headerNorm(r['TIPO'])));
- data=[...imported,...localOnly];
+ data=normalizeEmptyDates([...imported,...localOnly]);
  readMeta(wb);
  ['city','status','statusSGO','pi','cycle','projectType'].forEach(k=>fill('f-'+k,uniq(k),(k==='cycle'||k==='statusSGO'||k==='projectType')?'Todos':'Todas'));
  $('noData').style.display='none';$('app').style.display='block';
@@ -372,7 +372,7 @@ function editableInput(r,k,idx){
   }
   if(k==='year')return `<input class="editcell year-cell" type="number" min="2000" max="2100" data-row="${idx}" data-key="year" value="${esc(val|| (dateVal(get(r,'reg'))?dateVal(get(r,'reg')).getFullYear():'') )}">`;
  if(k==='reg'||k==='doneDate'){
-  const d=dateVal(val),formatted=d?d.toLocaleDateString('pt-BR') : '';
+  const d=dateVal(val),formatted=d?d.toLocaleDateString('pt-BR') : '-';
   return `<input class="editcell date date-text" type="text" inputmode="numeric" maxlength="10" placeholder="01/12/2000" data-row="${idx}" data-key="${k}" value="${formatted}" aria-label="Data no formato DD/MM/AAAA">`;
  }
  if(k==='obs')return `<textarea class="editcell obs-edit" rows="2" data-row="${idx}" data-key="obs" title="Editar observação">${esc(val)}</textarea>`;
@@ -433,9 +433,8 @@ function renderEditableTable(rows){
    <td>${editableInput(r,'photos',idx)}</td>
    <td>${editableInput(r,'status',idx)}</td>
    <td>${editableInput(r,'obs',idx)}</td>
-   <td class="actions"><button class="rowbtn row-delete" data-delete="${idx}">Excluir</button></td>
   </tr>`;
- }).join(''):'<tr><td colspan="18" class="empty">Nenhum registro encontrado.</td></tr>';
+ }).join(''):'<tr><td colspan="17" class="empty">Nenhum registro encontrado.</td></tr>';
 }
 function moneyNumber(v){if(typeof v==='number')return Number.isFinite(v)?v:0;if(v===null||v===undefined||v==='')return 0;let s=String(v).trim().replace(/R\$/gi,'').replace(/\s/g,'').replace(/[^0-9,().+-]/g,'');if(!s||s==='-')return 0;let negative=/^\(.*\)$/.test(s);s=s.replace(/[()]/g,'');if(s.includes(',')&&s.includes('.')){if(s.lastIndexOf(',')>s.lastIndexOf('.'))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'')}else if(s.includes(','))s=s.replace(',','.');const n=Number(s);return Number.isFinite(n)?(negative?-Math.abs(n):n):0}
 function brl(v){return moneyNumber(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
@@ -447,16 +446,18 @@ function renderFinalizing(rows){
  let totalBudget=0,totalAsbuilt=0,pending=0;
  body.innerHTML=list.length?list.map(r=>{const i=data.indexOf(r),budget=moneyNumber(get(r,'budget')),asbuilt=moneyNumber(get(r,'asbuilt'));totalBudget+=budget;totalAsbuilt+=asbuilt;if(!str(get(r,'asbuilt'))||asbuilt===0)pending++;
  const typ=esc(str(get(r,'type'))||'Não classificado'),status=esc(str(get(r,'status'))||'—');
- const statusNorm=norm(str(get(r,'status')));const rowClass=statusNorm==='EXECUTADO'||statusNorm==='EXECUTADO'?'project-executed':'project-to-finalize';const tagClass=rowClass==='project-executed'?'green':'amber';return `<tr class="${rowClass}"><td>${esc(str(get(r,'project'))||'—')}</td><td><span class="tag ${tagClass}">${status}</span></td><td>${typ}</td><td>${esc(str(get(r,'cycle'))||'—')}</td><td>${dateVal(get(r,'doneDate'))?dateVal(get(r,'doneDate')).toLocaleDateString('pt-BR'):'—'}</td><td>${brl(budget)}</td><td><input class="money-input" type="text" inputmode="decimal" placeholder="R$ 0,00" value="${moneyNumber(get(r,'asbuilt'))?esc(brl(get(r,'asbuilt'))):''}" data-asbuilt-row="${i}" aria-label="Valor As Built do projeto ${esc(str(get(r,'project')))}"></td></tr>`;
- }).join(''):'<tr><td colspan="7" class="empty">Nenhum projeto com status EXECUÇÃO ou FINALIZAR nos filtros selecionados.</td></tr>';
+ const statusNorm=norm(str(get(r,'status')));const rowClass=statusNorm==='EXECUTADO'||statusNorm==='EXECUTADO'?'project-executed':'project-to-finalize';const tagClass=rowClass==='project-executed'?'green':'amber';return `<tr class="${rowClass}"><td>${esc(str(get(r,'project'))||'—')}</td><td><span class="tag ${tagClass}">${status}</span></td><td>${typ}</td><td>${esc(str(get(r,'cycle'))||'—')}</td><td>${dateVal(get(r,'doneDate'))?dateVal(get(r,'doneDate')).toLocaleDateString('pt-BR'):'-'}</td><td>${brl(budget)}</td><td><input class="money-input" type="text" inputmode="decimal" placeholder="R$ 0,00" value="${moneyNumber(get(r,'asbuilt'))?esc(brl(get(r,'asbuilt'))):''}" data-asbuilt-row="${i}" aria-label="Valor As Built do projeto ${esc(str(get(r,'project')))}"></td><td><textarea class="cycle-issue" rows="2" data-cycle-issue="${i}" placeholder="Descreva o imprevisto que impediu a finalização no ciclo">${esc(str(r['IMPREVISTO CICLO']||''))}</textarea></td></tr>`;
+ }).join(''):'<tr><td colspan="8" class="empty">Nenhum projeto com status EXECUÇÃO ou FINALIZAR nos filtros selecionados.</td></tr>';
  set('f-count',list.length);set('f-done',list.filter(r=>done(r)||['FINALIZADO','CONCLUIDO','CONCLUIDA'].includes(norm(str(get(r,'status'))))).length);set('f-tofinish',list.filter(r=>!done(r)&&!['FINALIZADO','CONCLUIDO','CONCLUIDA'].includes(norm(str(get(r,'status'))))).length);set('f-budget',brl(totalBudget));set('f-asbuilt',brl(totalAsbuilt));set('f-pending',pending);set('finalizing-count',list.length+' projetos');set('ft-total-projects','Total: '+list.length);set('ft-budget',brl(totalBudget));set('ft-asbuilt',brl(totalAsbuilt));
 }
+document.addEventListener('change',e=>{const el=e.target.closest('[data-table-obs]');if(!el)return;const r=data[Number(el.dataset.tableObs)];if(!r)return;setField(r,'obs',el.value.trim());persistLocal()});
 $('finalizingTable').addEventListener('focusin',e=>{const el=e.target.closest('[data-asbuilt-row]');if(el)el.value=el.value?String(moneyNumber(el.value)).replace('.',','):''});
 $('finalizingTable').addEventListener('focusout',e=>{const el=e.target.closest('[data-asbuilt-row]');if(el&&el.value.trim())el.value=brl(moneyNumber(el.value))});
+$('finalizingTable').addEventListener('change',e=>{const issue=e.target.closest('[data-cycle-issue]');if(!issue)return;const r=data[Number(issue.dataset.cycleIssue)];if(!r)return;r['IMPREVISTO CICLO']=issue.value.trim();persistLocal()});
 $('finalizingTable').addEventListener('change',e=>{const el=e.target.closest('[data-asbuilt-row]');if(!el)return;const r=data[Number(el.dataset.asbuiltRow)];if(!r)return;setField(r,'asbuilt',moneyNumber(el.value));render();persistLocal()});
 $('finalizing-cycle-filter')?.addEventListener('change',()=>renderFinalizing(data));
 $('saveFinalizing').onclick=persistLocal;
-$('exportFinalizing').onclick=()=>{if(!window.XLSX){alert('Biblioteca Excel não carregada.');return}const cycle=$('finalizing-cycle-filter')?.value||'';const list=sortOldestFirst(data.filter(r=>isToFinalize(r)&&(!cycle||str(get(r,'cycle'))===cycle)));const rows=[['PROJETOS','STATUS','TIPO','CICLO','DATA DE CONCLUSÃO','VALOR ORÇ.','VALOR AS BUILT'],...list.map(r=>[str(get(r,'project')),str(get(r,'status')),str(get(r,'type')),str(get(r,'cycle')),str(get(r,'doneDate')),moneyNumber(get(r,'budget')),moneyNumber(get(r,'asbuilt'))])];const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(rows);XLSX.utils.book_append_sheet(wb,ws,'A FINALIZAR');XLSX.writeFile(wb,'projetos_a_finalizar_no_ciclo.xlsx')};
+$('exportFinalizing').onclick=()=>{if(!window.XLSX){alert('Biblioteca Excel não carregada.');return}const cycle=$('finalizing-cycle-filter')?.value||'';const list=sortOldestFirst(data.filter(r=>isToFinalize(r)&&(!cycle||str(get(r,'cycle'))===cycle)));const rows=[['PROJETOS','STATUS','TIPO','CICLO','DATA DE CONCLUSÃO','VALOR ORÇ.','VALOR AS BUILT','IMPREVISTO / MOTIVO DA NÃO FINALIZAÇÃO'],...list.map(r=>[str(get(r,'project')),str(get(r,'status')),str(get(r,'type')),str(get(r,'cycle')),str(get(r,'doneDate')),moneyNumber(get(r,'budget')),moneyNumber(get(r,'asbuilt')),str(r['IMPREVISTO CICLO']||'')])];const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(rows);XLSX.utils.book_append_sheet(wb,ws,'A FINALIZAR');XLSX.writeFile(wb,'projetos_a_finalizar_no_ciclo.xlsx')};
 function persistLocal(){try{localStorage.setItem('centralGestaoObrasRD_v2',JSON.stringify(data));$('saveInfo').textContent='Salvo neste navegador às '+new Date().toLocaleTimeString('pt-BR');}catch(e){$('saveInfo').textContent='Não foi possível salvar localmente. Exporte uma cópia Excel/CSV.'}}
 function refreshFilters(){['city','status','pi','cycle','reference'].forEach(k=>fill('f-'+k,uniq(k),k==='cycle'?'Todos':'Todas'))}
 document.querySelectorAll('[data-col-filter]').forEach(el=>el.addEventListener(el.tagName==='INPUT'&&el.type!=='date'?'input':'change',()=>renderEditableTable(filtered())));
@@ -474,14 +475,10 @@ $('alltable').addEventListener('focusout',e=>{const el=e.target.closest('.money-
 $('alltable').addEventListener('change',e=>{
  const el=e.target.closest('[data-row][data-key]');if(!el)return;
  const r=data[Number(el.dataset.row)];if(!r)return;
- const key=el.dataset.key;let value=(key==='budget'||key==='asbuilt')?moneyNumber(el.value):el.value;if(key==='reg'||key==='doneDate'){const m=String(el.value).trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(el.value.trim()&&!m){alert('Informe a data no formato DD/MM/AAAA, por exemplo 01/12/2000.');el.focus();return;}if(m){const d=new Date(+m[3],+m[2]-1,+m[1]);if(d.getFullYear()!==+m[3]||d.getMonth()!==+m[2]-1||d.getDate()!==+m[1]){alert('Data inválida. Use o formato DD/MM/AAAA.');el.focus();return;}value=`${m[3]}-${m[2]}-${m[1]}`;}else value='';}setField(r,key,value);refreshFilters();render();persistLocal();
+ const key=el.dataset.key;let value=(key==='budget'||key==='asbuilt')?moneyNumber(el.value):el.value;if(key==='reg'||key==='doneDate'){const m=String(el.value).trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(el.value.trim()&&!m){alert('Informe a data no formato DD/MM/AAAA, por exemplo 01/12/2000.');el.focus();return;}if(m){const d=new Date(+m[3],+m[2]-1,+m[1]);if(d.getFullYear()!==+m[3]||d.getMonth()!==+m[2]-1||d.getDate()!==+m[1]){alert('Data inválida. Use o formato DD/MM/AAAA.');el.focus();return;}value=`${m[3]}-${m[2]}-${m[1]}`;}else value='-';}setField(r,key,value);refreshFilters();render();persistLocal();
 });
 $('alltable').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input'))e.target.blur()});
-$('alltable').addEventListener('click',e=>{
- const b=e.target.closest('[data-delete]');if(!b)return;
- const i=Number(b.dataset.delete);if(!confirm('Excluir este projeto da carteira?'))return;
- data.splice(i,1);refreshFilters();render();persistLocal();
-});
+
 function selectedService(){return $('f-type').value||''}
 function openNewProject(){
  const panel=$('newProjectPanel');panel.classList.add('open');
@@ -493,7 +490,7 @@ $('cancelNewProject').onclick=()=>{$('newProjectPanel').classList.remove('open')
 $('saveNewProject').onclick=()=>{
  const type=$('np-type').value,project=$('np-project').value.trim(),city=$('np-city').value.trim();
  if(!type||!project||!city){alert('Preencha os campos obrigatórios: Tipo de serviço, Projeto e Cidade.');return}
- const r={TIPO:type,PROJETO:project,PROJ:$('np-proj').value.trim(),'STATUS SGO':$('np-statusSGO').value.trim(),REFERÊNCIA:$('np-reference').value.trim(),CIDADE:city,PI:$('np-pi').value.trim(),'TIPO DE PROJETO':$('np-projectType').value.trim(),'DATA REGULATÓRIA':$('np-reg').value,PRAZO:$('np-deadline').value.trim(),ANO:$('np-reg').value?new Date($('np-reg').value+'T00:00:00').getFullYear():'','DATA DE CONCLUSÃO':$('np-doneDate').value,CICLO:$('np-cycle').value.trim(),'FOTOS ANEXADAS?':$('np-photos').value,SITUAÇÃO:$('np-status').value,OBSERVAÇÃO:$('np-obs').value.trim()};
+ const r={TIPO:type,PROJETO:project,PROJ:$('np-proj').value.trim(),'STATUS SGO':$('np-statusSGO').value.trim(),REFERÊNCIA:$('np-reference').value.trim(),CIDADE:city,PI:$('np-pi').value.trim(),'TIPO DE PROJETO':$('np-projectType').value.trim(),'DATA REGULATÓRIA':$('np-reg').value||'-',PRAZO:$('np-deadline').value.trim(),ANO:$('np-reg').value?new Date($('np-reg').value+'T00:00:00').getFullYear():'','DATA DE CONCLUSÃO':$('np-doneDate').value||'-',CICLO:$('np-cycle').value.trim(),'FOTOS ANEXADAS?':$('np-photos').value,SITUAÇÃO:$('np-status').value,OBSERVAÇÃO:$('np-obs').value.trim()};
  data.unshift(r);$('f-type').value=type;document.querySelectorAll('.service-tab').forEach(x=>x.classList.toggle('active',x.dataset.service===type));
  ['np-project','np-proj','np-statusSGO','np-reference','np-projectType','np-city','np-pi','np-reg','np-deadline','np-doneDate','np-cycle','np-obs'].forEach(id=>$(id).value='');$('np-status').value='EM TRATATIVA';$('np-photos').value='NÃO';
  $('newProjectPanel').classList.remove('open');refreshFilters();updateServiceCounts();render();persistLocal();
@@ -568,7 +565,7 @@ $('exportXlsx').onclick=()=>{
    if(error) throw error;
    if(row && row.payload){
      const payload=row.payload;
-     data=Array.isArray(payload.data)?payload.data:[];
+     data=normalizeEmptyDates(Array.isArray(payload.data)?payload.data:[]);
      metas=Array.isArray(payload.metas)?payload.metas:[];
      // Recupera a cópia antiga do navegador SOMENTE para o administrador quando a nuvem ainda está vazia.
      // Isso evita perder a carteira que já havia sido importada localmente antes da integração.
@@ -578,7 +575,7 @@ $('exportXlsx').onclick=()=>{
          const local=raw?JSON.parse(raw):null;
          const localData=Array.isArray(local)?local:(Array.isArray(local?.data)?local.data:[]);
          if(localData.length){
-           data=localData;
+           data=normalizeEmptyDates(localData);
            if(local && !Array.isArray(local) && Array.isArray(local.metas)) metas=local.metas;
            if(typeof refreshFilters==='function') refreshFilters();
            if(typeof updateServiceCounts==='function') updateServiceCounts();
@@ -597,62 +594,43 @@ $('exportXlsx').onclick=()=>{
      setStatus(data.length?'Carteira sincronizada com o Supabase':'Banco conectado',data.length?(when?'Última atualização: '+when:'Dados carregados.'):'A carteira na nuvem está vazia. Entre como administrador e importe a planilha ou recupere os dados locais.');
    } else {
      data=[]; metas=[];
-     // Se a linha singleton ainda não existe, tenta recuperar um backup local do administrador.
-     if(isAdmin && localStorage.getItem('centralGestaoObrasRD_reset_v1')!=='1'){
-       try{
-         const raw=localStorage.getItem('centralGestaoObrasRD_cloud_backup_v1')||localStorage.getItem('centralGestaoObrasRD_v2');
-         const local=raw?JSON.parse(raw):null;
-         const localData=Array.isArray(local)?local:(Array.isArray(local?.data)?local.data:[]);
-         if(localData.length){
-           data=localData;
-           if(local && !Array.isArray(local) && Array.isArray(local.metas)) metas=local.metas;
-           if(typeof refreshFilters==='function') refreshFilters();
-           if(typeof updateServiceCounts==='function') updateServiceCounts();
-           if(typeof render==='function') render();
-           setStatus('Backup local recuperado','Tentando criar a carteira compartilhada no Supabase...');
-           const recovered=await persistLocal();
-           if(recovered) return;
-           setStatus('Backup local recuperado, mas não sincronizado','Verifique as políticas RLS de INSERT/UPDATE no SQL fornecido. Não feche esta página antes de exportar um backup.');
-           return;
-         }
-       }catch(recoveryError){ console.warn('Não foi possível recuperar o backup local:',recoveryError); }
-     }
      if(typeof render==='function') render();
-     setStatus('Registro da carteira não encontrado','A tabela está acessível, mas falta a linha id=1. Entre como administrador e aplique o SQL de configuração antes de importar.');
+     setStatus('Banco conectado','A carteira está vazia. Importe a planilha usando a conta administradora.');
    }
  };
- // Persistência segura: serializa as gravações e cria/atualiza a linha singleton id=1.
- // A política RLS precisa permitir SELECT público e INSERT/UPDATE somente para o UID administrador.
+ // Persistência na nuvem: cria a linha singleton se ainda não existir e atualiza se já existir.
+ // A confirmação só é exibida depois que o Supabase retorna a linha gravada.
  persistLocal = function(){
    if(!isAdmin){ setStatus('Modo consulta','Somente o administrador pode salvar alterações.'); return Promise.resolve(false); }
-   // Proteção contra apagar acidentalmente uma carteira preenchida por uma tela que carregou vazia.
-   const explicitReset=localStorage.getItem('centralGestaoObrasRD_reset_v1')==='1';
-   if(data.length===0 && !explicitReset){
-     setStatus('Salvamento bloqueado','A carteira está vazia. Para evitar apagar os dados da nuvem, recarregue os dados antes de salvar ou use Zerar carteira.');
-     return Promise.resolve(false);
-   }
+   const payload={data,metas};
+   // Cópia de segurança local; o indicador de sucesso na nuvem só aparece após confirmação do Supabase.
+   try{
+     localStorage.setItem('centralGestaoObrasRD_v2',JSON.stringify(data));
+     localStorage.setItem('centralGestaoObrasRD_cloud_backup_v1',JSON.stringify(payload));
+   }catch(localError){ console.warn('Backup local indisponível:',localError); }
    saveQueue=saveQueue.then(async()=>{
-     // Captura o estado no momento em que esta gravação entra na fila.
-     const payload={data:JSON.parse(JSON.stringify(data)),metas:JSON.parse(JSON.stringify(metas||[]))};
-     try{
-       localStorage.setItem('centralGestaoObrasRD_v2',JSON.stringify(payload.data));
-       localStorage.setItem('centralGestaoObrasRD_cloud_backup_v1',JSON.stringify(payload));
-     }catch(localError){ console.warn('Backup local indisponível:',localError); }
-     const row={id:1,payload,updated_at:new Date().toISOString(),updated_by:ADMIN_UID};
-     const {data:saved,error}=await client.from('carteira_state')
-       .upsert(row,{onConflict:'id'})
-       .select('id,updated_at')
-       .single();
+     // A linha id=1 é criada pelo SQL de implantação. UPDATE é compatível com a política RLS
+     // existente (que concede UPDATE ao proprietário), ao contrário de upsert, que também exige INSERT.
+     let {data:saved,error}=await client.from('carteira_state')
+       .update({payload,updated_at:new Date().toISOString(),updated_by:ADMIN_UID})
+       .eq('id',1).select('id,updated_at').maybeSingle();
      if(error) throw error;
-     if(!saved || Number(saved.id)!==1) throw new Error('O Supabase não confirmou a gravação da carteira_state (id=1). Confira as políticas RLS de INSERT e UPDATE indicadas no arquivo SQL.');
+     // Se a linha singleton ainda não existir, tenta criá-la. A política INSERT do administrador
+     // precisa estar ativa somente para esse caso inicial.
+     if(!saved){
+       const inserted=await client.from('carteira_state').insert({id:1,payload,updated_at:new Date().toISOString(),updated_by:ADMIN_UID}).select('id,updated_at').single();
+       if(inserted.error) throw new Error('A linha id=1 não existe e o Supabase não permitiu criá-la. Confira a política INSERT do administrador: '+inserted.error.message);
+       saved=inserted.data;
+     }
+     if(!saved || Number(saved.id)!==1) throw new Error('O Supabase não confirmou a gravação da carteira_state (id=1).');
      const info=document.getElementById('saveInfo');
      if(info) info.textContent='Salvo no Supabase às '+new Date(saved.updated_at||Date.now()).toLocaleTimeString('pt-BR');
      setStatus('Alterações salvas e compartilhadas','Gravação confirmada pelo Supabase. Os demais usuários receberão os dados.');
      return true;
    }).catch(err=>{
      console.error('Falha ao salvar carteira:',err);
-     setStatus('Erro ao salvar no Supabase',err.message||'Verifique a conexão e as permissões da tabela carteira_state.');
-     alert('O Supabase não confirmou a gravação. A cópia local foi preservada quando possível. Detalhe: '+(err.message||err));
+     setStatus('Erro ao salvar no Supabase',err.message||'Verifique a conexão e as permissões UPDATE da tabela carteira_state.');
+     alert('A cópia local foi preservada, mas o Supabase não confirmou a gravação: '+(err.message||err));
      return false;
    });
    return saveQueue;
@@ -757,7 +735,7 @@ body:not(.admin-mode) .projects-table td.actions { display:none; }
 .projects-table .proj-select{min-width:62px;width:62px}
 
 /* Alinhamento final das tabelas e filtros independentes */
-.projects-table{min-width:2100px;table-layout:fixed}.projects-table th,.projects-table td{box-sizing:border-box;padding:10px 8px;vertical-align:middle}.projects-table th{white-space:normal;line-height:1.25;text-align:center}.projects-table td{white-space:normal}.projects-table .editcell{box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:34px;padding:6px 7px}.projects-table textarea.editcell{height:54px;min-height:54px;resize:vertical;white-space:normal}.projects-table .obs-edit{min-width:190px}.projects-table td.computed{text-align:center;white-space:nowrap}.projects-table td.actions{text-align:center;white-space:nowrap}.finance-table{min-width:760px}.finance-table th,.finance-table td{text-align:right;vertical-align:middle;padding:11px 14px}.finance-table th:first-child,.finance-table td:first-child,.finance-table th:nth-child(2),.finance-table td:nth-child(2){text-align:left}.finance-table input.money-input{box-sizing:border-box;width:170px;min-width:150px;text-align:right}.final-table input.money-input{box-sizing:border-box;width:155px;min-width:135px;text-align:right}#finance-cycle-filter,#finalizing-cycle-filter{min-width:190px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.projects-table{min-width:2100px;table-layout:fixed}.projects-table th,.projects-table td{box-sizing:border-box;padding:10px 8px;vertical-align:middle}.projects-table th{white-space:normal;line-height:1.25;text-align:center}.projects-table td{white-space:normal}.projects-table .editcell{box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:34px;padding:6px 7px}.projects-table textarea.editcell{height:54px;min-height:54px;resize:vertical;white-space:normal}.projects-table .obs-edit{min-width:190px}.table-observation,.cycle-issue{box-sizing:border-box;width:100%;min-width:190px;min-height:52px;padding:7px;border:1px solid var(--line);border-radius:6px;font:inherit;resize:vertical;background:#fff;color:inherit}.projects-table td.computed{text-align:center;white-space:nowrap}.projects-table td.actions{text-align:center;white-space:nowrap}.finance-table{min-width:760px}.finance-table th,.finance-table td{text-align:right;vertical-align:middle;padding:11px 14px}.finance-table th:first-child,.finance-table td:first-child,.finance-table th:nth-child(2),.finance-table td:nth-child(2){text-align:left}.finance-table input.money-input{box-sizing:border-box;width:170px;min-width:150px;text-align:right}.final-table input.money-input{box-sizing:border-box;width:155px;min-width:135px;text-align:right}#finance-cycle-filter,#finalizing-cycle-filter{min-width:190px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff}
 </style>
 
 <style>
@@ -765,4 +743,6 @@ body:not(.admin-mode) .projects-table td.actions { display:none; }
 .projects-table .column-filters select[multiple]:focus{height:auto;min-height:110px;position:relative;z-index:20}
 .projects-table .column-filters .date-filter select[multiple]:focus{min-height:110px}
 </style>
+ding index (3).html…]()
+
 
