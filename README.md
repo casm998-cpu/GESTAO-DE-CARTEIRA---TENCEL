@@ -1,4 +1,5 @@
-[gestao_carteira_tencel_ajuste_status_sgo (1).html](https://github.com/user-attachments/files/35816280/gestao_carteira_tencel_ajuste_status_sgo.1.html)
+[gestao_carteira_tencel_ajuste_status_sgo (1).html](https://github.com/user-attachments/files/35816698/gestao_carteira_tencel_ajuste_status_sgo.1.html)
+
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
