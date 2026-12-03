@@ -1,4 +1,4 @@
-[index (4).html](https://github.com/user-attachments/files/35841402/index.4.html)[Uploading <!doctype html>
+[index (7).html](https://github.com/user-attachments/files/35841496/index.7.html)[Uploading <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -101,6 +101,32 @@ td.actions{position:sticky;right:0;background:#fff}
 .final-table tr.project-to-finalize:hover td{background:#ffefbd!important}
 .tag.green{background:#d4edda;color:#17612b;border:1px solid #b7dfc1}
 </style>
+<style>
+/* Colunas alinhadas: cada campo possui largura própria e respiro entre valores e referência. */
+.projects-table{min-width:2350px;table-layout:auto}
+.projects-table th,.projects-table td{padding:10px 14px;vertical-align:middle}
+.projects-table th:nth-child(1),.projects-table td:nth-child(1){min-width:125px}
+.projects-table th:nth-child(2),.projects-table td:nth-child(2){min-width:155px;width:155px}
+.projects-table th:nth-child(3),.projects-table td:nth-child(3){min-width:230px;width:230px;max-width:230px}
+.projects-table td:nth-child(3) .editcell{min-width:215px;width:215px;max-width:215px}
+.projects-table th:nth-child(4),.projects-table td:nth-child(4){min-width:82px;width:82px;max-width:82px}
+.projects-table td:nth-child(4) .editcell{width:68px;min-width:68px;max-width:68px;padding-left:5px;padding-right:5px}
+.projects-table th:nth-child(5),.projects-table td:nth-child(5),
+.projects-table th:nth-child(6),.projects-table td:nth-child(6){min-width:175px;width:175px;max-width:175px}
+.projects-table td:nth-child(5) .money-input,.projects-table td:nth-child(6) .money-input{min-width:150px;width:150px;box-sizing:border-box}
+.projects-table th:nth-child(7),.projects-table td:nth-child(7){min-width:350px;width:350px;max-width:350px}
+.projects-table td:nth-child(7) .editcell{min-width:325px;width:325px;max-width:325px}
+.projects-table th:nth-child(8),.projects-table td:nth-child(8){min-width:190px}
+.projects-table .proj-select{min-width:62px;width:62px}
+
+/* Alinhamento final das tabelas e filtros independentes */
+.projects-table{min-width:2100px;table-layout:fixed}.projects-table th,.projects-table td{box-sizing:border-box;padding:10px 8px;vertical-align:middle}.projects-table th{white-space:normal;line-height:1.25;text-align:center}.projects-table td{white-space:normal}.projects-table .editcell{box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:34px;padding:6px 7px}.projects-table textarea.editcell{height:54px;min-height:54px;resize:vertical;white-space:normal}.projects-table .obs-edit{min-width:190px}.table-observation,.cycle-issue{box-sizing:border-box;width:100%;min-width:190px;min-height:52px;padding:7px;border:1px solid var(--line);border-radius:6px;font:inherit;resize:vertical;background:#fff;color:inherit}.projects-table td.computed{text-align:center;white-space:nowrap}.projects-table td.actions{text-align:center;white-space:nowrap}.finance-table{min-width:760px}.finance-table th,.finance-table td{text-align:right;vertical-align:middle;padding:11px 14px}.finance-table th:first-child,.finance-table td:first-child,.finance-table th:nth-child(2),.finance-table td:nth-child(2){text-align:left}.finance-table input.money-input{box-sizing:border-box;width:170px;min-width:150px;text-align:right}.final-table input.money-input{box-sizing:border-box;width:155px;min-width:135px;text-align:right}#finance-cycle-filter,#finalizing-cycle-filter{min-width:190px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff}
+</style>
+<style>
+.projects-table .column-filters select[multiple]{width:100%;min-width:0;box-sizing:border-box;height:30px;padding:4px 3px;font-size:10px;background:#fff;border:1px solid #cfd8e3;border-radius:5px;cursor:pointer}
+.projects-table .column-filters select[multiple]:focus{height:auto;min-height:110px;position:relative;z-index:20}
+.projects-table .column-filters .date-filter select[multiple]:focus{min-height:110px}
+</style>
 </head><body>
 <header><div class="brand-lockup"><img class="brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIQAAAAsCAIAAAAraYdzAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAAAc+UlEQVR42u17eYxdV5nnd7a7vnffVq9elV0uu8rlPZUFnJUQYieOE0CCDCRS9yBBo0Y9gmiGZIjo/wZGopECf0ymZ9INkZLQMNANCSEImmTI1sRJnDh2EttV3mvxVsvbl7uebf64ZccJOFsHNaP20a3Sq/tunXvO+Z1v+33fQVpruND+NBq+sAR/Oo3+oZvqAmYXJOOCZLyrpj5Q5BQorREGAITQBQzeKxhvQKIAADBOrT5Kb5yBSmNI7+Mzik5jAAD0Zr2nLrgM7wCGeluZSD+QqNemmazUwlQMcLqptQYfQCNhgaagMYACLAApALoEBgbABEADFwAKEAWM0p7PdeU+MCnR71GCkYL3uiXfm8bHH7iaUgASE611GLc6LBE4ikCFwARiCQACZYGiACkYCYBa+lMDYADDSfxAma7Vvxy0AiAX5OBfpabCsGXbdtRrTr7wVHLsgD591PTncqZCBpYYa6Aq3QJIYEiIBkNQokAjFRGjDpYsrhj88HVrnS2Q6VOwpNAu2Iz3B4aybQJhzWL6qo3DB4/vCsS8GZ4oI+CB0AgEwhqBAtBYASiiwOIUaSyxktRS4OZXjvRV+sHztPp37cKdjbJ/fyO+AxgatJKyVqs3Th21uidzKCx6mag+N7ayfDoqN4LTc91Wn20wrYlOJAagrBNGgRAYG0UzGwaxwFja2dyy9Ruvu5mt/1AtUH2OhUBJKQAAIXLOmM4rJd1ex7FtQgyt5RtTUursxLTW1DABQCQxNSzJOWEMlD5j2CAKQsuxU/dBKaW1IoxJzgEAY4QIBQDJY4RQHMeUUmbaUeBbjg1Kh2GACEEIMcYwJvhN4zxnDOeaIUQAgMchpQwwSpKEMfaW1T+X+0i/egcwlJQIYT/wT81O1V77v64/X3FNSHrZLHEp7l8+lDSNyG9YWFHQWgJXwKy8QS2fw4KyhOmxbJaWKqNX3MBWjQMqApV+HLmmRYgRBF3bds7ZKedDopvN5AC01lIpCQAIYQDAmABGAAhAa6kkTwAAY7z0gNJSCoKZlkoKYVkWj2JmGIBRHMZaK4exFDCluOIxIZQwEwBsTDhPtBSGwaIgZIzablbKBGOCENJa+YGfcT0AiKIAE3wenyDp9XqWZVHKtNaMMa00plgp9TYOyzuAIZUymDE0NFQ2Nx9s721OHNGLM4N5M24G1MnbLGd6fR1I/LCT1YSASc2C4ZWzQ2NW/xBHVqwMI5Mzi5XsyjVgVARQixCX4OmZY8eOHQv8IOHJ2XeR80jGypGR4ZXDu17e1e1208mn0yCAEMLp5yiKRkdHAGBqato0TYSQaZrLlg1u3LgRIQRIAShm0Oeee7Zer4dhWC6Xh4eH16xZKwRnpgmAtRRx4E9OTh4+fGhiYqJarXIucrnc2NjY6Ojo5isv7yuVAVCrVS8UilPTR4/PHu/2ulEY/cExM0KGhoaiKFpYWAiipFKp5PP58fFx0zTfv80wmBMnPkIou2zk8ls+MY3a3ck97fZChhE/qAtTZ/IFM1sMEQS9nolQ7Achbw2utLwPXQ35AUgIQAbcAlBTKiRAUExPz89/9zvfffiRhxll54oqPg8Y/+XOrzKDfe/vv9dut5nBzso4Uvrsv/d6vc997nMA8KMf/chxXClFkiSjo6Pf/OY3t269wbTtKAikFPfee++OHTtM0+z1erfffvvXvnb36jVjADgK/BdffPGJJ554+umnGo1mr9dNu7VtGyEURdGN22+67bbbbrzhRsuyWq3m3/7Pv/3JP/7EYMb5aNasm/niF/9iz549v/3tk27WC4JgfHz83nvv3bhx47uhQ/A515sUlWnYBrNAA5TXj9zw5/mLr5uTuVh6KqFREMVhlMv0M+Zxy+5CbFgCxbVTB3d2dv4WkjZkM8otgZEDbGFMgEiE+MFDk08+9aTBjCRJlBCMkDgMbdPCGEVRxHliW5bWOgh80zQJwQTh3/zqn5v1OsU48oPID0AqpLQQUkqVXiaja8dGqwvzBiUYI8aY67oLCws//sn/8f2OSELLsU/PnTp69DBlRGnpeZkdO3536NCkEkmv0/rZz37213/99YceerBarfp+L92/mUzW94NqtWrbzuO//s1//2/feHX3Hsswdzy/46c//anruAlPur0uACiltNZaKgxAMTYoM02zv7//2LFjlBIppWEYe/bseeyxx94+qHrXjg0yAJdgcHzZ5lsGP7StqT1tFJhptlvV6umT/X1lw80i0+lGseMwJtpH9jx7asfj0DqNLRIILkBxAhgIABw8cKDVaoVhCABxHGutDcMIwyAMo1TDzM3PUUocx+U8ueSSSz3Pm5mZNgwjVT6WZUmphJBaK6Vkel1xxRUjI6OTk5Nv0QMHJidffPFFAFAimZqaSjgHAIJxFEVCiFKpBAAPPPDA3/zNt+bn5xFCCCHDMKRUjBmcJ9lstlIZaDYblJLZ2eP/9E//CAD79+03TZNz7jpuqVhKeMIMhhBijEqpfD9otZof/ei1cZy0Wi1KmRBCSmmaZrlcfvvw9t27tgYAKE3o8IfXbnGPChLOvgbhaSJ7wm/XT/UGlq9elM0o7mkAUwdBu3vqhScYZn3XGKy0KgQTwDSAEoVnp4/3lfoymQwhpNfp1Ot123bSSEZrlcvlRkZGpRRJwkul4he+8PmZmdlqteo4LiGo1+v19/d/8pOfrFQqUsizg7t5+7ZqtVqv1zAm50bUhw4d+uff/PqGG7dahr1376tR5AMoQhnEMDA4WCyVHnvssb//3t+1202tNca42WxeeeVV27dvX758+cEDBx75+SPHjx+vVCpKqla7vXv37hMnTszOziqtoiiKoggA+vr6br/9dsd1QCpKmWEYjNGbbrrpl7/8JedcSqE0AgDP81atWvX2odW7BUMBSICAY4rz7tor10l56BnRPFgrmi5EzdD3508tVJat7Jm95uIpJcKiYy/UThx77jddYKu3fkqZ/QIRpBgCuPvuu//yL7+YzWaVEC+//PK3vvWtmZnZJEkKhTwAbNu27Y477sjlcgAQhuHQ0NDnP/95y7KkFADU87xyuXzHHXcMD69MneOlaRjW3Xf+Z6U0IehcLW5a7Nlnn923b+/FF18yNTWVJFxrRTC2LGvd2rW2bf+Pe++N45hQqrVGCG3ZsuWuu+666qqrKGVhGPRX+r/97W93Op10uwghJyb2Hzx4sNlo5nI5hJHg4rLLLrvrrrtc18GAlZJKKaU0peTll19WSiGEbMvGGJfL5dHR0bcPcuk7cSnqzC2FATyLSKBaa7rh8k05a8/Pw5OTOwdtg8gkTsLp2cOrxlYLyIsODTvtEiO9brW763cLwqhc8ynTtSVBEkPBKxTznlKKGkZ2YrJVb1qWVcjnQ9/HhFx55VXrNmwCAJFE1LAW5+eq1SpCmFLc7XYdx+Vc3Hffff39FYpxkiQIIa311VdfeezYsTiOpZTlcjkMAyFkkiQGs6rV+kMP/fBr/7V//75JRg0uRLPVKRWLo6OjDz344NTUVBgEtuNQQgzDuOOOO6697voo8KlhYkz+7M/+3PeDF198odPpaq02btzY7fZOHJ8p5LKcx1wIgvHi/On/9bf3xnHsOhlKGUIoDMMtW7ZMTU0DAGOs0+lQStesWbNy5coPjrVVEgFGQCRGCAxSXr72ups6RW9h19NEKawVgJiePTIyPNrjoBMJopfRSW9x9tSeF7S1fOCSLaTiEZSShgQDKJG88MILQRiYtuUHPkE447qjo6OgJGCCMQbQR48eXVhY8P1eoVDI5XJKqcXFxUce+XkYBkHPdxyHYGLZVqHgLS4u2rZFCPV9f2RkZHZ2Jgh4Np9PkuT111579Be/qFarcRxblpU6SJVK5ZGf/1xwXiqV/CBIkuTyK67YvPlyyWPTNEEpzhPTNL/yla/ceedXEcJB4FPK7rvvPsG51hphzCi1Hefo0aOHDx8mhPR6YT6Xa7Xb69atHRlZ1WjUgyDEGFFKLcsaGxsjhHxwySWURgNAtA5lyBHKjI55K4YjQiXGRAFTADHvdDp9A4OB4gIDwtJESdg4NXtkf+K3ZKshwwgAtBQA0Gw2JyYmDMMwTZNzIaRYuWrV8PCwEBxAY0q1lK+8sqvdbhcKhSV3FqHUbnMuspkspZQLXqlUAGBxcTFV2XEcl0rFD394s2maSkqt9fT09A8eeqjT6SilKKVKyoHBQUzI3tdfxxjHcezYNgBcc801Xr5AmNnpdACjTCbLGLUsCwCUko7jEoIXFxc551IpgrFhGADAhUh1k+PYXPAoilatGpmbm+ecO47tOI5pmplMZvPmzWlA+sGAoVHKNnOEIkoiRhLg/vzxGZamNZCSWDHbNm2rVl+kBAPGApOEGZyZg6tWGfkMMTRxLRlHYRgAQK1Wm5+bS5KkXm9ks1kAWL9uXalUpIa1lBVR8ujRo2lM1+v5QRBqrTEmScJt2zIMluriT3z8E7VavdvtpvEtIYRzsX37ds/z2u22aZpa61ardeYr3u31NqxfX6vVer2e67opHoyxi8fHlUh4HOYK+U6rDZj0en6jUe92e9VqtdlsnDx5cmJigguhlcIYE0oBwGAsVXGEUKXUhg3rt2/fPjs7U683UiNPCLEsa/Xq1f/6fMYbSgoB64QLGcfFkJiqDb3TU48/XH31xVLCTURjV3W4Xyj29+IobC5QzREBX5IgOzh88dbhm24G4gGiICJiWg7GMo6mjx6bmpommBBMeBRrBEMrV1qWraVAhPrddrfbffXVV6VUGBPDIACwbt36z33uPyqlHMddis9XDo+Pj//VX/0nwMQPI0yZRqRUrtx088effvZ31d8+XqvV+vr64jhOnxdSMko3bNhkGnYm4zWbHcNglFJCCGMmpkYUdVLC6sD+fd+///6JiYkkSbxchmB86623nj59wrYsIYRhGN1u99O33nrtRz5CGVNSEkqVlCMjIwODgw8++IDrOgCQcTP1Rv3Dl11SLhXSeQEokSTUsEDJc8ms92QzsADuOfkgXHAsjhqz+594JD7ympt0DG0gjIOIL1uxMhGqunC6ZBl+J4rB9K3+ZZdcN/qxTwB1AVHQAKBU6GPbJUoeOHDw3BeUy+XLLrsMEQpKSh672eyxY8dqtdq5z1xzzTW33Xab7WZTu8LjkJn2kUMH6/Wa47hCcM4FAIyMrCoWC9dff/3Ol16IoqjT6WQzGY6Q4Bxh7Hne2NjY/PxCKhmumzl16hQh+JVXdl93/dY0nl9cXPzqnXfu27c342bCKKIUXXTRRVLKVrudqv4U42033njrZz6jhOBCmJYDWgJC+/ftq1arlmVRQnt+r1Aojo9fnMlkznolZ0T//RtwnMSImshRXM8cqu55srP7+RyElgFK8jCWo8tWC1/2GidLltVsLuJcv28NLRu/fvhDN0BhJSBHI4p0mt0ToJVIktf3vn7uC2zbHh4ejsPAtC0eCcLM/fv3dzqdlBZM265dL99///0Yk0a9HoRhsVgolfqy2ezs7HGCsUTIsiyl5KZNmyzL2rJly+OP//qll1/WSiGMDcPgSUIw7uvrW7dufeolB0HQ7Xbz+ZyU6oc//CGlZHR0tF6v//jHP9m3b6/neWEYhmGQy3t33nnno48+KjgPwrCvry/F7OGHH56emUmj14zr1huNsbGxXrfbbrcBwDAMIWSr1dy79/V77rkn5WnS6OTmm2/evPny9w5GSkRrIBog6ELQmNv93PFnfzNkKi4SjEk3SYaGRnWkebdnSuF3Iur1LSpnxSXXj37sVigs77TjTDEPAAgp0EBMM+r1gjBcmF849z3r16/P53OMUS2VYTBQ8sCBA1rrc13zAwcOTE5O+n7gug7GJF33LVu2hmGQJNwwWK/XHRgYGB0d1VqPjKzasnXra6+/TglJF0tpjRCybdvzvIGBypo1a3fseM51M0pphNDJkye/853vhmHgum4cx5Syubn5gYEKIeTur33tovHxBx96iDKWpbRWq2VcFwB27NjxzDPPZDKZRqNh2bZW6rOf/WzKEURRiDE2TZNSsnv37pdeeim1TKklW758+e+D8Y4GHCvFo9AHHpqmAH/u8OOPnNr1u5KK4tqCgSBO9ODQKEFmr1WNgxomKiE0sAcr4zesue5TUB4B5np9yzRGGiNILyWtrLfvtdePHj5sUEoQElLEcXzRRRd5noepgQiVoOutxq7du7mUWquzVxzHQkjXdTgX3W631/OvvvrqubnTnU4nZVbCMNq4cePq1atTCm/bjTetW7u+1wuV1L1eSDCt1Ro33/yJgYFKqVz58pe/fPnlV2itpRRKSdd1GKOlUil1eyglruu4bubrX//6l770pbnTp0+ePLm4uOj3elKIdrsdx3GSJJiQIAy11gTTMIwvvfTSI0eOUEpSl4QxqrVWSlNKDcMwDGNxcTGfz69du/acNUbvQjKUVipSSjFKAQlYODL1L78Mp/ZC/ZRlAcq4jUj0D41wiWqLJz3M/ahnOHlwi8ayjZu2fQZKg4nWBCEMEkABaI0AAQCzAPSJEyc6nY5l21EYevn8ihUrtt24LUkSwpjWCiM0PTUdBIFhGOeyuZmMy7ngPImi0LadVatWrl+//vvfvx9jYppmkiRrxsa2b9/uZnOptVy7fuPHPvax11/faxis2+2Vy+UVK1Zce+1HmGlLHm/fvt1x7HvuuefYsWMLCwtKKUpZp9PRWmcymUKheMUVl3/hC3+xadMmADh9+vTCwoJj28wwlnJBjLmOkz6fy+Usy73mmmuKpVIaflqW1ev5lmWlHvnSiiqdy+VuvfU/rF277g/EDmdIYPUHq6Si0GeUAkC8cHThpUdOvfx4Ke6A3zEtgjNZn1p95UrjxCmXKL8xb3slnl2elFau234bHdmYSADDJoieZYU1YATY7/petnBw/+Rrr71mW1Ycx57nLR9eMX7JZTwOCWMYUwA4efL4zpd2aqWVeIP24FwwRi3LTrNMmzZt6uvr2717d6vVNk1TKTk4ODg2NlYqV+Iw0FpbjrMwN/f0008RQpWSnuetXbtuaGjIclwALZIYIdTpdJ5//vm9e/cdPz6bJAmltFAoVCoD11330U2bNpmmqZTSWlar1bMMBxcCABiljpPtdDoapGPb2Xxhw/oNCOtXdr3S6fRSGopQkuZpEMJCcKV0Pp/bvHlzoVRaKlnC6G3B0AoAAGEABUkIREVzM8f3PHPiuZ+Ukhppdzzbbss4PzjUNzzWaDbiRhXz0MtaCTCjvK507XYYHAE7A4gAZQAEAAMiABSIAcgAZAFYURBYlgWYgJJCcCGk5djpDuj5HduyOBemaSJEAJSWS8NL86MAOg5D03aUSBDCiFAtBULojH9lNuv1fL6ACAGler1uxsulCUFQ6qwPJnmMMUGEAKDQ79puFkD73Y7juIhgyTlhRvrOpScRAozSTLTgHAAoNQGjdMwiCahhaa3jJMQYU7IkPQhhUEopiRCWUmCMMWVnE8Zn+nwrGG+Iheh2qe0KjMOgmbUBqkfnX/rt1M4n7N68LSOqFQBQw7CyXqbY52Yykd/FSHMpMTXsXF+CjYgYHFNFKSEWkZQSW4PdEygkmGfKpQ1XWKVlruUAACL4bRL3CCGllJZSa00IRQQD4NQ71FKkf6bqKPS7SqlUO/l+z3UzSwid+S15TJihpZRSpD2fjYcxNbQUQnDOOcbkbMiNqSGSCGOMqaFE0un4+WJBJBGlLF3cKAoNw+JcWI6ttUQIa60UAikFAYQx+f1c9/kSaCkk9PcrwGg2F0c9gWTGlFA7MfPC461X/6UY1KkIiBYKsNY6iUORRL1WEwCEkgq0EBJTRilVCBQCobQARDQjioI2leGdaseoNFDYuHn40msxZQghpSQ6jwchpSCEaa2mp6cr5XLGywNAFPjdbrdcGQCAMAycTBZAI4L9btvN5hbmTiOEbNvJePn0TrPZcN2MaTtp/gdLKQSXUiGEMAalVIpHq1HPF0tht+vlC6CklIIwE5RsNer5YlFLGYeBUpDP5zutNmOs06kXCkWtFSVGknCMsVIKY8JFzCgjgDt+J5/13kfhCPnGN77xplVAAAAR5US0VOP43K6nF/a8wKrzRQJaBAhxDJIRZBLCMEJagIiREhRpLLmBAPEERIJ5wqSyEc4QyOrExEohDbbdv+HidVd91B0YobYHCAklCf7D3BnGVCn55FNP7nhuR8bN5HNZZhigFWPs7+7735SQgwcPLl82CFoRarSazV//6lcHDkzatlMZXKZEwhirLi4+8MADR44cKRULGddhph343Z07X3rllV3V6uLq1avPGtUdO3a0W639+/f1lYq2mwGtEMaTE5O/+MWjoyOjbtajjGEEzUbjH37wg4mJiWKxr7+/opSmjB06eOTQwcOjq0darZbruK1u56lnnnr11VfHL7lYI0gvpOGMyjo/gX6+CDwAbQILg3bt6IEDr7yYD/ycnQ+EH1NPoQQApFSKK6yBUAMZJBV5QbgiFACnUqmVRhprBRKEANwW0h0ZWrZhPDOyAWxnSYO/vU+N6cT+CSllNptxMh4AEEIPHTp8+PDh6emZW2652bJshBCAOnTooJSpgUFR4BOCmWmdOHGi2WytW7e+UhmghgGgHMednJzcv3//mjVrtm27SYi0Tgfv2PE8wbivXP74x/NKcEwNyePnn9+xc+fOT3/61qU9S9nc/PzhI0fK5XKz0TirW2ZmpillAJDP58MkbjTqjz72i3K5/CbVdAaJ91zEhgBcQL2gV59bmJmeBSvDidGUiIJWVAJOeVOdpny1VlJrhFBKwBFCMSidhtkCkEIYaQwJx3js0qtyo+PmyKWaeAiY1hIhdD6xAAApkyThURQVigVyRu8Lwev12i233LJz584VK1YggkWSUMMoFIqHDh2uVqtDQ0Obxi+WPAalWq2m53nZbAYhBEoDJs1mrVgsXHvtR3w/AEykjDFGi4uLGzasT/OvURRZltVpNWdmpoWQl112WbfbTXMHgEng+zds3VqtVpcvX9FqdrLZDCgIo+jSS9ZrBQgDRmhi/4E15xCCSwCcWzv5toj8vgEHqUHJUPsLzfmpStYCqUCRpY6QgqXKFwClQWtIB0IAOAdKQZ8pZpYSJAGkAQnAAF4RzCKYfYAtAKzROxQ79/yeYRhHjxxtNptjo6srgwMASPLE94MwDDudztDQctt1UzB6nc7U1FQ2m12xYkWaPSWEnj59an5+wfO8kZFVhBlK8CThtVrN87wg8AeWDcVhQCnpdntRFBqGEUXRsqHh9LhCFEXNZgMhlMvlbNdVQgCQWq1mWVaz2Vi+bAVlFACU1LVarVwup947l7LRbJgm40mSL+TRmTMP+F0Xsr4ZDA1KK6kRISkfFANIAAQKg9KABKThG9awxBdp0Hqp+kwJWNrpOg1vQCFABLACBAAYJAVpAMJA3hkMANTptD3Pi6IIaTBtJ3VetdZRFNpuNnVhUzBC32eMcc4RwqmyEoK/hYwLeh0n46UevN/tutlc6pWlRX9aqyThpmmecZ3PrIcUcRwjhJa8ACG1VggoAGittNbUpACQJCIMQtdzEUZKcSUVwoic6Qrrs9N8B+X8VjA0aK2QxoAQiHNqeLQGpEBDorQkmGBMABCAVKAxIAAsISHwBhgy7QyISL1HAKpgqUcK7whGFEWW5Wgt0zrJtLwDUwYAcRiatqWlOqumRJIQQhGhZzxRGgWhlXLsSsZxTAimhgWgtZRKybRyUIkEU+PM6qAlykGqFI+zgQuAisMoipJcIc+jmFmm4hohhMhbdY4C8P0eodgyLaXV2am9XzDOcwoBv6vzCW/TCV76Uamie7+pxg+6APmPUQOvzizr+zh0gv4tjh6rPwUw/qhzw2divfcEBv23GPC/iyMB70PsLpx2/f/ysMyF9kff3Rck40+o/T84N+GtsPHtqAAAAABJRU5ErkJggg==" alt="Logo Tencel Engenharia"><div><h1>Gestão de carteira Tencel</h1><div class="subtitle">Painel integrado de carteira, programação, pendências, execução e metas</div></div></div><div class="header-right"><div id="updated">Aguardando planilha Excel</div><div>Gestão operacional e gerencial</div></div></header>
 <div id="cloudBar" style="max-width:1500px;margin:12px auto 0;padding:10px 16px;background:#fff;border:1px solid #dbe4ee;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px">
@@ -154,7 +180,7 @@ td.actions{position:sticky;right:0;background:#fff}
 <div class="panel tablepanel"><div class="tabletop" style="display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h3>Projetos a finalizar</h3><span class="small muted" id="progcount"></span></div><div><label for="programming-cycle-filter">CICLO</label><select id="programming-cycle-filter" class="independent-filter"><option value="">Todos os ciclos</option></select></div></div><div class="tablewrap"><table><thead><tr><th>Projeto</th><th>Cidade</th><th>PI</th><th>Ciclo</th><th>Situação</th><th>Data de conclusão</th><th>Observação</th></tr></thead><tbody id="progtable"></tbody></table></div></div>
 </section>
 <section class="page" id="page-pending">
-<div class="kpis"><div class="kpi"><div class="name">TOTAL DE PENDÊNCIAS</div><div class="value" id="b-total">0</div></div><div class="kpi"><div class="name">INDIVIDUAIS</div><div class="value" id="b-individual">0</div></div><div class="kpi"><div class="name">MASSIVAS</div><div class="value" id="b-massive">0</div></div><div class="kpi"><div class="name">COM PROJETO / REFERÊNCIA</div><div class="value" id="b-linked">0</div></div></div>
+<div class="kpis"><div class="kpi"><div class="name">PENDÊNCIAS COM OBSERVAÇÃO</div><div class="value" id="b-withobs">0</div></div><div class="kpi"><div class="name">SEM OBSERVAÇÃO</div><div class="value" id="b-noobs">0</div></div><div class="kpi"><div class="name">SUSPENSOS</div><div class="value" id="b-suspended">0</div></div><div class="kpi"><div class="name">EM VIABILIDADE</div><div class="value" id="b-viability">0</div></div><div class="kpi"><div class="name">REPROGRAMAR</div><div class="value" id="b-reprogram">0</div></div><div class="kpi"><div class="name">SEM FOTOS</div><div class="value" id="b-nophoto">0</div></div></div>
 <div class="grid"><div class="panel"><h3>Motivos / observações mais recorrentes</h3><div class="chartbox"><canvas id="c-reasons"></canvas></div></div><div class="panel"><h3>Pendências por PI / parceira</h3><div class="chartbox"><canvas id="c-pendingpi"></canvas></div></div></div>
 
 <div class="panel" id="manual-pending-panel">
@@ -169,12 +195,12 @@ td.actions{position:sticky;right:0;background:#fff}
  <div style="padding:0 14px 14px;display:flex;gap:8px;flex-wrap:wrap"><button id="add-manual-pending" type="button">+ Adicionar pendência</button><button id="clear-manual-pendings" class="ghost" type="button">Zerar todas as pendências</button></div>
  <div class="tablewrap"><table><thead><tr><th>Tipo</th><th>Projeto / referência</th><th>Responsável / PI</th><th>Data</th><th>Pendência</th><th>Ação</th></tr></thead><tbody id="manual-pending-table"></tbody></table></div>
 </div>
-
+<div class="panel tablepanel"><div class="tabletop"><h3>Projetos que exigem acompanhamento</h3><span class="small muted" id="pendingcount"></span></div><div class="tablewrap"><table><thead><tr><th>Origem</th><th>Projeto / referência</th><th>Cidade</th><th>PI / responsável</th><th>Situação / tipo</th><th>Prazo / data</th><th>Observação / pendência</th><th>Ação</th></tr></thead><tbody id="pendingtable"></tbody></table></div></div>
 </section>
 <section class="page" id="page-execution">
 <div class="kpis"><div class="kpi"><div class="name">EXECUTADOS</div><div class="value" id="e-done">0</div></div><div class="kpi"><div class="name">NÃO EXECUTADOS</div><div class="value" id="e-open">0</div></div><div class="kpi"><div class="name">EXECUTADOS COM FOTOS</div><div class="value" id="e-photo">0%</div></div><div class="kpi"><div class="name">EXECUTADOS SEM DATA</div><div class="value" id="e-nodate">0</div></div><div class="kpi"><div class="name">CANCELADOS</div><div class="value" id="e-cancel">0</div></div><div class="kpi"><div class="name">TAXA DE EXECUÇÃO*</div><div class="value" id="e-rate">0%</div><div class="detail">Executados / não cancelados</div></div></div>
 <div class="grid"><div class="panel"><h3>Execução por PI / parceira</h3><div class="chartbox"><canvas id="c-execpi"></canvas></div></div><div class="panel"><h3>Execução por ciclo</h3><div class="chartbox"><canvas id="c-execcycle"></canvas></div></div></div>
-<div class="panel tablepanel"><div class="tabletop"><h3>Projetos em execução</h3><span class="small muted" id="execcount"></span></div><div class="tablewrap"><table><thead><tr><th>Projeto</th><th>Cidade</th><th>PI</th><th>Situação</th><th>Data de conclusão</th><th>Ciclo</th><th>Fotos</th><th>Observação</th></tr></thead><tbody id="exectable"></tbody></table></div></div>
+<div class="panel tablepanel"><div class="tabletop"><h3>Projetos em execução</h3><span class="small muted" id="execcount"></span></div><div class="tablewrap"><table><thead><tr><th>Projeto</th><th>Cidade</th><th>PI</th><th>Data de conclusão</th><th>Ciclo</th><th>Fotos</th><th>Observação</th></tr></thead><tbody id="exectable"></tbody></table></div></div>
 </section>
 <section class="page" id="page-finalizing">
 <div class="notice">Acompanhamento dos projetos por ciclo, incluindo projetos em andamento para finalização e projetos já finalizados. A lista é ordenada da data mais antiga para a mais recente. Os valores de orçamento e As Built podem ser editados diretamente na tabela.</div>
@@ -251,7 +277,599 @@ td.actions{position:sticky;right:0;background:#fff}
  </div>
  <div class="panel tablepanel"><div class="tabletop"><h3>Controle financeiro por projeto</h3><span class="small muted" id="finance-count-label"></span></div>
  <div class="tabletop"><div><label for="finance-cycle-filter">FILTRAR GRÁFICO POR CICLO</label><select id="finance-cycle-filter"><option value="">Todos os ciclos</option></select></div></div>
- <div class="panel"><h3>Comparativo de valor orçado xindex (4).html…]()
+ <div class="panel"><h3>Comparativo de valor orçado x As Built por ciclo/projeto</h3><div class="chartbox"><canvas id="finance-comparison-chart"></canvas></div></div>
+ <div class="notice">Esta aba é preenchida automaticamente ao importar a aba RESUMO da planilha. Cada valor é lido exclusivamente de sua própria coluna. Você também pode corrigir os valores diretamente aqui.</div>
+ <div class="tablewrap"><table class="finance-table"><thead><tr><th>CICLO</th><th>NÚMERO DO PROJETO</th><th>VALOR ORÇADO</th><th>VALOR AS BUILT</th></tr></thead><tbody id="financeTable"></tbody><tfoot><tr><td colspan="2">TOTAL</td><td id="finance-foot-budget">R$ 0,00</td><td id="finance-foot-asbuilt">R$ 0,00</td></tr></tfoot></table></div></div>
+</section></div>
+<p class="small muted" style="margin:13px 3px">Carteira compartilhada: os dados são carregados e armazenados no Supabase. As alterações feitas pelo administrador são sincronizadas para os demais usuários. Exporte uma cópia Excel periodicamente como backup.</p>
+</main>
+<script>
+let data=[], metas=[], manualPendencias=[], chartRefs={}; const $=id=>document.getElementById(id);
+const cols={type:['TIPO','TIPO DE SERVIÇO','CLASSIFICAÇÃO','CLASSIFICACAO'],statusSGO:['STATUS SGO','SITUAÇÃO SGO','SITUACAO SGO','SGO'],project:['PROJETO','Nº PROJETO','NUMERO DO PROJETO'],proj:['PROJ','VERSAO PROJ','VERSÃO PROJ'],reference:['REFERÊNCIA','REFERENCIA'],projectType:['TIPO DE PROJETO'],city:['CIDADE','MUNICIPIO'],pi:['PI','PARCEIRA'],reg:['DATA REGULATÓRIA','DATA REGULATORIA'],days:['DIAS RESTANTES'],deadline:['PRAZO'],year:['ANO'],doneDate:['DATA DE CONCLUSÃO','DATA DE CONCLUSAO'],cycle:['CICLO'],photos:['FOTOS ANEXADAS?','FOTOS ANEXADAS'],status:['SITUAÇÃO','SITUACAO','STATUS'],obs:['OBS','OBSERVAÇÃO','OBSERVACAO'],budget:['VALOR ORÇ.','VALOR ORÇADO','VALOR ORÇADO R$','VALOR ORÇAMENTO','VALOR DO ORÇAMENTO','ORÇADO','VALOR ORCADO','VALOR ORCADO R$','VALOR ORCAMENTO','VALOR DO ORCAMENTO'],asbuilt:['VALOR ASBUILT','VALOR AS BUILT','VALOR AS BUILT R$','ASBUILT','VALOR ASBUILT','VALOR DO AS BUILT','VALOR AS BUILT (PONTO R$ 112,46)']};
+const norm=x=>String(x??'').trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+// Normalização específica de cabeçalhos: ignora espaços, pontos, parênteses, acentos e símbolos.
+const headerNorm=x=>norm(x).replace(/[^A-Z0-9]/g,'');
+function get(r,k){
+ // Os campos financeiros têm prioridade nas chaves padronizadas gravadas após a importação.
+ if(k==='budget'&&Object.prototype.hasOwnProperty.call(r,'VALOR ORÇ.'))return r['VALOR ORÇ.'];
+ if(k==='asbuilt'&&Object.prototype.hasOwnProperty.call(r,'VALOR AS BUILT'))return r['VALOR AS BUILT'];
+ let names=(cols[k]||[]).map(headerNorm),key=Object.keys(r).find(x=>names.includes(headerNorm(x)));return key===undefined?'':r[key]
+}
+function moneySourceValue(row,kind){
+ // Leitura estrita: cada indicador só pode vir de seu próprio cabeçalho.
+ const keys=Object.keys(row||{});
+ const aliases=kind==='budget'
+  ? ['VALOR ORÇADO','VALOR ORÇ.','VALOR ORÇADO R$','VALOR ORÇAMENTO','VALOR DO ORÇAMENTO','VALOR ORCADO','VALOR ORC.','VALOR ORCAMENTO','VALOR DO ORCAMENTO']
+  : ['VALOR ASBUILT','VALOR AS BUILT','VALOR ASBUILT R$','VALOR AS BUILT R$','ASBUILT','AS BUILT','VALOR DO AS BUILT','VALOR DO ASBUILT'];
+ const accepted=new Set(aliases.map(headerNorm));
+ const key=keys.find(k=>accepted.has(headerNorm(k)));
+ return key===undefined?'':row[key];
+}
+function str(v){if(v===null||v===undefined)return '';if(v instanceof Date&&!isNaN(v))return v.toLocaleDateString('pt-BR');if(typeof v==='number'&&v>20000&&v<80000)return new Date(Math.round((v-25569)*86400000)).toLocaleDateString('pt-BR');return String(v).trim()}
+function normalizeEmptyDates(rows){(rows||[]).forEach(r=>{if(!str(get(r,'reg')))setField(r,'reg','-');if(!str(get(r,'doneDate')))setField(r,'doneDate','-')});return rows}
+function dateVal(v){if(v instanceof Date&&!isNaN(v))return new Date(v.getFullYear(),v.getMonth(),v.getDate());if(typeof v==='number'&&v>20000&&v<80000)return new Date(Math.round((v-25569)*86400000));let s=String(v??'').trim();if(!s||s==='-')return null;let iso=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(iso)return new Date(+iso[1],+iso[2]-1,+iso[3]);let m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return new Date(+m[3],+m[2]-1,+m[1]);let d=new Date(s);return isNaN(d)?null:new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function daysTo(r){let d=dateVal(get(r,'reg'));if(!d)return null;return Math.ceil((d-new Date(new Date().setHours(0,0,0,0)))/86400000)}
+function daysRemainingFormula(r){const n=daysTo(r);return n===null?'':n}
+function yearValue(r){const y=str(get(r,'year'));if(y)return y;const d=dateVal(get(r,'reg'));return d?String(d.getFullYear()):''}
+function deadlineFormula(r){const n=daysTo(r);if(n===null)return '';if(n<0)return 'Vencido';if(n<=15)return 'Menos de 15 dias';if(n<=30)return 'Menos de 30 dias';return 'Acima de 30 dias'}
+function done(r){return norm(str(get(r,'status')))==='EXECUTADO'}function cancel(r){return norm(str(get(r,'status')))==='CANCELADO'}
+function isOpen(r){return !done(r)&&!cancel(r)}
+function statusClass(v){
+ const n=norm(v);
+ if(n==='CANCELADO')return 'status-cancelado';
+ if(n==='SUSPENSO')return 'status-suspenso';
+ if(n==='FINALIZAR')return 'status-finalizar';
+ if(n==='EM VIABILIDADE')return 'status-viabilidade';
+ if(n==='REPROGRAMAR')return 'status-reprogramar';
+ if(n==='PEND PROGRAMACAO')return 'status-pend-programacao';
+ if(n==='PROGRAMACAO PARCIAL')return 'status-programacao-parcial';
+ if(n==='EXECUTADO')return 'status-executado';
+ return '';
+}
+function tag(v){let cl=statusClass(v);return `<span class="tag ${cl}">${esc(v||'—')}</span>`}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function uniq(k){return [...new Set(data.map(r=>str(get(r,k))).filter(v=>v&&v!=='-'))].sort((a,b)=>a.localeCompare(b,'pt-BR'))}
+function fill(id,vals,all){let el=$(id),old=el.value;el.innerHTML=`<option value="">${all}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');el.value=vals.includes(old)?old:''}
+function filtered(){let q=norm($('q').value),doneDate=$('f-doneDate').value;return data.filter(r=>(!$('f-type').value||((str(get(r,'type'))||'Não classificado')===$('f-type').value))&&(!q||['project','city','obs','statusSGO','projectType'].some(k=>norm(str(get(r,k))).includes(q)))&&(!$('f-city').value||str(get(r,'city'))===$('f-city').value)&&(!$('f-status').value||str(get(r,'status'))===$('f-status').value)&&(!$('f-statusSGO').value||str(get(r,'statusSGO'))===$('f-statusSGO').value)&&(!doneDate||isoDate(get(r,'doneDate'))===doneDate)&&(!$('f-projectType').value||str(get(r,'projectType'))===$('f-projectType').value)&&(!$('f-pi').value||str(get(r,'pi'))===$('f-pi').value)&&(!$('f-reference').value||str(get(r,'reference'))===$('f-reference').value)&&(!$('f-cycle').value||str(get(r,'cycle'))===$('f-cycle').value)&&(!$('f-photos').value||norm(str(get(r,'photos')))===$('f-photos').value))}
+function group(rows,k){let m={};rows.forEach(r=>{let x=str(get(r,k))||'Não informado';m[x]=(m[x]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function stableColor(label){
+ const key=norm(label);
+ const statusColors={'CANCELADO':'#8b0000','SUSPENSO':'#e5a0a0','FINALIZAR':'#69a9e8','EM VIABILIDADE':'#a986d1','REPROGRAMAR':'#333333','PEND PROGRAMACAO':'#123b70','PROGRAMACAO PARCIAL':'#f4a340','EXECUTADO':'#23834d','VIABILIZADO':'#2c9caa'};
+ if(statusColors[key])return statusColors[key];
+ const palette=['#2563a6','#2c9caa','#d39a37','#7d79b7','#ca6d62','#4d9b70','#8192a5','#bd83a7','#8da94a','#a88762','#4f7599','#b7a24a'];
+ let hash=0;for(let i=0;i<key.length;i++)hash=(hash*31+key.charCodeAt(i))>>>0;
+ return palette[hash%palette.length];
+}
+function chart(id,type,entries,horizontal=false){if(chartRefs[id])chartRefs[id].destroy();let el=$(id);if(!el)return;chartRefs[id]=new Chart(el,{type,data:{labels:entries.map(x=>x[0]),datasets:[{label:'Projetos',data:entries.map(x=>x[1]),backgroundColor:entries.map(x=>stableColor(x[0])),borderWidth:0,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:horizontal?'y':'x',plugins:{legend:{display:type==='doughnut',position:'bottom'}},scales:type==='doughnut'?{}:{x:{ticks:{autoSkip:true,maxRotation:0}},y:{beginAtZero:true,ticks:{precision:0}}}}})}
+function table(id,rows,keys){$(id).innerHTML=rows.length?rows.slice(0,1500).map(r=>'<tr>'+keys.map(k=>{let v=str(get(r,k));if(k==='status')v=tag(v);else if(k==='reg'||k==='doneDate'){const d=dateVal(get(r,k));v=d?d.toLocaleDateString('pt-BR'):'-';}else v=esc(v)||'—';if(k==='obs'){const idx=data.indexOf(r);return `<td class="obs"><textarea class="table-observation" data-table-obs="${idx}" rows="2" aria-label="Editar observação">${esc(str(get(r,'obs')))}</textarea></td>`}return `<td class="${k==='obs'?'obs':''}">${v}</td>`}).join('')+'</tr>').join(''):'<tr><td colspan="'+keys.length+'" class="empty">Nenhum registro encontrado.</td></tr>'}
+function set(id,v){$(id).textContent=v}
+
+function renderManualPendencias(){
+ const body=$('manual-pending-table');if(!body)return;
+ body.innerHTML=manualPendencias.length?manualPendencias.map((p,i)=>`<tr><td>${esc(p.tipo)}</td><td>${esc(p.projeto||'—')}</td><td>${esc(p.responsavel||'—')}</td><td>${esc(p.data?new Date(p.data+'T00:00:00').toLocaleDateString('pt-BR'):'—')}</td><td style="white-space:normal;min-width:260px">${esc(p.descricao)}</td><td><button type="button" class="rowbtn row-delete" data-delete-manual-pending="${i}">Excluir</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Nenhuma pendência avulsa cadastrada.</td></tr>';
+}
+
+function renderPendingLedger(projectRows){
+ const body=$('pendingtable');if(!body)return;
+ const projectHtml=projectRows.map(r=>{
+   const idx=data.indexOf(r);
+   const due=dateVal(get(r,'deadline'));
+   return `<tr><td>Projeto</td><td>${esc(str(get(r,'project'))||'—')}</td><td>${esc(str(get(r,'city'))||'—')}</td><td>${esc(str(get(r,'pi'))||'—')}</td><td>${tag(str(get(r,'status')))}</td><td>${due?due.toLocaleDateString('pt-BR'):'—'}</td><td style="white-space:normal;min-width:220px">${esc(str(get(r,'obs'))||'Projeto em acompanhamento')}</td><td>—</td></tr>`;
+ }).join('');
+ const manualHtml=manualPendencias.map((p,i)=>{
+   const project=data.find(r=>str(get(r,'project'))===String(p.projeto||'').trim());
+   return `<tr><td>Pendência ${esc(p.tipo||'Individual')}</td><td>${esc(p.projeto||'—')}</td><td>${esc(project?str(get(project,'city')):'—')}</td><td>${esc(p.responsavel|| (project?str(get(project,'pi')):'—'))}</td><td>${esc(p.tipo||'Individual')}</td><td>${esc(p.data?new Date(p.data+'T00:00:00').toLocaleDateString('pt-BR'):'—')}</td><td style="white-space:normal;min-width:220px">${esc(p.descricao)}</td><td><button type="button" class="rowbtn row-delete" data-delete-ledger-pending="${i}">Excluir</button></td></tr>`;
+ }).join('');
+ const all=projectHtml+manualHtml;
+ body.innerHTML=all||'<tr><td colspan="8" class="empty">Nenhuma pendência ou projeto em acompanhamento.</td></tr>';
+}
+function render(){updateServiceCounts();populateIndependentCycleFilters();let d=filtered(),n=d.length,executed=d.filter(done),canceled=d.filter(cancel),open=d.filter(isOpen),photos=d.filter(r=>norm(str(get(r,'photos')))==='SIM');
+set('k-total',n);set('k-done',executed.length);set('k-done-pct',(n?Math.round(executed.length/n*100):0)+'% da carteira');set('k-open',open.length);set('k-cancel',canceled.length);set('k-photos',(n?Math.round(photos.length/n*100):0)+'%');
+let overdue=open.filter(r=>daysTo(r)!==null&&daysTo(r)<0);set('k-overdue',overdue.length);
+chart('c-status','doughnut',group(d,'status'));chart('c-cycle','bar',group(d,'cycle'));chart('c-pi','bar',group(d,'pi'));
+ // Controle financeiro e gráfico possuem filtro de ciclo independente da carteira geral.
+ renderFinanceView();
+ if(chartRefs['c-budget-asbuilt'])chartRefs['c-budget-asbuilt'].destroy();
+chart('c-city','bar',group(d,'city').slice(0,12),true);
+const programmingCycle=$('programming-cycle-filter')?.value||'';
+const programBase=data.filter(r=>['FINALIZAR','REPROGRAMAR'].includes(norm(str(get(r,'status'))))&&(!programmingCycle||str(get(r,'cycle'))===programmingCycle));
+const final=programBase.filter(r=>norm(str(get(r,'status')))==='FINALIZAR');
+const reprog=programBase.filter(r=>norm(str(get(r,'status')))==='REPROGRAMAR');
+const noCycle=programBase.filter(r=>!str(get(r,'cycle'))||str(get(r,'cycle'))==='-');
+[['p-final',final.length],['p-reprog',reprog.length],['p-nocycle',noCycle.length],['p-cycle',programBase.length-noCycle.length]].forEach(x=>set(x[0],x[1]));
+chart('c-prog','doughnut',group(programBase,'status'));
+chart('c-progcycle','bar',group(programBase,'cycle'));
+const today=new Date();today.setHours(0,0,0,0);
+const toFinalize=sortOldestFirst(final.filter(r=>{const due=dateVal(get(r,'doneDate'));return due&&due>=today;}));
+set('progcount',toFinalize.length+' projetos a finalizar com data de conclusão a partir de hoje');
+table('progtable',toFinalize,['project','city','pi','cycle','status','doneDate','obs']);
+let withObs=open.filter(r=>str(get(r,'obs'))&&str(get(r,'obs'))!=='-'),noObs=open.length-withObs.length;[['b-withobs',withObs.length],['b-noobs',noObs],['b-suspended',d.filter(r=>norm(str(get(r,'status')))==='SUSPENSO').length],['b-viability',d.filter(r=>norm(str(get(r,'status')))==='EM VIABILIDADE').length],['b-reprogram',reprog.length],['b-nophoto',d.filter(r=>norm(str(get(r,'photos')))!=='SIM').length]].forEach(x=>set(x[0],x[1]));
+let reasons={};withObs.forEach(r=>{let s=str(get(r,'obs')).replace(/\s+/g,' ');let label=s.length>58?s.slice(0,58)+'…':s;reasons[label]=(reasons[label]||0)+1});chart('c-reasons','bar',Object.entries(reasons).sort((a,b)=>b[1]-a[1]).slice(0,10),true);chart('c-pendingpi','bar',group(open,'pi'));set('pendingcount',open.length+' projetos');renderPendingLedger(open);renderManualPendencias();
+let noncancel=d.filter(r=>!cancel(r)),execPhoto=executed.filter(r=>norm(str(get(r,'photos')))==='SIM'),noDate=executed.filter(r=>!dateVal(get(r,'doneDate')));[['e-done',executed.length],['e-open',open.length],['e-photo',(executed.length?Math.round(execPhoto.length/executed.length*100):0)+'%'],['e-nodate',noDate.length],['e-cancel',canceled.length],['e-rate',(noncancel.length?Math.round(executed.length/noncancel.length*100):0)+'%']].forEach(x=>set(x[0],x[1]));
+const executionStatuses=new Set(['EM VIABILIDADE','PEND PROGRAMACAO','PROGRAMACAO PARCIAL','REPROGRAMAR','FINALIZAR']);const executionRows=d.filter(r=>executionStatuses.has(norm(str(get(r,'status')))));chart('c-execpi','bar',group(executionRows,'pi'));chart('c-execcycle','bar',group(executionRows,'cycle'));set('execcount',executionRows.length+' projetos');table('exectable',executionRows,['project','city','pi','doneDate','cycle','photos','obs']);
+let buckets={'Vencidos':0,'Até 15 dias':0,'16 a 30 dias':0,'Acima de 30 dias':0,'Sem data':0};open.forEach(r=>{let x=daysTo(r);if(x===null)buckets['Sem data']++;else if(x<0)buckets.Vencidos++;else if(x<=15)buckets['Até 15 dias']++;else if(x<=30)buckets['16 a 30 dias']++;else buckets['Acima de 30 dias']++});
+[['t-overdue',buckets.Vencidos],['t-15',buckets['Até 15 dias']],['t-30',buckets['16 a 30 dias']],['t-30plus',buckets['Acima de 30 dias']],['t-nodate',buckets['Sem data']]].forEach(x=>set(x[0],x[1]));chart('c-deadline','doughnut',Object.entries(buckets));chart('c-month','bar',group(d,'cycle'));
+let metaText=metas.length?metas.join(' | '):'Nenhuma meta tabular identificada';set('targetinfo',metaText);set('t-target',metas.length?'Ver':'—');set('t-targetlabel',metas.length?'Meta localizada em outra aba':'Sem meta identificada');
+set('allcount',d.length+' registros · '+d.filter(r=>str(get(r,'type'))==='Manutenção RD').length+' Manutenção RD · '+d.filter(r=>str(get(r,'type'))==='Obras RD').length+' Obras RD');renderEditableTable(d);renderFinalizing(data);
+}
+function readMeta(wb){metas=[];wb.SheetNames.filter(s=>norm(s)!=='RESUMO').forEach(name=>{let a=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:''});let hits=[];a.forEach(row=>{let cells=row.map(str).filter(x=>x);if(cells.length>=2&&cells.some(x=>/\b(JAN|FEV|MAR|ABR|MAI|JUN|JUL|AGO|SET|OUT|NOV|DEZ)\s*-\s*\d{2,4}\b/i.test(x))){hits.push(cells.slice(0,6).join(' · '))}});if(hits.length)metas.push(name+': '+hits.slice(0,8).join(' / '))})}
+$('file').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{
+ if(!window.XLSX)throw Error('Biblioteca Excel não carregada. Verifique sua conexão com a internet e recarregue a página.');
+ let wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});
+ let sheet=wb.SheetNames.find(s=>norm(s)==='RESUMO')||wb.SheetNames[0];
+ let imported=XLSX.utils.sheet_to_json(wb.Sheets[sheet],{defval:''});
+ if(!imported.length)throw Error('A aba principal não contém linhas de dados.');
+ let required=['project','city','status'];
+ let missing=required.filter(k=>!Object.keys(imported[0]).some(c=>cols[k].map(norm).includes(norm(c))));
+ if(missing.length)throw Error('Colunas essenciais não encontradas: '+missing.join(', '));
+ const forcedType=selectedService();
+ imported.forEach(r=>{
+  const sourceType=str(get(r,'type'));
+  setField(r,'type',forcedType||sourceType||'Não classificado');
+  // Grava os campos financeiros em chaves padronizadas, independentemente do título original no Excel.
+  r['VALOR ORÇ.']=moneyNumber(moneySourceValue(r,'budget'));
+  r['VALOR AS BUILT']=moneyNumber(moneySourceValue(r,'asbuilt'));
+ });
+ // A aba RESUMO é uma carteira completa: substitui registros já importados do mesmo projeto
+ // em vez de anexá-los novamente e duplicar os totais do gráfico. Mantém cadastros locais ausentes no Excel.
+ const importedKeys=new Set(imported.map(r=>headerNorm(r['PROJETO'])+'|'+headerNorm(r['TIPO'])));
+ const localOnly=data.filter(r=>!importedKeys.has(headerNorm(r['PROJETO'])+'|'+headerNorm(r['TIPO'])));
+ data=normalizeEmptyDates([...imported,...localOnly]);
+ readMeta(wb);
+ ['city','status','statusSGO','pi','cycle','projectType'].forEach(k=>fill('f-'+k,uniq(k),(k==='cycle'||k==='statusSGO'||k==='projectType')?'Todos':'Todas'));
+ $('noData').style.display='none';$('app').style.display='block';
+ const importedBudget=imported.reduce((s,r)=>s+moneyNumber(moneySourceValue(r,'budget')),0);
+ const importedAsbuilt=imported.reduce((s,r)=>s+moneyNumber(moneySourceValue(r,'asbuilt')),0);
+ $('filemeta').textContent=f.name+' · '+imported.length+' projetos lidos · '+data.length+' no total · Orçado: '+brl(importedBudget)+' · As Built: '+brl(importedAsbuilt)+' · aba '+sheet+(forcedType?' · classificados como '+forcedType:'');
+ $('updated').textContent='Importado em '+new Date().toLocaleString('pt-BR');
+ if(typeof refreshFilters==='function')refreshFilters();updateServiceCounts();render();const cloudSaved=await persistLocal();if(!cloudSaved){$('filemeta').textContent+=' · ATENÇÃO: a importação ficou apenas neste navegador; o Supabase não confirmou a gravação. Não atualize a página até corrigir a conexão.';return}try{localStorage.removeItem('centralGestaoObrasRD_reset_v1')}catch(e){}$('filemeta').textContent+=' · Gravação confirmada no Supabase.';
+ }catch(err){alert('Falha ao importar: '+err.message)}finally{$('file').value=''}});
+['q','f-type','f-city','f-status','f-statusSGO','f-doneDate','f-projectType','f-pi','f-reference','f-cycle','f-photos'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',()=>{if(id==='f-type')$('programming-cycle-filter')?.addEventListener('change',()=>render());
+document.querySelectorAll('.service-tab').forEach(x=>x.classList.toggle('active',x.dataset.service===$('f-type').value));render()}));
+function updateServiceCounts(){set('count-all',data.length);set('count-maint',data.filter(r=>norm(str(get(r,'type')))==='MANUTENCAO RD').length);set('count-works',data.filter(r=>norm(str(get(r,'type')))==='OBRAS RD').length)}
+document.querySelectorAll('.service-tab').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.service;$('f-type').value=v;document.querySelectorAll('.service-tab').forEach(x=>x.classList.toggle('active',x===b));render()}));
+$('clear').onclick=()=>{['q','f-type','f-city','f-status','f-statusSGO','f-doneDate','f-projectType','f-pi','f-reference','f-cycle','f-photos'].forEach(id=>$(id).value='');document.querySelectorAll('.service-tab').forEach(x=>x.classList.toggle('active',x.dataset.service===''));render()};
+
+$('clear-manual-pendings')?.addEventListener('click',async()=>{
+ if(!isAdmin){alert('Somente o administrador pode zerar as pendências.');return;}
+ if(!manualPendencias.length){alert('Não há pendências avulsas cadastradas.');return;}
+ if(!confirm('Deseja excluir TODAS as pendências avulsas cadastradas? Esta ação será sincronizada com o Supabase.'))return;
+ const previous=[...manualPendencias];
+ manualPendencias=[];
+ render();
+ const ok=await persistLocal();
+ if(!ok){manualPendencias=previous;render();alert('Não foi possível confirmar a exclusão no Supabase. As pendências foram restauradas nesta tela.');}
+});
+$('add-manual-pending')?.addEventListener('click',async()=>{
+ if(!isAdmin){alert('Somente o administrador pode cadastrar pendências.');return;}
+ const descricao=$('manual-pending-description').value.trim();
+ if(!descricao){alert('Informe a descrição da pendência.');$('manual-pending-description').focus();return;}
+ const entry={id:Date.now().toString(),tipo:$('manual-pending-type').value,projeto:$('manual-pending-project').value.trim(),responsavel:$('manual-pending-owner').value.trim(),data:$('manual-pending-date').value,descricao};
+ manualPendencias.push(entry);
+ $('manual-pending-description').value='';$('manual-pending-project').value='';$('manual-pending-owner').value='';$('manual-pending-date').value='';
+ render();const ok=await persistLocal();if(!ok){manualPendencias=manualPendencias.filter(p=>p.id!==entry.id);render();alert('Não foi possível salvar a pendência no Supabase. A inclusão foi desfeita para evitar divergência.');}
+});
+$('pendingtable')?.addEventListener('click',async e=>{
+ const btn=e.target.closest('[data-delete-ledger-pending]');if(!btn)return;
+ if(!isAdmin){alert('Somente o administrador pode excluir pendências.');return;}
+ const i=Number(btn.dataset.deleteLedgerPending);if(!Number.isInteger(i)||!manualPendencias[i])return;
+ if(!confirm('Excluir esta pendência do controle?'))return;
+ const previous=[...manualPendencias];manualPendencias.splice(i,1);
+ render();const ok=await persistLocal();
+ if(!ok){manualPendencias=previous;render();alert('Não foi possível confirmar a exclusão no Supabase. A pendência foi restaurada.');}
+});
+$('manual-pending-table')?.addEventListener('click',async e=>{
+ const btn=e.target.closest('[data-delete-manual-pending]');if(!btn)return;
+ if(!isAdmin){alert('Somente o administrador pode excluir pendências.');return;}
+ const i=Number(btn.dataset.deleteManualPending);if(!Number.isInteger(i)||!manualPendencias[i])return;
+ if(!confirm('Excluir esta pendência?'))return;
+ const previous=[...manualPendencias];manualPendencias.splice(i,1);render();const ok=await persistLocal();if(!ok){manualPendencias=previous;render();alert('A exclusão não foi confirmada no Supabase. A pendência foi restaurada.');}
+});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('page-'+b.dataset.page).classList.add('active')});
+$('export').onclick=()=>{let d=filtered();if(!d.length){alert('Não há registros para exportar.');return}let keys=['project','city','pi','reg','days','deadline','doneDate','cycle','photos','status','budget','asbuilt','obs'];let labels=['PROJETO','CIDADE','PI','DATA REGULATÓRIA','DIAS RESTANTES','PRAZO','DATA DE CONCLUSÃO','CICLO','FOTOS ANEXADAS?','SITUAÇÃO','VALOR ORÇADO','VALOR AS BUILT','OBS'];let csv=[labels,...d.map(r=>keys.map(k=>k==='days'?daysRemainingFormula(r):k==='deadline'?deadlineFormula(r):str(get(r,k))))].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='carteira_filtrada.csv';a.click();URL.revokeObjectURL(url)};
+
+const fieldNames={type:'TIPO DE SERVIÇO',statusSGO:'STATUS SGO',project:'PROJETO',proj:'PROJ',reference:'REFERÊNCIA',city:'CIDADE',pi:'PI',reg:'DATA REGULATÓRIA',deadline:'PRAZO',doneDate:'DATA DE CONCLUSÃO',cycle:'CICLO',photos:'FOTOS ANEXADAS?',status:'SITUAÇÃO',obs:'OBSERVAÇÃO',budget:'VALOR ORÇ.',asbuilt:'VALOR AS BUILT'};
+function setField(r,k,v){const aliases=(cols[k]||[]).map(norm);let key=Object.keys(r).find(x=>aliases.includes(norm(x)));if(!key)key=fieldNames[k]||k.toUpperCase();r[key]=v}
+function isoDate(v){const d=dateVal(v);if(!d)return '';return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function editableInput(r,k,idx){
+ const val=k==='year'?yearValue(r):str(get(r,k));
+ if(k==='type')return `<select class="editcell" data-row="${idx}" data-key="type"><option ${val==='Manutenção RD'?'selected':''}>Manutenção RD</option><option ${val==='Obras RD'?'selected':''}>Obras RD</option><option ${(!val||val==='Não classificado')?'selected':''}>Não classificado</option></select>`;
+ if(k==='proj'){
+  const current=norm(val).replace(/[^A-Z0-9]/g,'');
+  return `<select class="editcell proj-select" data-row="${idx}" data-key="proj"><option value="">-</option><option value="V1" ${current==='V1'?'selected':''}>V1</option><option value="V2" ${current==='V2'?'selected':''}>V2</option></select>`;
+ }
+ if(k==='photos')return `<select class="editcell" data-row="${idx}" data-key="photos"><option ${norm(val)==='SIM'?'selected':''}>SIM</option><option ${norm(val)==='NAO'?'selected':''}>NÃO</option><option ${!val?'selected':''} value="">—</option></select>`;
+  if(k==='status'){
+   const options=['CANCELADO','SUSPENSO','FINALIZAR','EM VIABILIDADE','REPROGRAMAR','PEND PROGRAMAÇÃO','PROGRAMAÇÃO PARCIAL','EXECUTADO'];
+   const current=val||'';
+   const optionStyles={'CANCELADO':'background:#8b0000;color:#fff','SUSPENSO':'background:#f4a6a6;color:#651515','FINALIZAR':'background:#b9dcff;color:#123b63','EM VIABILIDADE':'background:#d9c2f0;color:#45206b','REPROGRAMAR':'background:#222;color:#fff','PEND PROGRAMAÇÃO':'background:#123b70;color:#fff','PROGRAMAÇÃO PARCIAL':'background:#f4a340;color:#492600','EXECUTADO':'background:#176b3a;color:#fff'};
+   return `<select class="editcell status-cell ${statusClass(current)}" data-row="${idx}" data-key="status"><option value="">Selecione</option>${options.map(x=>`<option style="${optionStyles[x]||''}" ${norm(current)===norm(x)?'selected':''}>${x}</option>`).join('')}${current&&!options.some(x=>norm(x)===norm(current))?`<option selected>${esc(current)}</option>`:''}</select>`;
+  }
+  if(k==='year')return `<input class="editcell year-cell" type="number" min="2000" max="2100" data-row="${idx}" data-key="year" value="${esc(val|| (dateVal(get(r,'reg'))?dateVal(get(r,'reg')).getFullYear():'') )}">`;
+ if(k==='reg'||k==='doneDate'){
+  const d=dateVal(val),formatted=d?d.toLocaleDateString('pt-BR') : '-';
+  return `<input class="editcell date date-text" type="text" inputmode="numeric" maxlength="10" placeholder="01/12/2000" data-row="${idx}" data-key="${k}" value="${formatted}" aria-label="Data no formato DD/MM/AAAA">`;
+ }
+ if(k==='obs')return `<textarea class="editcell obs-edit" rows="2" data-row="${idx}" data-key="obs" title="Editar observação">${esc(val)}</textarea>`;
+ if(k==='budget'||k==='asbuilt')return `<input class="editcell money-input" type="text" inputmode="decimal" data-row="${idx}" data-key="${k}" value="${val!==''?esc(brl(val)):''}" title="Editar ${fieldNames[k]}" placeholder="R$ 0,00" aria-label="${fieldNames[k]} em reais">`;
+ const cls=k==='project'?'project-compact':k==='reference'?'reference-roomy':k==='city'?'city-roomy':k==='obs'?'wide':'';
+ return `<input class="editcell ${cls}" type="text" data-row="${idx}" data-key="${k}" value="${esc(val)}" title="Editar ${fieldNames[k]}">`;
+}
+function renderFinanceTable(financeRows,sourceRows){
+ const body=$('financeTable'); if(!body)return;
+ const totalBudget=financeRows.reduce((s,r)=>s+r.budget,0),totalAsbuilt=financeRows.reduce((s,r)=>s+r.asbuilt,0);
+ body.innerHTML=financeRows.length?financeRows.map((r,i)=>{const idx=data.indexOf(sourceRows[i]);return `<tr><td>${esc(r.cycle||'—')}</td><td>${esc(r.project)}</td><td><input class="money-input" type="text" inputmode="decimal" data-finance-row="${idx}" data-finance-key="budget" value="${r.budget?esc(brl(r.budget)):''}" placeholder="R$ 0,00"></td><td><input class="money-input" type="text" inputmode="decimal" data-finance-row="${idx}" data-finance-key="asbuilt" value="${r.asbuilt?esc(brl(r.asbuilt)):''}" placeholder="R$ 0,00"></td></tr>`}).join(''):'<tr><td colspan="4" class="empty">Importe a planilha para preencher o controle financeiro.</td></tr>';
+ set('finance-total-budget',brl(totalBudget));set('finance-total-asbuilt',brl(totalAsbuilt));set('finance-count',financeRows.length);set('finance-count-label',financeRows.length+' projetos');set('finance-foot-budget',brl(totalBudget));set('finance-foot-asbuilt',brl(totalAsbuilt));
+}
+function populateIndependentCycleFilters(){
+ const cycles=[...new Set(data.map(r=>str(get(r,'cycle'))).filter(v=>v&&v!=='-'))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+ ['finance-cycle-filter','finalizing-cycle-filter','programming-cycle-filter'].forEach(id=>{const el=$(id);if(!el)return;const old=el.value;el.innerHTML='<option value="">Todos os ciclos</option>'+cycles.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');el.value=cycles.includes(old)?old:'';});
+}
+function renderFinanceView(){
+ populateIndependentCycleFilters();
+ const cycle=$('finance-cycle-filter')?.value||'';
+ const rows=filtered().filter(r=>!cycle||str(get(r,'cycle'))===cycle);
+ const financeRows=rows.map(r=>({project:str(get(r,'project'))||'Sem número',cycle:str(get(r,'cycle')),budget:moneyNumber(get(r,'budget')),asbuilt:moneyNumber(get(r,'asbuilt'))}));
+ renderFinanceTable(financeRows,rows);
+ const id='finance-comparison-chart';if(chartRefs[id])chartRefs[id].destroy();const canvas=$(id);
+ if(canvas)chartRefs[id]=new Chart(canvas,{type:'bar',data:{labels:financeRows.map(x=>x.project),datasets:[{label:'Valor orçado',data:financeRows.map(x=>x.budget),backgroundColor:'#2563a6',borderRadius:3},{label:'Valor As Built',data:financeRows.map(x=>x.asbuilt),backgroundColor:'#2c9caa',borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom'},tooltip:{callbacks:{label:c=>c.dataset.label+': '+brl(c.raw)}}},scales:{x:{ticks:{autoSkip:true,maxRotation:60,minRotation:30}},y:{beginAtZero:true,ticks:{callback:v=>Number(v).toLocaleString('pt-BR',{notation:'compact',style:'currency',currency:'BRL'})}}}}});
+}
+$('finance-cycle-filter')?.addEventListener('change',renderFinanceView);
+$('programming-cycle-filter')?.addEventListener('change',()=>render());
+$('financeTable')?.addEventListener('change',e=>{const el=e.target.closest('[data-finance-row]');if(!el)return;const r=data[Number(el.dataset.financeRow)];if(!r)return;setField(r,el.dataset.financeKey,moneyNumber(el.value));render();persistLocal()});
+$('financeTable')?.addEventListener('focusin',e=>{const el=e.target.closest('[data-finance-row]');if(el)el.value=el.value?String(moneyNumber(el.value)).replace('.',','):''});
+$('financeTable')?.addEventListener('focusout',e=>{const el=e.target.closest('[data-finance-row]');if(el&&el.value.trim())el.value=brl(moneyNumber(el.value))});
+function renderEditableTable(rows){
+ const body=$('alltable');
+ const filterKeys=['project','type','statusSGO','proj','reference','city','pi','projectType','reg','days','deadline','year','doneDate','cycle','photos','status','obs'];
+ const valueFor=(r,k)=>k==='reg'||k==='doneDate'?(isoDate(get(r,k))||''):k==='days'?String(daysRemainingFormula(r)):k==='deadline'?deadlineFormula(r):k==='year'?String(yearValue(r)??''):str(get(r,k));
+ // Cada cabeçalho recebe a lista completa e atualizada de valores existentes naquele campo.
+ filterKeys.forEach(k=>{const el=document.querySelector(`[data-col-filter="${k}"]`);if(!el)return;const selected=[...el.selectedOptions].map(o=>o.value);const values=[...new Set(data.map(r=>valueFor(r,k)).filter(v=>v&&v!=='-'))].sort((a,b)=>((k==='reg'||k==='doneDate')?a.localeCompare(b):a.localeCompare(b,'pt-BR',{numeric:true,sensitivity:'base'})));el.innerHTML=values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');[...el.options].forEach(o=>o.selected=selected.includes(o.value));});
+ const activeFilters=[...document.querySelectorAll('[data-col-filter]')].map(el=>[el.dataset.colFilter,[...el.selectedOptions].map(o=>norm(o.value))]).filter(([,vals])=>vals.length);
+ let visibleRows=rows.filter(r=>activeFilters.every(([k,vals])=>vals.includes(norm(valueFor(r,k)))));
+ const sortControl=[...document.querySelectorAll('[data-date-sort]')].find(el=>el.value);
+ if(sortControl){const key=sortControl.dataset.dateSort,dir=sortControl.value==='asc'?1:-1;visibleRows=[...visibleRows].sort((a,b)=>{const da=dateVal(get(a,key)),db=dateVal(get(b,key));if(!da&&!db)return 0;if(!da)return 1;if(!db)return -1;return (da-db)*dir;});}
+ body.innerHTML=visibleRows.length?visibleRows.map(r=>{
+  const idx=data.indexOf(r);
+  return `<tr>
+   <td>${editableInput(r,'project',idx)}</td>
+   <td>${editableInput(r,'type',idx)}</td>
+   <td>${editableInput(r,'statusSGO',idx)}</td>
+   <td>${editableInput(r,'proj',idx)}</td>
+   <td>${editableInput(r,'reference',idx)}</td>
+   <td>${editableInput(r,'city',idx)}</td>
+   <td>${editableInput(r,'pi',idx)}</td>
+   <td>${editableInput(r,'projectType',idx)}</td>
+   <td>${editableInput(r,'reg',idx)}</td>
+   <td class="computed">${daysRemainingFormula(r)===''?'—':daysRemainingFormula(r)}</td>
+   <td class="computed">${esc(deadlineFormula(r))||'—'}</td>
+   <td>${editableInput(r,'year',idx)}</td>
+   <td>${editableInput(r,'doneDate',idx)}</td>
+   <td>${editableInput(r,'cycle',idx)}</td>
+   <td>${editableInput(r,'photos',idx)}</td>
+   <td>${editableInput(r,'status',idx)}</td>
+   <td>${editableInput(r,'obs',idx)}</td>
+  </tr>`;
+ }).join(''):'<tr><td colspan="17" class="empty">Nenhum registro encontrado.</td></tr>';
+}
+function moneyNumber(v){if(typeof v==='number')return Number.isFinite(v)?v:0;if(v===null||v===undefined||v==='')return 0;let s=String(v).trim().replace(/R\$/gi,'').replace(/\s/g,'').replace(/[^0-9,().+-]/g,'');if(!s||s==='-')return 0;let negative=/^\(.*\)$/.test(s);s=s.replace(/[()]/g,'');if(s.includes(',')&&s.includes('.')){if(s.lastIndexOf(',')>s.lastIndexOf('.'))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'')}else if(s.includes(','))s=s.replace(',','.');const n=Number(s);return Number.isFinite(n)?(negative?-Math.abs(n):n):0}
+function brl(v){return moneyNumber(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function isToFinalize(r){return ['EXECUCAO','EM EXECUCAO','FINALIZAR','EXECUTADO','FINALIZADO','CONCLUIDO','CONCLUIDA'].includes(norm(str(get(r,'status'))))}
+function finalizingDate(r){return dateVal(get(r,'doneDate'))||dateVal(get(r,'reg'))||null}
+function sortOldestFirst(list){return [...list].sort((a,b)=>{const da=finalizingDate(a),db=finalizingDate(b);if(da&&db)return da-db;if(da)return -1;if(db)return 1;return str(get(a,'project')).localeCompare(str(get(b,'project')),'pt-BR',{numeric:true})})}
+function renderFinalizing(rows){
+ const cycle=$('finalizing-cycle-filter')?.value||'';const list=sortOldestFirst(rows.filter(r=>isToFinalize(r)&&(!cycle||str(get(r,'cycle'))===cycle))),body=$('finalizingTable');
+ let totalBudget=0,totalAsbuilt=0,pending=0;
+ body.innerHTML=list.length?list.map(r=>{const i=data.indexOf(r),budget=moneyNumber(get(r,'budget')),asbuilt=moneyNumber(get(r,'asbuilt'));totalBudget+=budget;totalAsbuilt+=asbuilt;if(!str(get(r,'asbuilt'))||asbuilt===0)pending++;
+ const typ=esc(str(get(r,'type'))||'Não classificado'),status=esc(str(get(r,'status'))||'—');
+ const statusNorm=norm(str(get(r,'status')));const rowClass=statusNorm==='EXECUTADO'||statusNorm==='EXECUTADO'?'project-executed':'project-to-finalize';const tagClass=rowClass==='project-executed'?'green':'amber';return `<tr class="${rowClass}"><td>${esc(str(get(r,'project'))||'—')}</td><td><span class="tag ${tagClass}">${status}</span></td><td>${typ}</td><td>${esc(str(get(r,'cycle'))||'—')}</td><td>${dateVal(get(r,'doneDate'))?dateVal(get(r,'doneDate')).toLocaleDateString('pt-BR'):'-'}</td><td>${brl(budget)}</td><td><input class="money-input" type="text" inputmode="decimal" placeholder="R$ 0,00" value="${moneyNumber(get(r,'asbuilt'))?esc(brl(get(r,'asbuilt'))):''}" data-asbuilt-row="${i}" aria-label="Valor As Built do projeto ${esc(str(get(r,'project')))}"></td><td><textarea class="cycle-issue" rows="2" data-cycle-issue="${i}" placeholder="Descreva o imprevisto que impediu a finalização no ciclo">${esc(str(r['IMPREVISTO CICLO']||''))}</textarea></td></tr>`;
+ }).join(''):'<tr><td colspan="8" class="empty">Nenhum projeto com status EXECUÇÃO ou FINALIZAR nos filtros selecionados.</td></tr>';
+ set('f-count',list.length);set('f-done',list.filter(r=>done(r)||['FINALIZADO','CONCLUIDO','CONCLUIDA'].includes(norm(str(get(r,'status'))))).length);set('f-tofinish',list.filter(r=>!done(r)&&!['FINALIZADO','CONCLUIDO','CONCLUIDA'].includes(norm(str(get(r,'status'))))).length);set('f-budget',brl(totalBudget));set('f-asbuilt',brl(totalAsbuilt));set('f-pending',pending);set('finalizing-count',list.length+' projetos');set('ft-total-projects','Total: '+list.length);set('ft-budget',brl(totalBudget));set('ft-asbuilt',brl(totalAsbuilt));
+}
+document.addEventListener('change',e=>{const el=e.target.closest('[data-table-obs]');if(!el)return;const r=data[Number(el.dataset.tableObs)];if(!r)return;setField(r,'obs',el.value.trim());persistLocal()});
+$('finalizingTable').addEventListener('focusin',e=>{const el=e.target.closest('[data-asbuilt-row]');if(el)el.value=el.value?String(moneyNumber(el.value)).replace('.',','):''});
+$('finalizingTable').addEventListener('focusout',e=>{const el=e.target.closest('[data-asbuilt-row]');if(el&&el.value.trim())el.value=brl(moneyNumber(el.value))});
+$('finalizingTable').addEventListener('change',e=>{const issue=e.target.closest('[data-cycle-issue]');if(!issue)return;const r=data[Number(issue.dataset.cycleIssue)];if(!r)return;r['IMPREVISTO CICLO']=issue.value.trim();persistLocal()});
+$('finalizingTable').addEventListener('change',e=>{const el=e.target.closest('[data-asbuilt-row]');if(!el)return;const r=data[Number(el.dataset.asbuiltRow)];if(!r)return;setField(r,'asbuilt',moneyNumber(el.value));render();persistLocal()});
+$('finalizing-cycle-filter')?.addEventListener('change',()=>renderFinalizing(data));
+$('saveFinalizing').onclick=persistLocal;
+$('exportFinalizing').onclick=()=>{if(!window.XLSX){alert('Biblioteca Excel não carregada.');return}const cycle=$('finalizing-cycle-filter')?.value||'';const list=sortOldestFirst(data.filter(r=>isToFinalize(r)&&(!cycle||str(get(r,'cycle'))===cycle)));const rows=[['PROJETOS','STATUS','TIPO','CICLO','DATA DE CONCLUSÃO','VALOR ORÇ.','VALOR AS BUILT','IMPREVISTO / MOTIVO DA NÃO FINALIZAÇÃO'],...list.map(r=>[str(get(r,'project')),str(get(r,'status')),str(get(r,'type')),str(get(r,'cycle')),str(get(r,'doneDate')),moneyNumber(get(r,'budget')),moneyNumber(get(r,'asbuilt')),str(r['IMPREVISTO CICLO']||'')])];const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(rows);XLSX.utils.book_append_sheet(wb,ws,'A FINALIZAR');XLSX.writeFile(wb,'projetos_a_finalizar_no_ciclo.xlsx')};
+function persistLocal(){try{localStorage.setItem('centralGestaoObrasRD_v2',JSON.stringify(data));$('saveInfo').textContent='Salvo neste navegador às '+new Date().toLocaleTimeString('pt-BR');}catch(e){$('saveInfo').textContent='Não foi possível salvar localmente. Exporte uma cópia Excel/CSV.'}}
+function refreshFilters(){['city','status','pi','cycle','reference'].forEach(k=>fill('f-'+k,uniq(k),k==='cycle'?'Todos':'Todas'))}
+document.querySelectorAll('[data-col-filter]').forEach(el=>el.addEventListener(el.tagName==='INPUT'&&el.type!=='date'?'input':'change',()=>renderEditableTable(filtered())));
+ document.querySelectorAll('[data-date-sort]').forEach(el=>el.addEventListener('change',()=>{if(el.value)document.querySelectorAll('[data-date-sort]').forEach(other=>{if(other!==el)other.value=''});renderEditableTable(filtered())}));
+ $('alltable').addEventListener('focusin',e=>{
+ const date=e.target.closest('.date-empty[data-row]');
+ if(date){date.type='date';date.value='';date.classList.remove('date-empty');}
+ const el=e.target.closest('.money-input[data-row]');if(el)el.value=el.value?String(moneyNumber(el.value)).replace('.',','):'';
+});
+$('alltable').addEventListener('focusout',e=>{
+ const date=e.target.closest('input.date[data-row]');
+ if(date&&date.type==='date'&&!date.value){date.type='text';date.value='-';date.classList.add('date-empty');}
+});
+$('alltable').addEventListener('focusout',e=>{const el=e.target.closest('.money-input[data-row]');if(el&&el.value.trim())el.value=brl(moneyNumber(el.value))});
+$('alltable').addEventListener('change',e=>{
+ const el=e.target.closest('[data-row][data-key]');if(!el)return;
+ const r=data[Number(el.dataset.row)];if(!r)return;
+ const key=el.dataset.key;let value=(key==='budget'||key==='asbuilt')?moneyNumber(el.value):el.value;if(key==='reg'||key==='doneDate'){const m=String(el.value).trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(el.value.trim()&&!m){alert('Informe a data no formato DD/MM/AAAA, por exemplo 01/12/2000.');el.focus();return;}if(m){const d=new Date(+m[3],+m[2]-1,+m[1]);if(d.getFullYear()!==+m[3]||d.getMonth()!==+m[2]-1||d.getDate()!==+m[1]){alert('Data inválida. Use o formato DD/MM/AAAA.');el.focus();return;}value=`${m[3]}-${m[2]}-${m[1]}`;}else value='-';}setField(r,key,value);refreshFilters();render();persistLocal();
+});
+$('alltable').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input'))e.target.blur()});
+
+function selectedService(){return $('f-type').value||''}
+function openNewProject(){
+ const panel=$('newProjectPanel');panel.classList.add('open');
+ $('np-type').value=selectedService()==='Manutenção RD'||selectedService()==='Obras RD'?selectedService():'';
+ $('np-project').focus();
+}
+$('addProject').onclick=openNewProject;
+$('cancelNewProject').onclick=()=>{$('newProjectPanel').classList.remove('open');$('bulkInfo').textContent=''};
+$('saveNewProject').onclick=()=>{
+ const type=$('np-type').value,project=$('np-project').value.trim(),city=$('np-city').value.trim();
+ if(!type||!project||!city){alert('Preencha os campos obrigatórios: Tipo de serviço, Projeto e Cidade.');return}
+ const r={TIPO:type,PROJETO:project,PROJ:$('np-proj').value.trim(),'STATUS SGO':$('np-statusSGO').value.trim(),REFERÊNCIA:$('np-reference').value.trim(),CIDADE:city,PI:$('np-pi').value.trim(),'TIPO DE PROJETO':$('np-projectType').value.trim(),'DATA REGULATÓRIA':$('np-reg').value||'-',PRAZO:$('np-deadline').value.trim(),ANO:$('np-reg').value?new Date($('np-reg').value+'T00:00:00').getFullYear():'','DATA DE CONCLUSÃO':$('np-doneDate').value||'-',CICLO:$('np-cycle').value.trim(),'FOTOS ANEXADAS?':$('np-photos').value,SITUAÇÃO:$('np-status').value,OBSERVAÇÃO:$('np-obs').value.trim()};
+ data.unshift(r);$('f-type').value=type;document.querySelectorAll('.service-tab').forEach(x=>x.classList.toggle('active',x.dataset.service===type));
+ ['np-project','np-proj','np-statusSGO','np-reference','np-projectType','np-city','np-pi','np-reg','np-deadline','np-doneDate','np-cycle','np-obs'].forEach(id=>$(id).value='');$('np-status').value='EM TRATATIVA';$('np-photos').value='NÃO';
+ $('newProjectPanel').classList.remove('open');refreshFilters();updateServiceCounts();render();persistLocal();
+};
+$('downloadTemplate').onclick=()=>{
+ if(!window.XLSX){alert('Biblioteca Excel não carregada.');return}
+ const headers=['TIPO','PROJETO','PROJ','STATUS SGO','REFERÊNCIA','CIDADE','PI','TIPO DE PROJETO','DATA REGULATÓRIA','DIAS RESTANTES','PRAZO','ANO','DATA DE CONCLUSÃO','CICLO','FOTOS ANEXADAS?','SITUAÇÃO','OBSERVAÇÃO','VALOR ORÇ.','VALOR AS BUILT'];
+ const sample=[['Obras RD','430150000','V1','','ETR-MT-OBRAS-RD-CE-TENCEL-0597','TRINDADE','UNI','EXTENSÃO DE REDE BT','2027-01-30','','Acima de 30 dias',2027,'','JAN-2027','NÃO','EM VIABILIDADE','','25000',0]];
+ const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([headers,...sample]);XLSX.utils.book_append_sheet(wb,ws,'NOVOS PROJETOS');XLSX.writeFile(wb,'modelo_importacao_projetos_RD.xlsx');
+};
+$('bulkImport').onclick=async()=>{
+ const file=$('bulkFile').files[0];if(!file){alert('Selecione um arquivo Excel ou CSV.');return}
+ if(!window.XLSX){alert('Biblioteca Excel não carregada.');return}
+ try{
+  const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true}),sheet=wb.Sheets[wb.SheetNames[0]],rows=XLSX.utils.sheet_to_json(sheet,{defval:''});
+  if(!rows.length)throw Error('O arquivo não contém linhas de dados.');
+  const aliases={type:['TIPO','TIPO DE SERVIÇO','CLASSIFICAÇÃO'],project:['PROJETO','Nº PROJETO','NUMERO DO PROJETO','CODIGO DO PROJETO'],proj:['PROJ'],statusSGO:['STATUS SGO','SITUAÇÃO SGO','SITUACAO SGO','SGO'],reference:['REFERÊNCIA','REFERENCIA'],projectType:['TIPO DE PROJETO'],city:['CIDADE','MUNICIPIO'],pi:['PI','PARCEIRA'],reg:['DATA REGULATÓRIA','DATA REGULATORIA'],deadline:['PRAZO'],year:['ANO'],doneDate:['DATA DE CONCLUSÃO','DATA DE CONCLUSAO'],cycle:['CICLO'],photos:['FOTOS ANEXADAS?','FOTOS ANEXADAS'],status:['SITUAÇÃO','SITUACAO','STATUS'],obs:['OBS','OBSERVAÇÃO','OBSERVACAO'],budget:['VALOR ORÇ.','VALOR ORÇADO','VALOR ORÇADO R$','VALOR ORÇAMENTO','VALOR DO ORÇAMENTO','ORÇADO','VALOR ORCADO','VALOR ORCADO R$','VALOR ORCAMENTO','VALOR DO ORCAMENTO'],asbuilt:['VALOR ASBUILT','VALOR AS BUILT','VALOR AS BUILT R$','ASBUILT','VALOR ASBUILT','VALOR DO AS BUILT','VALOR AS BUILT (PONTO R$ 112,46)']};
+  const find=(r,k)=>{const names=aliases[k].map(headerNorm),key=Object.keys(r).find(x=>names.includes(headerNorm(x)));return key===undefined?'':r[key]};
+  let added=0,skipped=0,errors=[];const forced=selectedService();
+  rows.forEach((row,i)=>{
+   const project=str(find(row,'project')),city=str(find(row,'city'));if(!project||!city){skipped++;errors.push(`Linha ${i+2}: projeto ou cidade não informado`);return}
+   // Quando a importação é feita dentro de uma carteira específica, ela prevalece sobre a coluna TIPO do Excel.
+   let type=forced||str(find(row,'type'));if(!['Manutenção RD','Obras RD'].includes(type)){skipped++;errors.push(`Linha ${i+2}: selecione Manutenção RD ou Obras RD antes de importar, ou informe TIPO no Excel`);return}
+   const r={TIPO:type,PROJETO:project,PROJ:str(find(row,'proj')).toUpperCase().replace(/[^A-Z0-9]/g,''),'STATUS SGO':str(find(row,'statusSGO')),REFERÊNCIA:str(find(row,'reference')),CIDADE:city,PI:str(find(row,'pi')),'TIPO DE PROJETO':str(find(row,'projectType')),'DATA REGULATÓRIA':str(find(row,'reg')),PRAZO:str(find(row,'deadline')),ANO:str(find(row,'year'))||((dateVal(find(row,'reg'))||{}).getFullYear?.()??''),'DATA DE CONCLUSÃO':str(find(row,'doneDate')),CICLO:str(find(row,'cycle')),'FOTOS ANEXADAS?':str(find(row,'photos'))||'NÃO',SITUAÇÃO:str(find(row,'status'))||'EM VIABILIDADE',OBSERVAÇÃO:str(find(row,'obs')),'VALOR ORÇ.':moneyNumber(moneySourceValue(row,'budget')),'VALOR AS BUILT':moneyNumber(moneySourceValue(row,'asbuilt'))};
+   data.push(r);added++;
+  });
+  if(added){refreshFilters();updateServiceCounts();render();const cloudSaved=await persistLocal();if(cloudSaved){try{localStorage.removeItem('centralGestaoObrasRD_reset_v1')}catch(e){}alert('Importação concluída e gravação confirmada no Supabase.')}else{alert('Os projetos foram carregados nesta tela, mas o Supabase não confirmou a gravação. Não atualize a página; confira o aviso de conexão antes de continuar.')}}
+  $('bulkInfo').textContent=`Importação concluída: ${added} projeto(s) incluído(s), ${skipped} ignorado(s). ${errors.slice(0,5).join(' | ')}`;
+  $('bulkFile').value='';
+ }catch(err){alert('Falha na importação em lote: '+err.message)}
+};
+$('saveLocal').onclick=persistLocal;
+$('exportXlsx').onclick=()=>{
+ if(!data.length){alert('Não há registros para exportar.');return}
+ if(!window.XLSX){alert('Biblioteca Excel não carregada.');return}
+ const wb=XLSX.utils.book_new();XLSX.utils.json_to_sheet(data);const ws=XLSX.utils.json_to_sheet(data);
+ XLSX.utils.book_append_sheet(wb,ws,'CARTEIRA');XLSX.writeFile(wb,'central_gestao_obras_RD.xlsx');
+};
+
+// Os dados agora são carregados do Supabase na inicialização.
+</script>
+<script>
+(() => {
+ const SUPABASE_URL = 'https://vwkobravgjcirpodeldt.supabase.co';
+ const SUPABASE_ANON_KEY = 'sb_publishable_PoWnrx5JnovCmTO7MFhhig_8PG2dQq7';
+ const ADMIN_UID = '85268fbe-36a9-4ff3-9144-bd92f897d39b';
+ const statusEl = document.getElementById('cloudStatus');
+ const detailEl = document.getElementById('cloudDetail');
+ const loginBtn = document.getElementById('cloudLogin');
+ const logoutBtn = document.getElementById('cloudLogout');
+ let client, isAdmin = false, realtimeChannel = null, saveQueue = Promise.resolve();
+ const setStatus = (a,b) => { statusEl.textContent=a; detailEl.textContent=b||''; };
+ const updateAccessUI = () => {
+   loginBtn.style.display = isAdmin ? 'none' : '';
+   logoutBtn.style.display = isAdmin ? '' : 'none';
+   document.body.classList.toggle('admin-mode',isAdmin);
+   const hint=document.getElementById('saveInfo');
+   if(hint && !isAdmin) hint.textContent='Modo consulta: somente o administrador autorizado pode editar a carteira.';
+   if(hint && isAdmin) hint.textContent='Edição habilitada · salvamento automático no banco de dados.';
+ };
+ const guardSelector = '.editcell,[data-delete],[data-row][data-key],[data-finance-row],[data-asbuilt-row],#file,#bulkFile,#bulkImport,#addProject,#saveNewProject,#saveLocal,#saveFinalizing,#resetPortfolio';
+ const deny = e => {
+   if(isAdmin) return;
+   const target=e.target && e.target.closest ? e.target.closest(guardSelector) : null;
+   if(!target) return;
+   e.preventDefault(); e.stopImmediatePropagation();
+   setStatus('Acesso somente para consulta','Entre com a conta administradora para realizar alterações.');
+ };
+ ['click','change','input','keydown','focusin'].forEach(type=>document.addEventListener(type,deny,true));
+ const loadState = async () => {
+   // Recupera sessões antigas antes da consulta. Se o refresh token também expirou,
+   // limpa somente a sessão local inválida e tenta novamente como usuário público.
+   let result=await client.from('carteira_state').select('payload,updated_at').eq('id',1).maybeSingle();
+   if(result.error && /jwt expired|token is expired|invalid jwt/i.test(result.error.message||'')){
+     const refreshed=await client.auth.refreshSession();
+     if(refreshed.error || !refreshed.data?.session){
+       try{await client.auth.signOut({scope:'local'});}catch(authCleanupError){console.warn('Limpeza da sessão expirada:',authCleanupError);}
+       await refreshAuth(null);
+       result=await client.from('carteira_state').select('payload,updated_at').eq('id',1).maybeSingle();
+     }else{
+       await refreshAuth(refreshed.data.session);
+       result=await client.from('carteira_state').select('payload,updated_at').eq('id',1).maybeSingle();
+     }
+   }
+   const {data:row,error}=result;
+   if(error) throw error;
+   if(row && row.payload){
+     const payload=row.payload;
+     data=normalizeEmptyDates(Array.isArray(payload.data)?payload.data:[]);
+     metas=Array.isArray(payload.metas)?payload.metas:[]; manualPendencias=Array.isArray(payload.pendenciasManuais)?payload.pendenciasManuais:[];
+     // Recupera a cópia antiga do navegador SOMENTE para o administrador quando a nuvem ainda está vazia.
+     // Isso evita perder a carteira que já havia sido importada localmente antes da integração.
+     if(isAdmin && data.length===0 && localStorage.getItem('centralGestaoObrasRD_reset_v1')!=='1'){
+       try{
+         const raw=localStorage.getItem('centralGestaoObrasRD_v2');
+         const local=raw?JSON.parse(raw):null;
+         const localData=Array.isArray(local)?local:(Array.isArray(local?.data)?local.data:[]);
+         if(localData.length){
+           data=normalizeEmptyDates(localData);
+           if(local && !Array.isArray(local) && Array.isArray(local.metas)) metas=local.metas;
+           if(typeof refreshFilters==='function') refreshFilters();
+           if(typeof updateServiceCounts==='function') updateServiceCounts();
+           if(typeof render==='function') render();
+           setStatus('Carteira local recuperada','Encontramos '+data.length+' projetos neste navegador. Enviando a carteira para o Supabase...');
+           const recovered=await persistLocal();
+           if(!recovered) setStatus('Cópia local recuperada, mas não sincronizada','A gravação no Supabase falhou. Mantenha esta página aberta e confira a conexão antes de atualizar.');
+           return;
+         }
+       }catch(recoveryError){ console.warn('Não foi possível recuperar a cópia local:',recoveryError); }
+     }
+     // A resposta da nuvem precisa também alternar os painéis da interface.
+     // Sem isso, os contadores são atualizados, mas #app continua oculto e #noData permanece visível.
+     const hasProjects = data.length > 0;
+     document.getElementById('noData').style.display = hasProjects ? 'none' : 'block';
+     document.getElementById('app').style.display = hasProjects ? 'block' : 'none';
+     if(typeof refreshFilters==='function') refreshFilters();
+     if(typeof updateServiceCounts==='function') updateServiceCounts();
+     if(typeof render==='function') render();
+     const when=row.updated_at?new Date(row.updated_at).toLocaleString('pt-BR'):'';
+     if(hasProjects) document.getElementById('updated').textContent='Carteira atualizada em '+(when||new Date().toLocaleString('pt-BR'));
+     setStatus(hasProjects?'Carteira sincronizada com o Supabase':'Banco conectado',hasProjects?(when?'Última atualização: '+when:'Dados carregados.'):'A carteira na nuvem está vazia. Entre como administrador e importe a planilha ou recupere os dados locais.');
+   } else {
+     data=[]; metas=[];
+     document.getElementById('noData').style.display='block';
+     document.getElementById('app').style.display='none';
+     if(typeof render==='function') render();
+     setStatus('Banco conectado','A carteira está vazia. Importe a planilha usando a conta administradora.');
+   }
+ };
+ // Persistência na nuvem: cria a linha singleton se ainda não existir e atualiza se já existir.
+ // A confirmação só é exibida depois que o Supabase retorna a linha gravada.
+ persistLocal = function(){
+   if(!isAdmin){ setStatus('Modo consulta','Somente o administrador pode salvar alterações.'); return Promise.resolve(false); }
+   const payload={data,metas,pendenciasManuais:manualPendencias};
+   // Cópia de segurança local; o indicador de sucesso na nuvem só aparece após confirmação do Supabase.
+   try{
+     localStorage.setItem('centralGestaoObrasRD_v2',JSON.stringify(data));
+     localStorage.setItem('centralGestaoObrasRD_cloud_backup_v1',JSON.stringify(payload));
+   }catch(localError){ console.warn('Backup local indisponível:',localError); }
+   saveQueue=saveQueue.then(async()=>{
+     // A linha id=1 é criada pelo SQL de implantação. UPDATE é compatível com a política RLS
+     // existente (que concede UPDATE ao proprietário), ao contrário de upsert, que também exige INSERT.
+     let {data:saved,error}=await client.from('carteira_state')
+       .update({payload,updated_at:new Date().toISOString(),updated_by:ADMIN_UID})
+       .eq('id',1).select('id,updated_at').maybeSingle();
+     if(error) throw error;
+     // Se a linha singleton ainda não existir, tenta criá-la. A política INSERT do administrador
+     // precisa estar ativa somente para esse caso inicial.
+     if(!saved){
+       const inserted=await client.from('carteira_state').insert({id:1,payload,updated_at:new Date().toISOString(),updated_by:ADMIN_UID}).select('id,updated_at').single();
+       if(inserted.error) throw new Error('A linha id=1 não existe e o Supabase não permitiu criá-la. Confira a política INSERT do administrador: '+inserted.error.message);
+       saved=inserted.data;
+     }
+     if(!saved || Number(saved.id)!==1) throw new Error('O Supabase não confirmou a gravação da carteira_state (id=1).');
+     const info=document.getElementById('saveInfo');
+     if(info) info.textContent='Salvo no Supabase às '+new Date(saved.updated_at||Date.now()).toLocaleTimeString('pt-BR');
+     setStatus('Alterações salvas e compartilhadas','Gravação confirmada pelo Supabase. Os demais usuários receberão os dados.');
+     return true;
+   }).catch(err=>{
+     console.error('Falha ao salvar carteira:',err);
+     setStatus('Erro ao salvar no Supabase',err.message||'Verifique a conexão e as permissões UPDATE da tabela carteira_state.');
+     alert('A cópia local foi preservada, mas o Supabase não confirmou a gravação: '+(err.message||err));
+     return false;
+   });
+   return saveQueue;
+ };
+ // Zera integralmente a carteira compartilhada: projetos, metas e valores financeiros associados.
+ document.getElementById('resetPortfolio')?.addEventListener('click',async()=>{
+   if(!isAdmin){ setStatus('Acesso negado','Somente o administrador pode zerar a carteira.'); return; }
+   if(!confirm('ATENÇÃO: esta ação apagará TODOS os projetos, metas e informações financeiras da carteira compartilhada para todos os usuários. Exporte um backup antes, se precisar conservar os dados. Deseja continuar?')) return;
+   const confirmation=prompt('Para confirmar a exclusão total, digite ZERAR:');
+   if(confirmation!=='ZERAR'){ alert('Operação cancelada. Nenhum dado foi alterado.'); return; }
+   data=[]; metas=[];
+   try{ localStorage.setItem('centralGestaoObrasRD_reset_v1','1'); }catch(e){ console.warn('Não foi possível registrar a limpeza local:',e); }
+   if(typeof refreshFilters==='function') refreshFilters();
+   if(typeof updateServiceCounts==='function') updateServiceCounts();
+   if(typeof render==='function') render();
+   const saved=await persistLocal();
+   if(saved){
+     try{ localStorage.removeItem('centralGestaoObrasRD_v2'); }catch(e){}
+     setStatus('Carteira zerada','Projetos, metas e informações financeiras foram removidos do Supabase. Agora importe o novo pacote Excel.');
+     alert('Carteira zerada com sucesso no Supabase. Todos os usuários verão a carteira vazia.');
+   }
+ });
+
+ const refreshAuth = async session => {
+   const user=session?.user;
+   isAdmin=!!user && user.id===ADMIN_UID;
+   updateAccessUI();
+   if(isAdmin) setStatus('Administrador conectado','Edição e salvamento automático habilitados.');
+   else setStatus('Acesso público para consulta','Entre como administrador para editar os dados.');
+ };
+ loginBtn.addEventListener('click',async()=>{
+   const email=prompt('E-mail da conta administradora do Supabase:'); if(!email) return;
+   const password=prompt('Senha dessa conta:'); if(!password) return;
+   loginBtn.disabled=true;
+   const {data:result,error}=await client.auth.signInWithPassword({email:email.trim(),password});
+   loginBtn.disabled=false;
+   if(error){alert('Não foi possível entrar: '+error.message);return;}
+   await refreshAuth(result.session);
+   await loadState();
+ });
+ logoutBtn.addEventListener('click',async()=>{const {error}=await client.auth.signOut();if(error)alert(error.message);});
+ (async()=>{
+   try{
+     if(!window.supabase?.createClient) throw new Error('A biblioteca do Supabase não carregou. Verifique a internet e recarregue a página.');
+     client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
+       auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}
+     });
+     const {data:sessionData,error:sessionError}=await client.auth.getSession();
+     if(sessionError) console.warn('Não foi possível recuperar a sessão armazenada:',sessionError);
+     let activeSession=sessionData?.session||null;
+     if(activeSession){
+       // Força a renovação no início da página, evitando enviar um access token vencido ao banco.
+       const refreshed=await client.auth.refreshSession();
+       if(refreshed.error || !refreshed.data?.session){
+         console.warn('Sessão expirada; removendo sessão local e mantendo acesso público:',refreshed.error);
+         try{await client.auth.signOut({scope:'local'});}catch(authCleanupError){console.warn(authCleanupError);}
+         activeSession=null;
+       }else activeSession=refreshed.data.session;
+     }
+     await refreshAuth(activeSession);
+     await loadState();
+     client.auth.onAuthStateChange((_event,session)=>{ refreshAuth(session); });
+     realtimeChannel=client.channel('carteira-state-sync').on('postgres_changes',{event:'*',schema:'public',table:'carteira_state',filter:'id=eq.1'},async payload=>{
+       if(isAdmin) return;
+       const p=payload.new?.payload;
+       if(!p) return;
+       data=Array.isArray(p.data)?normalizeEmptyDates(p.data):[]; metas=Array.isArray(p.metas)?p.metas:[]; manualPendencias=Array.isArray(p.pendenciasManuais)?p.pendenciasManuais:[];
+       const hasProjects=data.length>0;
+       document.getElementById('noData').style.display=hasProjects?'none':'block';
+       document.getElementById('app').style.display=hasProjects?'block':'none';
+       if(typeof refreshFilters==='function') refreshFilters();
+       if(typeof updateServiceCounts==='function') updateServiceCounts();
+       if(typeof render==='function') render();
+       setStatus('Carteira atualizada em tempo real','As alterações mais recentes já estão disponíveis.');
+     }).subscribe();
+   }catch(err){
+     console.error(err);
+     setStatus('Não foi possível conectar ao banco',err.message||'Confira a configuração do Supabase.');
+   }
+ })();
+})();
+</script>
+<style>
+/* Interface de consulta: os controles de edição só aparecem para a sessão do administrador. */
+body:not(.admin-mode) #resetPortfolio,
+body:not(.admin-mode) #addProject,
+body:not(.admin-mode) #saveLocal,
+body:not(.admin-mode) #saveFinalizing,
+body:not(.admin-mode) #file,
+body:not(.admin-mode) #bulkFile,
+body:not(.admin-mode) #bulkImport,
+body:not(.admin-mode) #saveNewProject,
+body:not(.admin-mode) .newproject,
+body:not(.admin-mode) .bulkbox { display:none !important; }
+body:not(.admin-mode) .editcell,
+body:not(.admin-mode) [data-finance-row],
+body:not(.admin-mode) [data-asbuilt-row] { pointer-events:none !important; opacity:.78; }
+body:not(.admin-mode) .projects-table td.actions { display:none; }
+</style>
+</body></html>
+index (7).html…]()
 
 
 
