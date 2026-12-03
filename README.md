@@ -1,5 +1,4 @@
-[index.html](https://github.com/user-attachments/files/35816982/index.html)
-<!doctype html>
+[index (1).html](https://github.com/user-attachments/files/35819908/index.1.html)[Uploading index (1).html…]<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -111,7 +110,7 @@ td.actions{position:sticky;right:0;background:#fff}
 <main class="shell">
 <section class="toolbar">
 <label class="upload">📁 Importar / atualizar Excel<input type="file" id="file" accept=".xlsx,.xls,.csv"></label>
-<button class="secondary" id="clear">Limpar filtros</button><button class="ghost" id="export">⬇ Exportar visão filtrada (CSV)</button><button class="ghost" id="exportXlsx">⬇ Exportar Excel</button>
+<button class="secondary" id="clear">Limpar filtros</button><button class="ghost" id="resetPortfolio" title="Apaga projetos, metas e valores financeiros da carteira compartilhada">Zerar carteira</button><button class="ghost" id="export">⬇ Exportar visão filtrada (CSV)</button><button class="ghost" id="exportXlsx">⬇ Exportar Excel</button>
 <div class="filemeta" id="filemeta">Importe sua planilha para adicionar projetos à carteira. Na aba Manutenção RD ou Obras RD, os registros serão classificados automaticamente; o total geral soma as duas carteiras.</div>
 </section>
 <div class="service-tabs" role="tablist" aria-label="Separação da carteira RD">
@@ -342,7 +341,7 @@ $('file').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)retu
  const importedAsbuilt=imported.reduce((s,r)=>s+moneyNumber(moneySourceValue(r,'asbuilt')),0);
  $('filemeta').textContent=f.name+' · '+imported.length+' projetos lidos · '+data.length+' no total · Orçado: '+brl(importedBudget)+' · As Built: '+brl(importedAsbuilt)+' · aba '+sheet+(forcedType?' · classificados como '+forcedType:'');
  $('updated').textContent='Importado em '+new Date().toLocaleString('pt-BR');
- updateServiceCounts();render();persistLocal();
+ updateServiceCounts();render();try{localStorage.removeItem('centralGestaoObrasRD_reset_v1')}catch(e){}persistLocal();
  }catch(err){alert('Falha ao importar: '+err.message)}finally{$('file').value=''}});
 ['q','f-type','f-city','f-status','f-statusSGO','f-doneDate','f-projectType','f-pi','f-cycle','f-photos'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',()=>{if(id==='f-type')document.querySelectorAll('.service-tab').forEach(x=>x.classList.toggle('active',x.dataset.service===$('f-type').value));render()}));
 function updateServiceCounts(){set('count-all',data.length);set('count-maint',data.filter(r=>norm(str(get(r,'type')))==='MANUTENCAO RD').length);set('count-works',data.filter(r=>norm(str(get(r,'type')))==='OBRAS RD').length)}
@@ -515,7 +514,7 @@ $('bulkImport').onclick=async()=>{
    const r={TIPO:type,PROJETO:project,PROJ:str(find(row,'proj')).toUpperCase().replace(/[^A-Z0-9]/g,''),'STATUS SGO':str(find(row,'statusSGO')),REFERÊNCIA:str(find(row,'reference')),CIDADE:city,PI:str(find(row,'pi')),'TIPO DE PROJETO':str(find(row,'projectType')),'DATA REGULATÓRIA':str(find(row,'reg')),PRAZO:str(find(row,'deadline')),ANO:str(find(row,'year'))||((dateVal(find(row,'reg'))||{}).getFullYear?.()??''),'DATA DE CONCLUSÃO':str(find(row,'doneDate')),CICLO:str(find(row,'cycle')),'FOTOS ANEXADAS?':str(find(row,'photos'))||'NÃO',SITUAÇÃO:str(find(row,'status'))||'EM VIABILIDADE',OBSERVAÇÃO:str(find(row,'obs')),'VALOR ORÇ.':moneyNumber(moneySourceValue(row,'budget')),'VALOR AS BUILT':moneyNumber(moneySourceValue(row,'asbuilt'))};
    data.push(r);added++;
   });
-  if(added){refreshFilters();updateServiceCounts();render();persistLocal()}
+  if(added){refreshFilters();updateServiceCounts();render();try{localStorage.removeItem('centralGestaoObrasRD_reset_v1')}catch(e){}persistLocal()}
   $('bulkInfo').textContent=`Importação concluída: ${added} projeto(s) incluído(s), ${skipped} ignorado(s). ${errors.slice(0,5).join(' | ')}`;
   $('bulkFile').value='';
  }catch(err){alert('Falha na importação em lote: '+err.message)}
@@ -549,7 +548,7 @@ $('exportXlsx').onclick=()=>{
    if(hint && !isAdmin) hint.textContent='Modo consulta: somente o administrador autorizado pode editar a carteira.';
    if(hint && isAdmin) hint.textContent='Edição habilitada · salvamento automático no banco de dados.';
  };
- const guardSelector = '.editcell,[data-delete],[data-row][data-key],[data-finance-row],[data-asbuilt-row],#file,#bulkFile,#bulkImport,#addProject,#saveNewProject,#saveLocal,#saveFinalizing';
+ const guardSelector = '.editcell,[data-delete],[data-row][data-key],[data-finance-row],[data-asbuilt-row],#file,#bulkFile,#bulkImport,#addProject,#saveNewProject,#saveLocal,#saveFinalizing,#resetPortfolio';
  const deny = e => {
    if(isAdmin) return;
    const target=e.target && e.target.closest ? e.target.closest(guardSelector) : null;
@@ -567,7 +566,7 @@ $('exportXlsx').onclick=()=>{
      metas=Array.isArray(payload.metas)?payload.metas:[];
      // Recupera a cópia antiga do navegador SOMENTE para o administrador quando a nuvem ainda está vazia.
      // Isso evita perder a carteira que já havia sido importada localmente antes da integração.
-     if(isAdmin && data.length===0){
+     if(isAdmin && data.length===0 && localStorage.getItem('centralGestaoObrasRD_reset_v1')!=='1'){
        try{
          const raw=localStorage.getItem('centralGestaoObrasRD_v2');
          const local=raw?JSON.parse(raw):null;
@@ -627,6 +626,25 @@ $('exportXlsx').onclick=()=>{
    });
    return saveQueue;
  };
+ // Zera integralmente a carteira compartilhada: projetos, metas e valores financeiros associados.
+ document.getElementById('resetPortfolio')?.addEventListener('click',async()=>{
+   if(!isAdmin){ setStatus('Acesso negado','Somente o administrador pode zerar a carteira.'); return; }
+   if(!confirm('ATENÇÃO: esta ação apagará TODOS os projetos, metas e informações financeiras da carteira compartilhada para todos os usuários. Exporte um backup antes, se precisar conservar os dados. Deseja continuar?')) return;
+   const confirmation=prompt('Para confirmar a exclusão total, digite ZERAR:');
+   if(confirmation!=='ZERAR'){ alert('Operação cancelada. Nenhum dado foi alterado.'); return; }
+   data=[]; metas=[];
+   try{ localStorage.setItem('centralGestaoObrasRD_reset_v1','1'); }catch(e){ console.warn('Não foi possível registrar a limpeza local:',e); }
+   if(typeof refreshFilters==='function') refreshFilters();
+   if(typeof updateServiceCounts==='function') updateServiceCounts();
+   if(typeof render==='function') render();
+   const saved=await persistLocal();
+   if(saved){
+     try{ localStorage.removeItem('centralGestaoObrasRD_v2'); }catch(e){}
+     setStatus('Carteira zerada','Projetos, metas e informações financeiras foram removidos do Supabase. Agora importe o novo pacote Excel.');
+     alert('Carteira zerada com sucesso no Supabase. Todos os usuários verão a carteira vazia.');
+   }
+ });
+
  const refreshAuth = async session => {
    const user=session?.user;
    isAdmin=!!user && user.id===ADMIN_UID;
@@ -673,6 +691,7 @@ $('exportXlsx').onclick=()=>{
 </script>
 <style>
 /* Interface de consulta: os controles de edição só aparecem para a sessão do administrador. */
+body:not(.admin-mode) #resetPortfolio,
 body:not(.admin-mode) #addProject,
 body:not(.admin-mode) #saveLocal,
 body:not(.admin-mode) #saveFinalizing,
@@ -714,4 +733,5 @@ body:not(.admin-mode) .projects-table td.actions { display:none; }
 .projects-table .column-filters select[multiple]{width:100%;min-width:0;box-sizing:border-box;height:30px;padding:4px 3px;font-size:10px;background:#fff;border:1px solid #cfd8e3;border-radius:5px;cursor:pointer}
 .projects-table .column-filters select[multiple]:focus{height:auto;min-height:110px;position:relative;z-index:20}
 .projects-table .column-filters .date-filter select[multiple]:focus{min-height:110px}
-</style>
+</style>()
+
