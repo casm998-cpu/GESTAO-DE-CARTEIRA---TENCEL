@@ -1,4 +1,5 @@
-[index (3).html](https://github.com/user-attachments/files/35838435/index.3.html)[Uploa<!doctype html>
+[index (3).html](https://github.com/user-attachments/files/35838521/index.3.html)
+<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -743,6 +744,5 @@ body:not(.admin-mode) .projects-table td.actions { display:none; }
 .projects-table .column-filters select[multiple]:focus{height:auto;min-height:110px;position:relative;z-index:20}
 .projects-table .column-filters .date-filter select[multiple]:focus{min-height:110px}
 </style>
-ding index (3).html…]()
 
 
