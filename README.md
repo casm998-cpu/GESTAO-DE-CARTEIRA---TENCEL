@@ -1,4 +1,4 @@
-[index (1).html](https://github.com/user-attachments/files/35840613/index.1.html)[Uploading index (1).<!doctype html>
+[index (2).html](https://github.com/user-attachments/files/35840698/index.2.html)[Uploadin<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -625,7 +625,21 @@ $('exportXlsx').onclick=()=>{
  };
  ['click','change','input','keydown','focusin'].forEach(type=>document.addEventListener(type,deny,true));
  const loadState = async () => {
-   const {data:row,error}=await client.from('carteira_state').select('payload,updated_at').eq('id',1).maybeSingle();
+   // Recupera sessões antigas antes da consulta. Se o refresh token também expirou,
+   // limpa somente a sessão local inválida e tenta novamente como usuário público.
+   let result=await client.from('carteira_state').select('payload,updated_at').eq('id',1).maybeSingle();
+   if(result.error && /jwt expired|token is expired|invalid jwt/i.test(result.error.message||'')){
+     const refreshed=await client.auth.refreshSession();
+     if(refreshed.error || !refreshed.data?.session){
+       try{await client.auth.signOut({scope:'local'});}catch(authCleanupError){console.warn('Limpeza da sessão expirada:',authCleanupError);}
+       await refreshAuth(null);
+       result=await client.from('carteira_state').select('payload,updated_at').eq('id',1).maybeSingle();
+     }else{
+       await refreshAuth(refreshed.data.session);
+       result=await client.from('carteira_state').select('payload,updated_at').eq('id',1).maybeSingle();
+     }
+   }
+   const {data:row,error}=result;
    if(error) throw error;
    if(row && row.payload){
      const payload=row.payload;
@@ -747,10 +761,22 @@ $('exportXlsx').onclick=()=>{
  (async()=>{
    try{
      if(!window.supabase?.createClient) throw new Error('A biblioteca do Supabase não carregou. Verifique a internet e recarregue a página.');
-     client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+     client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
+       auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}
+     });
      const {data:sessionData,error:sessionError}=await client.auth.getSession();
-     if(sessionError) throw sessionError;
-     await refreshAuth(sessionData.session);
+     if(sessionError) console.warn('Não foi possível recuperar a sessão armazenada:',sessionError);
+     let activeSession=sessionData?.session||null;
+     if(activeSession){
+       // Força a renovação no início da página, evitando enviar um access token vencido ao banco.
+       const refreshed=await client.auth.refreshSession();
+       if(refreshed.error || !refreshed.data?.session){
+         console.warn('Sessão expirada; removendo sessão local e mantendo acesso público:',refreshed.error);
+         try{await client.auth.signOut({scope:'local'});}catch(authCleanupError){console.warn(authCleanupError);}
+         activeSession=null;
+       }else activeSession=refreshed.data.session;
+     }
+     await refreshAuth(activeSession);
      await loadState();
      client.auth.onAuthStateChange((_event,session)=>{ refreshAuth(session); });
      realtimeChannel=client.channel('carteira-state-sync').on('postgres_changes',{event:'*',schema:'public',table:'carteira_state',filter:'id=eq.1'},async payload=>{
@@ -818,6 +844,6 @@ body:not(.admin-mode) .projects-table td.actions { display:none; }
 .projects-table .column-filters select[multiple]:focus{height:auto;min-height:110px;position:relative;z-index:20}
 .projects-table .column-filters .date-filter select[multiple]:focus{min-height:110px}
 </style>
-html…]()
+g index (2).html…]()
 
 
