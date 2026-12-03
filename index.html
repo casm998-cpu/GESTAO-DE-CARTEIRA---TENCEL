@@ -73,7 +73,7 @@ td.actions{position:sticky;right:0;background:#fff}
 @media(max-width:650px){.brand-lockup{align-items:flex-start;gap:11px}.brand-logo{width:118px;max-height:48px}.brand-lockup h1{font-size:19px}}
 
 /* Alinhamento final das tabelas e filtros independentes */
-.projects-table{min-width:2100px;table-layout:fixed}.projects-table th,.projects-table td{box-sizing:border-box;padding:10px 8px;vertical-align:middle}.projects-table th{white-space:normal;line-height:1.25;text-align:center}.projects-table td{white-space:normal}.projects-table .editcell{box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:34px;padding:6px 7px}.projects-table textarea.editcell{height:54px;min-height:54px;resize:vertical;white-space:normal}.projects-table .obs-edit{min-width:190px}.table-observation,.cycle-issue{box-sizing:border-box;width:100%;min-width:190px;min-height:52px;padding:7px;border:1px solid var(--line);border-radius:6px;font:inherit;resize:vertical;background:#fff;color:inherit}.projects-table td.computed{text-align:center;white-space:nowrap}.projects-table td.actions{text-align:center;white-space:nowrap}.finance-table{min-width:760px}.finance-table th,.finance-table td{text-align:right;vertical-align:middle;padding:11px 14px}.finance-table th:first-child,.finance-table td:first-child,.finance-table th:nth-child(2),.finance-table td:nth-child(2){text-align:left}.finance-table input.money-input{box-sizing:border-box;width:170px;min-width:150px;text-align:right}.final-table input.money-input{box-sizing:border-box;width:155px;min-width:135px;text-align:right}#finance-cycle-filter,#finalizing-cycle-filter{min-width:190px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.projects-table{min-width:2100px;table-layout:fixed}.projects-table th,.projects-table td{box-sizing:border-box;padding:10px 8px;vertical-align:middle}.projects-table th{white-space:normal;line-height:1.25;text-align:center}.projects-table td{white-space:normal}.projects-table .editcell{box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:34px;padding:6px 7px}.projects-table textarea.editcell{height:54px;min-height:54px;resize:vertical;white-space:normal}.projects-table .obs-edit{min-width:190px}.table-observation,.cycle-issue{box-sizing:border-box;width:100%;min-width:190px;min-height:52px;padding:7px;border:1px solid var(--line);border-radius:6px;font:inherit;resize:vertical;background:#fff;color:inherit}.projects-table td.computed{text-align:center;white-space:nowrap}.projects-table td.actions{text-align:center;white-space:nowrap}.independent-filter{min-width:190px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}.finance-table{min-width:760px}.finance-table th,.finance-table td{text-align:right;vertical-align:middle;padding:11px 14px}.finance-table th:first-child,.finance-table td:first-child,.finance-table th:nth-child(2),.finance-table td:nth-child(2){text-align:left}.finance-table input.money-input{box-sizing:border-box;width:170px;min-width:150px;text-align:right}.final-table input.money-input{box-sizing:border-box;width:155px;min-width:135px;text-align:right}#finance-cycle-filter,#finalizing-cycle-filter{min-width:190px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff}
 
 /* Ajustes finais solicitados: Referência mais ampla e PI compacto */
 .projects-table th:nth-child(5),.projects-table td:nth-child(5){width:270px!important;min-width:270px!important;max-width:270px!important}
@@ -149,9 +149,9 @@ td.actions{position:sticky;right:0;background:#fff}
 <div class="kpi"><div class="name">FINALIZAR</div><div class="value" id="p-final">0</div></div><div class="kpi"><div class="name">REPROGRAMAR</div><div class="value" id="p-reprog">0</div></div><div class="kpi"><div class="name">SEM CICLO DEFINIDO</div><div class="value" id="p-nocycle">0</div></div><div class="kpi"><div class="name">COM CICLO DEFINIDO</div><div class="value" id="p-cycle">0</div></div>
 </div>
 <div class="notice">Visão indicativa baseada na coluna SITUAÇÃO e no preenchimento de CICLO. Confirme os critérios internos de aptidão antes de liberar uma programação.</div>
-<div class="tabletop" style="margin:10px 0"><div><label for="programming-cycle-filter">FILTRAR PROGRAMAÇÃO POR CICLO</label><select id="programming-cycle-filter"><option value="">Todos os ciclos</option></select></div></div>
+
 <div class="grid"><div class="panel"><h3>Projetos por situação de programação</h3><div class="chartbox"><canvas id="c-prog"></canvas></div></div><div class="panel"><h3>Projetos por ciclo e situação</h3><div class="chartbox"><canvas id="c-progcycle"></canvas></div></div></div>
-<div class="panel tablepanel"><div class="tabletop"><h3>Projetos a finalizar</h3><span class="small muted" id="progcount"></span></div><div class="tablewrap"><table><thead><tr><th>Projeto</th><th>Cidade</th><th>PI</th><th>Ciclo</th><th>Situação</th><th>Data regulatória</th><th>Observação</th></tr></thead><tbody id="progtable"></tbody></table></div></div>
+<div class="panel tablepanel"><div class="tabletop" style="display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h3>Projetos a finalizar</h3><span class="small muted" id="progcount"></span></div><div><label for="programming-cycle-filter">CICLO</label><select id="programming-cycle-filter" class="independent-filter"><option value="">Todos os ciclos</option></select></div></div><div class="tablewrap"><table><thead><tr><th>Projeto</th><th>Cidade</th><th>PI</th><th>Ciclo</th><th>Situação</th><th>Data de conclusão</th><th>Observação</th></tr></thead><tbody id="progtable"></tbody></table></div></div>
 </section>
 <section class="page" id="page-pending">
 <div class="kpis"><div class="kpi"><div class="name">PENDÊNCIAS COM OBSERVAÇÃO</div><div class="value" id="b-withobs">0</div></div><div class="kpi"><div class="name">SEM OBSERVAÇÃO</div><div class="value" id="b-noobs">0</div></div><div class="kpi"><div class="name">SUSPENSOS</div><div class="value" id="b-suspended">0</div></div><div class="kpi"><div class="name">EM VIABILIDADE</div><div class="value" id="b-viability">0</div></div><div class="kpi"><div class="name">REPROGRAMAR</div><div class="value" id="b-reprogram">0</div></div><div class="kpi"><div class="name">SEM FOTOS</div><div class="value" id="b-nophoto">0</div></div></div>
@@ -169,7 +169,7 @@ td.actions{position:sticky;right:0;background:#fff}
  <div style="padding:0 14px 14px;display:flex;gap:8px;flex-wrap:wrap"><button id="add-manual-pending" type="button">+ Adicionar pendência</button><button id="clear-manual-pendings" class="ghost" type="button">Zerar todas as pendências</button></div>
  <div class="tablewrap"><table><thead><tr><th>Tipo</th><th>Projeto / referência</th><th>Responsável / PI</th><th>Data</th><th>Pendência</th><th>Ação</th></tr></thead><tbody id="manual-pending-table"></tbody></table></div>
 </div>
-<div class="panel tablepanel"><div class="tabletop"><h3>Projetos que exigem acompanhamento</h3><span class="small muted" id="pendingcount"></span></div><div class="tablewrap"><table><thead><tr><th>Projeto</th><th>Cidade</th><th>PI</th><th>Situação</th><th>Prazo</th><th>Fotos</th><th>Observação / pendência</th></tr></thead><tbody id="pendingtable"></tbody></table></div></div>
+<div class="panel tablepanel"><div class="tabletop"><h3>Projetos que exigem acompanhamento</h3><span class="small muted" id="pendingcount"></span></div><div class="tablewrap"><table><thead><tr><th>Origem</th><th>Projeto / referência</th><th>Cidade</th><th>PI / responsável</th><th>Situação / tipo</th><th>Prazo / data</th><th>Observação / pendência</th><th>Ação</th></tr></thead><tbody id="pendingtable"></tbody></table></div></div>
 </section>
 <section class="page" id="page-execution">
 <div class="kpis"><div class="kpi"><div class="name">EXECUTADOS</div><div class="value" id="e-done">0</div></div><div class="kpi"><div class="name">NÃO EXECUTADOS</div><div class="value" id="e-open">0</div></div><div class="kpi"><div class="name">EXECUTADOS COM FOTOS</div><div class="value" id="e-photo">0%</div></div><div class="kpi"><div class="name">EXECUTADOS SEM DATA</div><div class="value" id="e-nodate">0</div></div><div class="kpi"><div class="name">CANCELADOS</div><div class="value" id="e-cancel">0</div></div><div class="kpi"><div class="name">TAXA DE EXECUÇÃO*</div><div class="value" id="e-rate">0%</div><div class="detail">Executados / não cancelados</div></div></div>
@@ -322,6 +322,21 @@ function renderManualPendencias(){
  const body=$('manual-pending-table');if(!body)return;
  body.innerHTML=manualPendencias.length?manualPendencias.map((p,i)=>`<tr><td>${esc(p.tipo)}</td><td>${esc(p.projeto||'—')}</td><td>${esc(p.responsavel||'—')}</td><td>${esc(p.data?new Date(p.data+'T00:00:00').toLocaleDateString('pt-BR'):'—')}</td><td style="white-space:normal;min-width:260px">${esc(p.descricao)}</td><td><button type="button" class="rowbtn row-delete" data-delete-manual-pending="${i}">Excluir</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Nenhuma pendência avulsa cadastrada.</td></tr>';
 }
+
+function renderPendingLedger(projectRows){
+ const body=$('pendingtable');if(!body)return;
+ const projectHtml=projectRows.map(r=>{
+   const idx=data.indexOf(r);
+   const due=dateVal(get(r,'deadline'));
+   return `<tr><td>Projeto</td><td>${esc(str(get(r,'project'))||'—')}</td><td>${esc(str(get(r,'city'))||'—')}</td><td>${esc(str(get(r,'pi'))||'—')}</td><td>${tag(str(get(r,'status')))}</td><td>${due?due.toLocaleDateString('pt-BR'):'—'}</td><td style="white-space:normal;min-width:220px">${esc(str(get(r,'obs'))||'Projeto em acompanhamento')}</td><td>—</td></tr>`;
+ }).join('');
+ const manualHtml=manualPendencias.map((p,i)=>{
+   const project=data.find(r=>str(get(r,'project'))===String(p.projeto||'').trim());
+   return `<tr><td>Pendência ${esc(p.tipo||'Individual')}</td><td>${esc(p.projeto||'—')}</td><td>${esc(project?str(get(project,'city')):'—')}</td><td>${esc(p.responsavel|| (project?str(get(project,'pi')):'—'))}</td><td>${esc(p.tipo||'Individual')}</td><td>${esc(p.data?new Date(p.data+'T00:00:00').toLocaleDateString('pt-BR'):'—')}</td><td style="white-space:normal;min-width:220px">${esc(p.descricao)}</td><td><button type="button" class="rowbtn row-delete" data-delete-ledger-pending="${i}">Excluir</button></td></tr>`;
+ }).join('');
+ const all=projectHtml+manualHtml;
+ body.innerHTML=all||'<tr><td colspan="8" class="empty">Nenhuma pendência ou projeto em acompanhamento.</td></tr>';
+}
 function render(){updateServiceCounts();populateIndependentCycleFilters();let d=filtered(),n=d.length,executed=d.filter(done),canceled=d.filter(cancel),open=d.filter(isOpen),photos=d.filter(r=>norm(str(get(r,'photos')))==='SIM');
 set('k-total',n);set('k-done',executed.length);set('k-done-pct',(n?Math.round(executed.length/n*100):0)+'% da carteira');set('k-open',open.length);set('k-cancel',canceled.length);set('k-photos',(n?Math.round(photos.length/n*100):0)+'%');
 let overdue=open.filter(r=>daysTo(r)!==null&&daysTo(r)<0);set('k-overdue',overdue.length);
@@ -331,7 +346,7 @@ chart('c-status','doughnut',group(d,'status'));chart('c-cycle','bar',group(d,'cy
  if(chartRefs['c-budget-asbuilt'])chartRefs['c-budget-asbuilt'].destroy();
 chart('c-city','bar',group(d,'city').slice(0,12),true);
 const programmingCycle=$('programming-cycle-filter')?.value||'';
-const programBase=d.filter(r=>['FINALIZAR','REPROGRAMAR'].includes(norm(str(get(r,'status'))))&&(!programmingCycle||str(get(r,'cycle'))===programmingCycle));
+const programBase=data.filter(r=>['FINALIZAR','REPROGRAMAR'].includes(norm(str(get(r,'status'))))&&(!programmingCycle||str(get(r,'cycle'))===programmingCycle));
 const final=programBase.filter(r=>norm(str(get(r,'status')))==='FINALIZAR');
 const reprog=programBase.filter(r=>norm(str(get(r,'status')))==='REPROGRAMAR');
 const noCycle=programBase.filter(r=>!str(get(r,'cycle'))||str(get(r,'cycle'))==='-');
@@ -339,11 +354,11 @@ const noCycle=programBase.filter(r=>!str(get(r,'cycle'))||str(get(r,'cycle'))===
 chart('c-prog','doughnut',group(programBase,'status'));
 chart('c-progcycle','bar',group(programBase,'cycle'));
 const today=new Date();today.setHours(0,0,0,0);
-const toFinalize=sortOldestFirst(final.filter(r=>{const due=dateVal(get(r,'reg'));return due&&due>=today;}));
-set('progcount',toFinalize.length+' projetos a finalizar com data a partir de hoje');
-table('progtable',toFinalize,['project','city','pi','cycle','status','reg','obs']);
+const toFinalize=sortOldestFirst(final.filter(r=>{const due=dateVal(get(r,'doneDate'));return due&&due>=today;}));
+set('progcount',toFinalize.length+' projetos a finalizar com data de conclusão a partir de hoje');
+table('progtable',toFinalize,['project','city','pi','cycle','status','doneDate','obs']);
 let withObs=open.filter(r=>str(get(r,'obs'))&&str(get(r,'obs'))!=='-'),noObs=open.length-withObs.length;[['b-withobs',withObs.length],['b-noobs',noObs],['b-suspended',d.filter(r=>norm(str(get(r,'status')))==='SUSPENSO').length],['b-viability',d.filter(r=>norm(str(get(r,'status')))==='EM VIABILIDADE').length],['b-reprogram',reprog.length],['b-nophoto',d.filter(r=>norm(str(get(r,'photos')))!=='SIM').length]].forEach(x=>set(x[0],x[1]));
-let reasons={};withObs.forEach(r=>{let s=str(get(r,'obs')).replace(/\s+/g,' ');let label=s.length>58?s.slice(0,58)+'…':s;reasons[label]=(reasons[label]||0)+1});chart('c-reasons','bar',Object.entries(reasons).sort((a,b)=>b[1]-a[1]).slice(0,10),true);chart('c-pendingpi','bar',group(open,'pi'));set('pendingcount',open.length+' projetos');table('pendingtable',open,['project','city','pi','status','deadline','photos','obs']);renderManualPendencias();
+let reasons={};withObs.forEach(r=>{let s=str(get(r,'obs')).replace(/\s+/g,' ');let label=s.length>58?s.slice(0,58)+'…':s;reasons[label]=(reasons[label]||0)+1});chart('c-reasons','bar',Object.entries(reasons).sort((a,b)=>b[1]-a[1]).slice(0,10),true);chart('c-pendingpi','bar',group(open,'pi'));set('pendingcount',open.length+' projetos');renderPendingLedger(open);renderManualPendencias();
 let noncancel=d.filter(r=>!cancel(r)),execPhoto=executed.filter(r=>norm(str(get(r,'photos')))==='SIM'),noDate=executed.filter(r=>!dateVal(get(r,'doneDate')));[['e-done',executed.length],['e-open',open.length],['e-photo',(executed.length?Math.round(execPhoto.length/executed.length*100):0)+'%'],['e-nodate',noDate.length],['e-cancel',canceled.length],['e-rate',(noncancel.length?Math.round(executed.length/noncancel.length*100):0)+'%']].forEach(x=>set(x[0],x[1]));
 const executionStatuses=new Set(['EM VIABILIDADE','PEND PROGRAMACAO','PROGRAMACAO PARCIAL','REPROGRAMAR','FINALIZAR']);const executionRows=d.filter(r=>executionStatuses.has(norm(str(get(r,'status')))));chart('c-execpi','bar',group(executionRows,'pi'));chart('c-execcycle','bar',group(executionRows,'cycle'));set('execcount',executionRows.length+' projetos');table('exectable',executionRows,['project','city','pi','doneDate','cycle','photos','obs']);
 let buckets={'Vencidos':0,'Até 15 dias':0,'16 a 30 dias':0,'Acima de 30 dias':0,'Sem data':0};open.forEach(r=>{let x=daysTo(r);if(x===null)buckets['Sem data']++;else if(x<0)buckets.Vencidos++;else if(x<=15)buckets['Até 15 dias']++;else if(x<=30)buckets['16 a 30 dias']++;else buckets['Acima de 30 dias']++});
@@ -395,24 +410,34 @@ $('clear-manual-pendings')?.addEventListener('click',async()=>{
  if(!confirm('Deseja excluir TODAS as pendências avulsas cadastradas? Esta ação será sincronizada com o Supabase.'))return;
  const previous=[...manualPendencias];
  manualPendencias=[];
- renderManualPendencias();
+ render();
  const ok=await persistLocal();
- if(!ok){manualPendencias=previous;renderManualPendencias();alert('Não foi possível confirmar a exclusão no Supabase. As pendências foram restauradas nesta tela.');}
+ if(!ok){manualPendencias=previous;render();alert('Não foi possível confirmar a exclusão no Supabase. As pendências foram restauradas nesta tela.');}
 });
 $('add-manual-pending')?.addEventListener('click',async()=>{
  if(!isAdmin){alert('Somente o administrador pode cadastrar pendências.');return;}
  const descricao=$('manual-pending-description').value.trim();
  if(!descricao){alert('Informe a descrição da pendência.');$('manual-pending-description').focus();return;}
- manualPendencias.push({id:Date.now().toString(),tipo:$('manual-pending-type').value,projeto:$('manual-pending-project').value.trim(),responsavel:$('manual-pending-owner').value.trim(),data:$('manual-pending-date').value,descricao});
+ const entry={id:Date.now().toString(),tipo:$('manual-pending-type').value,projeto:$('manual-pending-project').value.trim(),responsavel:$('manual-pending-owner').value.trim(),data:$('manual-pending-date').value,descricao};
+ manualPendencias.push(entry);
  $('manual-pending-description').value='';$('manual-pending-project').value='';$('manual-pending-owner').value='';$('manual-pending-date').value='';
- renderManualPendencias();const ok=await persistLocal();if(!ok)alert('A pendência foi mantida nesta tela, mas não foi confirmada no Supabase.');
+ render();const ok=await persistLocal();if(!ok){manualPendencias=manualPendencias.filter(p=>p.id!==entry.id);render();alert('Não foi possível salvar a pendência no Supabase. A inclusão foi desfeita para evitar divergência.');}
+});
+$('pendingtable')?.addEventListener('click',async e=>{
+ const btn=e.target.closest('[data-delete-ledger-pending]');if(!btn)return;
+ if(!isAdmin){alert('Somente o administrador pode excluir pendências.');return;}
+ const i=Number(btn.dataset.deleteLedgerPending);if(!Number.isInteger(i)||!manualPendencias[i])return;
+ if(!confirm('Excluir esta pendência do controle?'))return;
+ const previous=[...manualPendencias];manualPendencias.splice(i,1);
+ render();const ok=await persistLocal();
+ if(!ok){manualPendencias=previous;render();alert('Não foi possível confirmar a exclusão no Supabase. A pendência foi restaurada.');}
 });
 $('manual-pending-table')?.addEventListener('click',async e=>{
  const btn=e.target.closest('[data-delete-manual-pending]');if(!btn)return;
  if(!isAdmin){alert('Somente o administrador pode excluir pendências.');return;}
  const i=Number(btn.dataset.deleteManualPending);if(!Number.isInteger(i)||!manualPendencias[i])return;
  if(!confirm('Excluir esta pendência?'))return;
- manualPendencias.splice(i,1);renderManualPendencias();const ok=await persistLocal();if(!ok)alert('A exclusão não foi confirmada no Supabase. Confira a conexão.');
+ const previous=[...manualPendencias];manualPendencias.splice(i,1);render();const ok=await persistLocal();if(!ok){manualPendencias=previous;render();alert('A exclusão não foi confirmada no Supabase. A pendência foi restaurada.');}
 });
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('page-'+b.dataset.page).classList.add('active')});
 $('export').onclick=()=>{let d=filtered();if(!d.length){alert('Não há registros para exportar.');return}let keys=['project','city','pi','reg','days','deadline','doneDate','cycle','photos','status','budget','asbuilt','obs'];let labels=['PROJETO','CIDADE','PI','DATA REGULATÓRIA','DIAS RESTANTES','PRAZO','DATA DE CONCLUSÃO','CICLO','FOTOS ANEXADAS?','SITUAÇÃO','VALOR ORÇADO','VALOR AS BUILT','OBS'];let csv=[labels,...d.map(r=>keys.map(k=>k==='days'?daysRemainingFormula(r):k==='deadline'?deadlineFormula(r):str(get(r,k))))].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='carteira_filtrada.csv';a.click();URL.revokeObjectURL(url)};
@@ -457,13 +482,14 @@ function populateIndependentCycleFilters(){
 function renderFinanceView(){
  populateIndependentCycleFilters();
  const cycle=$('finance-cycle-filter')?.value||'';
- const rows=data.filter(r=>!cycle||str(get(r,'cycle'))===cycle);
+ const rows=filtered().filter(r=>!cycle||str(get(r,'cycle'))===cycle);
  const financeRows=rows.map(r=>({project:str(get(r,'project'))||'Sem número',cycle:str(get(r,'cycle')),budget:moneyNumber(get(r,'budget')),asbuilt:moneyNumber(get(r,'asbuilt'))}));
  renderFinanceTable(financeRows,rows);
  const id='finance-comparison-chart';if(chartRefs[id])chartRefs[id].destroy();const canvas=$(id);
  if(canvas)chartRefs[id]=new Chart(canvas,{type:'bar',data:{labels:financeRows.map(x=>x.project),datasets:[{label:'Valor orçado',data:financeRows.map(x=>x.budget),backgroundColor:'#2563a6',borderRadius:3},{label:'Valor As Built',data:financeRows.map(x=>x.asbuilt),backgroundColor:'#2c9caa',borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom'},tooltip:{callbacks:{label:c=>c.dataset.label+': '+brl(c.raw)}}},scales:{x:{ticks:{autoSkip:true,maxRotation:60,minRotation:30}},y:{beginAtZero:true,ticks:{callback:v=>Number(v).toLocaleString('pt-BR',{notation:'compact',style:'currency',currency:'BRL'})}}}}});
 }
 $('finance-cycle-filter')?.addEventListener('change',renderFinanceView);
+$('programming-cycle-filter')?.addEventListener('change',()=>render());
 $('financeTable')?.addEventListener('change',e=>{const el=e.target.closest('[data-finance-row]');if(!el)return;const r=data[Number(el.dataset.financeRow)];if(!r)return;setField(r,el.dataset.financeKey,moneyNumber(el.value));render();persistLocal()});
 $('financeTable')?.addEventListener('focusin',e=>{const el=e.target.closest('[data-finance-row]');if(el)el.value=el.value?String(moneyNumber(el.value)).replace('.',','):''});
 $('financeTable')?.addEventListener('focusout',e=>{const el=e.target.closest('[data-finance-row]');if(el&&el.value.trim())el.value=brl(moneyNumber(el.value))});
