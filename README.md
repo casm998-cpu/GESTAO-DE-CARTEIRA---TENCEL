@@ -1,5 +1,4 @@
-# GESTAO-DE-CARTEIRA---TENCEL
-SISTEMA DE GESTÃO DA CARTEIRA DE PROJETOS TENCEL ENGENHARIA
+[index_corrigido_supabase.html](https://github.com/user-attachments/files/35772452/index_corrigido_supabase.html)
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
@@ -240,7 +239,7 @@ td.actions{position:sticky;right:0;background:#fff}
  <div class="notice">Esta aba é preenchida automaticamente ao importar a aba RESUMO da planilha. Cada valor é lido exclusivamente de sua própria coluna. Você também pode corrigir os valores diretamente aqui.</div>
  <div class="tablewrap"><table class="finance-table"><thead><tr><th>CICLO</th><th>NÚMERO DO PROJETO</th><th>VALOR ORÇADO</th><th>VALOR AS BUILT</th></tr></thead><tbody id="financeTable"></tbody><tfoot><tr><td colspan="2">TOTAL</td><td id="finance-foot-budget">R$ 0,00</td><td id="finance-foot-asbuilt">R$ 0,00</td></tr></tfoot></table></div></div>
 </section></div>
-<p class="small muted" style="margin:13px 3px">Sistema local: o arquivo Excel é lido no navegador e não é enviado a um servidor. Para atualizar, importe novamente a versão mais recente. A interpretação de aptidão para programação depende das regras da sua operação.</p>
+<p class="small muted" style="margin:13px 3px">Carteira compartilhada: os dados são carregados e armazenados no Supabase. As alterações feitas pelo administrador são sincronizadas para os demais usuários. Exporte uma cópia Excel periodicamente como backup.</p>
 </main>
 <script>
 let data=[], metas=[], chartRefs={}; const $=id=>document.getElementById(id);
@@ -577,20 +576,28 @@ $('exportXlsx').onclick=()=>{
      setStatus('Banco conectado','A carteira está vazia. Importe a planilha usando a conta administradora.');
    }
  };
- // Sobrescreve a persistência local: todas as alterações são gravadas na linha única autorizada.
+ // Persistência na nuvem: cria a linha singleton se ainda não existir e atualiza se já existir.
+ // A confirmação só é exibida depois que o Supabase retorna a linha gravada.
  persistLocal = function(){
-   if(!isAdmin){ setStatus('Modo consulta','Somente o administrador pode salvar alterações.'); return Promise.resolve(); }
+   if(!isAdmin){ setStatus('Modo consulta','Somente o administrador pode salvar alterações.'); return Promise.resolve(false); }
    const payload={data,metas};
    saveQueue=saveQueue.then(async()=>{
-     const {error}=await client.from('carteira_state').update({payload,updated_at:new Date().toISOString(),updated_by:ADMIN_UID}).eq('id',1);
+     const record={id:1,payload,updated_at:new Date().toISOString(),updated_by:ADMIN_UID};
+     const {data:saved,error}=await client.from('carteira_state')
+       .upsert(record,{onConflict:'id'})
+       .select('id,updated_at')
+       .single();
      if(error) throw error;
+     if(!saved || Number(saved.id)!==1) throw new Error('O banco não confirmou a gravação da carteira.');
      const info=document.getElementById('saveInfo');
-     if(info) info.textContent='Salvo no banco de dados às '+new Date().toLocaleTimeString('pt-BR');
-     setStatus('Alterações salvas e compartilhadas','Todos os usuários verão os dados atualizados.');
+     if(info) info.textContent='Salvo no Supabase às '+new Date(saved.updated_at||Date.now()).toLocaleTimeString('pt-BR');
+     setStatus('Alterações salvas e compartilhadas','Gravação confirmada pelo Supabase. Os demais usuários receberão os dados.');
+     return true;
    }).catch(err=>{
      console.error('Falha ao salvar carteira:',err);
-     setStatus('Erro ao salvar no Supabase',err.message||'Verifique sua conexão e as permissões do banco.');
+     setStatus('Erro ao salvar no Supabase',err.message||'Verifique a conexão e as permissões INSERT/UPDATE da tabela carteira_state.');
      alert('Não foi possível salvar no banco de dados: '+(err.message||err));
+     return false;
    });
    return saveQueue;
  };
@@ -621,7 +628,7 @@ $('exportXlsx').onclick=()=>{
      await refreshAuth(sessionData.session);
      await loadState();
      client.auth.onAuthStateChange((_event,session)=>{ refreshAuth(session); });
-     realtimeChannel=client.channel('carteira-state-sync').on('postgres_changes',{event:'UPDATE',schema:'public',table:'carteira_state',filter:'id=eq.1'},async payload=>{
+     realtimeChannel=client.channel('carteira-state-sync').on('postgres_changes',{event:'*',schema:'public',table:'carteira_state',filter:'id=eq.1'},async payload=>{
        if(isAdmin) return;
        const p=payload.new?.payload;
        if(!p) return;
