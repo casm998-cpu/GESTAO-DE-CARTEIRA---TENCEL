@@ -1,4 +1,4 @@
-[index (4).html](https://github.com/user-attachments/files/35841317/index.4.html)[Uploading <!doctype html>
+[index (4).html](https://github.com/user-attachments/files/35841383/index.4.html)[Uploading ind<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -251,7 +251,8 @@ td.actions{position:sticky;right:0;background:#fff}
  </div>
  <div class="panel tablepanel"><div class="tabletop"><h3>Controle financeiro por projeto</h3><span class="small muted" id="finance-count-label"></span></div>
  <div class="tabletop"><div><label for="finance-cycle-filter">FILTRAR GRÁFICO POR CICLO</label><select id="finance-cycle-filter"><option value="">Todos os ciclos</option></select></div></div>
- <div class="panel"><h3>Comparativo de valor orçado xindex (4).html…]()
+ <div class="panel"><h3>Comparativo de valor orçado xex (4).html…]()
+
 
 
 
