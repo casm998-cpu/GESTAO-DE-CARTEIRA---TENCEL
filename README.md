@@ -1,4 +1,5 @@
-[index_corrigido_supabase (2).html](https://github.com/user-attachments/files/35772871/index_corrigido_supabase.2.html)
+[index (1).html](https://github.com/user-attachments/files/35773209/index.1.html)
+
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
@@ -558,6 +559,25 @@ $('exportXlsx').onclick=()=>{
    setStatus('Acesso somente para consulta','Entre com a conta administradora para realizar alterações.');
  };
  ['click','change','input','keydown','focusin'].forEach(type=>document.addEventListener(type,deny,true));
+ const LOCAL_BACKUP_KEY = 'centralGestaoObrasRD_v2';
+ const restoreLocalBackup = () => {
+   try {
+     const raw=localStorage.getItem(LOCAL_BACKUP_KEY);
+     if(!raw) return false;
+     const backup=JSON.parse(raw);
+     if(!backup || !Array.isArray(backup.data)) return false;
+     data=backup.data;
+     metas=Array.isArray(backup.metas)?backup.metas:[];
+     if(typeof refreshFilters==='function') refreshFilters();
+     if(typeof updateServiceCounts==='function') updateServiceCounts();
+     if(typeof render==='function') render();
+     return true;
+   } catch(err) { console.warn('Não foi possível recuperar o backup local:',err); return false; }
+ };
+ const saveLocalBackup = () => {
+   try { localStorage.setItem(LOCAL_BACKUP_KEY,JSON.stringify({data,metas})); return true; }
+   catch(err) { console.warn('Não foi possível gravar o backup local:',err); return false; }
+ };
  const loadState = async () => {
    const {data:row,error}=await client.from('carteira_state').select('payload,updated_at').eq('id',1).maybeSingle();
    if(error) throw error;
@@ -565,11 +585,15 @@ $('exportXlsx').onclick=()=>{
      const payload=row.payload;
      data=Array.isArray(payload.data)?payload.data:[];
      metas=Array.isArray(payload.metas)?payload.metas:[];
+     saveLocalBackup();
      if(typeof refreshFilters==='function') refreshFilters();
      if(typeof updateServiceCounts==='function') updateServiceCounts();
      if(typeof render==='function') render();
      const when=row.updated_at?new Date(row.updated_at).toLocaleString('pt-BR'):'';
      setStatus('Carteira sincronizada com o Supabase',when?'Última atualização: '+when:'Dados carregados.');
+   } else if(restoreLocalBackup()) {
+     setStatus('Backup local recuperado','Ainda não há registro da carteira na nuvem. Entre como administrador para sincronizar os dados.');
+     if(isAdmin) await persistLocal();
    } else {
      data=[]; metas=[];
      if(typeof render==='function') render();
@@ -581,6 +605,8 @@ $('exportXlsx').onclick=()=>{
  persistLocal = function(){
    if(!isAdmin){ setStatus('Modo consulta','Somente o administrador pode salvar alterações.'); return Promise.resolve(false); }
    const payload={data,metas};
+   const localSaved=saveLocalBackup();
+   if(!localSaved) setStatus('Backup local indisponível','A gravação na nuvem continuará; verifique o espaço disponível no navegador.');
    saveQueue=saveQueue.then(async()=>{
      const record={id:1,payload,updated_at:new Date().toISOString(),updated_by:ADMIN_UID};
      const {data:saved,error}=await client.from('carteira_state')
@@ -640,7 +666,8 @@ $('exportXlsx').onclick=()=>{
      }).subscribe();
    }catch(err){
      console.error(err);
-     setStatus('Não foi possível conectar ao banco',err.message||'Confira a configuração do Supabase.');
+     const recovered=restoreLocalBackup();
+     setStatus(recovered?'Banco indisponível · backup local carregado':'Não foi possível conectar ao banco',err.message||'Confira a configuração do Supabase.');
    }
  })();
 })();
