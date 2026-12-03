@@ -1,4 +1,4 @@
-[index (3).html](https://github.com/user-attachments/files/35838547/index.3.html)
+[index (5).html](https://github.com/user-attachments/files/35839136/index.5.html)
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
@@ -588,13 +588,21 @@ $('exportXlsx').onclick=()=>{
          }
        }catch(recoveryError){ console.warn('Não foi possível recuperar a cópia local:',recoveryError); }
      }
+     // A resposta da nuvem precisa também alternar os painéis da interface.
+     // Sem isso, os contadores são atualizados, mas #app continua oculto e #noData permanece visível.
+     const hasProjects = data.length > 0;
+     document.getElementById('noData').style.display = hasProjects ? 'none' : 'block';
+     document.getElementById('app').style.display = hasProjects ? 'block' : 'none';
      if(typeof refreshFilters==='function') refreshFilters();
      if(typeof updateServiceCounts==='function') updateServiceCounts();
      if(typeof render==='function') render();
      const when=row.updated_at?new Date(row.updated_at).toLocaleString('pt-BR'):'';
-     setStatus(data.length?'Carteira sincronizada com o Supabase':'Banco conectado',data.length?(when?'Última atualização: '+when:'Dados carregados.'):'A carteira na nuvem está vazia. Entre como administrador e importe a planilha ou recupere os dados locais.');
+     if(hasProjects) document.getElementById('updated').textContent='Carteira atualizada em '+(when||new Date().toLocaleString('pt-BR'));
+     setStatus(hasProjects?'Carteira sincronizada com o Supabase':'Banco conectado',hasProjects?(when?'Última atualização: '+when:'Dados carregados.'):'A carteira na nuvem está vazia. Entre como administrador e importe a planilha ou recupere os dados locais.');
    } else {
      data=[]; metas=[];
+     document.getElementById('noData').style.display='block';
+     document.getElementById('app').style.display='none';
      if(typeof render==='function') render();
      setStatus('Banco conectado','A carteira está vazia. Importe a planilha usando a conta administradora.');
    }
@@ -686,7 +694,10 @@ $('exportXlsx').onclick=()=>{
        if(isAdmin) return;
        const p=payload.new?.payload;
        if(!p) return;
-       data=Array.isArray(p.data)?p.data:[]; metas=Array.isArray(p.metas)?p.metas:[];
+       data=Array.isArray(p.data)?normalizeEmptyDates(p.data):[]; metas=Array.isArray(p.metas)?p.metas:[];
+       const hasProjects=data.length>0;
+       document.getElementById('noData').style.display=hasProjects?'none':'block';
+       document.getElementById('app').style.display=hasProjects?'block':'none';
        if(typeof refreshFilters==='function') refreshFilters();
        if(typeof updateServiceCounts==='function') updateServiceCounts();
        if(typeof render==='function') render();
@@ -744,6 +755,5 @@ body:not(.admin-mode) .projects-table td.actions { display:none; }
 .projects-table .column-filters select[multiple]:focus{height:auto;min-height:110px;position:relative;z-index:20}
 .projects-table .column-filters .date-filter select[multiple]:focus{min-height:110px}
 </style>
-
 
 
