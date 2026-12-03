@@ -1,4 +1,4 @@
-[index_corrigido_supabase.html](https://github.com/user-attachments/files/35772452/index_corrigido_supabase.html)
+[index_corrigido_supabase (2).html](https://github.com/user-attachments/files/35772871/index_corrigido_supabase.2.html)
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
