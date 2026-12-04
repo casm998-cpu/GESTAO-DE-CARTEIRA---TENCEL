@@ -879,7 +879,7 @@ body:not(.admin-mode) .projects-table td.actions { display:none; }
 </style>
 
 <script>
-/* Importação isolada em massa de As Built: não altera a importação principal da carteira. */
+/* Importação isolada em massa de As Built: rotina independente, sem alterar a importação principal. */
 (() => {
  const fileEl=document.getElementById('asbuiltBulkFile');
  const checkBtn=document.getElementById('asbuiltBulkCheck');
@@ -888,112 +888,91 @@ body:not(.admin-mode) .projects-table td.actions { display:none; }
  const previewEl=document.getElementById('asbuiltBulkPreview');
  if(!fileEl||!checkBtn||!applyBtn||!statusEl||!previewEl) return;
  let prepared=[];
- const normKey=v=>String(v??'').trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9]/g,'');
- // Cabeçalhos aceitos na planilha de atualização; definidos aqui para evitar ReferenceError.
- const projectHeaders=new Set(['PROJETO','NUMEROPROJETO','NPROJETO','CODIGOPROJETO','CODIGODOPROJETO','PROJ']);
- const valueHeaders=new Set(['VALORASBUILT','VALORASBUILDR','VALORDOASBUILT','ASBUILT','ASBUILTR','VALORASBUILTREAIS']);
- const isProjectHeader=h=>projectHeaders.has(h)||h.includes('PROJETO');
- const isValueHeader=h=>valueHeaders.has(h)||h.includes('VALORASBUILT')||h.includes('VALORDOASBUILT');
+ const clean=v=>String(v??'').replace(/\u00a0/g,' ').trim();
+ const key=v=>clean(v).toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9]/g,'');
+ const isProjectHeader=h=>/^(PROJETO|PROJETOS|NUMEROPROJETO|NUMERODOPROJETO|NPROJETO|NDOPROJETO|CODIGOPROJETO|CODIGODOPROJETO|CODPROJETO|PROJ)$/.test(h)||h.includes('PROJETO');
+ const isValueHeader=h=>h.includes('ASBUILT')||h.includes('ASBUILTREAL')||h.includes('VALORDOASBUILT');
+ const projectKey=v=>clean(v).toUpperCase().replace(/\.0+$/,'').replace(/\s/g,'').replace(/[^A-Z0-9]/g,'');
  const parseMoney=v=>{
    if(typeof v==='number') return Number.isFinite(v)?v:NaN;
-   let x=String(v??'').trim().replace(/[R$\s]/g,'');
+   let x=clean(v).replace(/R\$/gi,'').replace(/\s/g,'').replace(/[()]/g,'');
    if(!x) return NaN;
-   if(x.includes(',')) x=x.replace(/\./g,'').replace(',','.');
-   const n=Number(x);
-   return Number.isFinite(n)?n:NaN;
+   // Aceita 1.234,56; 1,234.56; 1234,56 e 1234.56.
+   const comma=x.lastIndexOf(','),dot=x.lastIndexOf('.');
+   if(comma>=0&&dot>=0){if(comma>dot)x=x.replace(/\./g,'').replace(',','.');else x=x.replace(/,/g,'');}
+   else if(comma>=0)x=x.replace(/\./g,'').replace(',','.');
+   const n=Number(x);return Number.isFinite(n)?n:NaN;
  };
- const projectKey=v=>String(v??'').trim().toUpperCase().replace(/\.0$/,'').replace(/[^A-Z0-9]/g,'');
+ const readFile=file=>new Promise((resolve,reject)=>{
+   if(file.arrayBuffer){file.arrayBuffer().then(resolve,reject);return;}
+   const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error||new Error('Falha ao abrir o arquivo.'));reader.readAsArrayBuffer(file);
+ });
  const clearPreview=()=>{prepared=[];applyBtn.disabled=true;previewEl.style.display='none';previewEl.innerHTML='';};
- fileEl.addEventListener('change',()=>{clearPreview();statusEl.textContent=fileEl.files[0]?'Arquivo selecionado. Clique em “Conferir planilha” para validar os dados.':'Selecione uma planilha para iniciar.';});
+ fileEl.addEventListener('change',()=>{clearPreview();statusEl.textContent=fileEl.files?.[0]?'Arquivo selecionado: '+fileEl.files[0].name+'. Clique em “Conferir planilha”.':'Selecione uma planilha para iniciar.';});
  checkBtn.addEventListener('click',async()=>{
    clearPreview();
-   const file=fileEl.files?.[0];
-   if(!file){statusEl.textContent='Selecione um arquivo Excel ou CSV.';return;}
-   if(!window.XLSX){statusEl.textContent='A biblioteca de leitura Excel não carregou. Atualize a página e tente novamente.';return;}
+   const file=fileEl.files&&fileEl.files[0];
+   if(!file){statusEl.textContent='Selecione um arquivo Excel (.xlsx/.xls) ou CSV.';return;}
+   checkBtn.disabled=true;statusEl.textContent='Lendo arquivo: '+file.name+'...';
    try{
-     const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});
-     if(!wb.SheetNames?.length) throw new Error('A planilha não possui abas para leitura.');
-     // Procura a tabela em todas as abas, pois alguns arquivos têm capa ou resumo na primeira aba.
-     let sheetName='',rows=[],headerIndex=-1;
-     for(const name of wb.SheetNames){
-       const candidate=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:''});
-       const found=candidate.findIndex(row=>{
-         const hs=row.map(normKey);
-         return hs.some(isProjectHeader)&&hs.some(isValueHeader);
-       });
-       if(found>=0){sheetName=name;rows=candidate;headerIndex=found;break;}
+     if(!window.XLSX||!window.XLSX.read) throw new Error('A biblioteca Excel (XLSX) não carregou. Verifique a conexão com a internet e recarregue a página.');
+     const buffer=await readFile(file);
+     const wb=window.XLSX.read(buffer,{type:'array',raw:false,cellDates:true,codepage:65001});
+     if(!wb.SheetNames||!wb.SheetNames.length) throw new Error('O arquivo abriu, mas não contém abas legíveis.');
+     let chosen=null;
+     for(const sheetName of wb.SheetNames){
+       const matrix=window.XLSX.utils.sheet_to_json(wb.Sheets[sheetName],{header:1,defval:'',raw:false,blankrows:false});
+       // Alguns relatórios têm título/cabeçalho institucional antes da tabela: procura nas primeiras 50 linhas.
+       const limit=Math.min(matrix.length,50);
+       for(let ri=0;ri<limit;ri++){
+         const normalized=(matrix[ri]||[]).map(key);
+         const pc=normalized.findIndex(isProjectHeader),vc=normalized.findIndex(isValueHeader);
+         if(pc>=0&&vc>=0){chosen={sheetName,matrix,headerIndex:ri,projectCol:pc,valueCol:vc};break;}
+       }
+       if(chosen)break;
      }
-     if(headerIndex<0) throw new Error('Não encontrei, em nenhuma aba, uma linha com as colunas PROJETO (ou Nº PROJETO) e VALOR AS BUILT. Confira se os títulos estão na mesma linha.');
-     const headers=rows[headerIndex].map(normKey);
-     const projectCol=headers.findIndex(isProjectHeader);
-     const valueCol=headers.findIndex(isValueHeader);
-     const portfolioByProject=new Map();
-     (Array.isArray(data)?data:[]).forEach((r,index)=>{
-       const key=projectKey(get(r,'project'));
-       if(!key) return;
-       if(!portfolioByProject.has(key)) portfolioByProject.set(key,[]);
-       portfolioByProject.get(key).push({r,index});
-     });
-     const seen=new Set(),updates=[];
-     let blank=0,invalid=0,notFound=0,ambiguous=0,duplicate=0;
-     for(let i=headerIndex+1;i<rows.length;i++){
-       const row=rows[i]||[],key=projectKey(row[projectCol]),raw=row[valueCol];
-       if(!key) continue;
-       if(seen.has(key)){duplicate++;continue;} seen.add(key);
-       if(raw===''||raw===null||raw===undefined){blank++;continue;}
-       const amount=parseMoney(raw);
-       if(!Number.isFinite(amount)||amount<0){invalid++;continue;}
-       const matches=portfolioByProject.get(key)||[];
-       if(!matches.length){notFound++;continue;}
-       if(matches.length!==1){ambiguous++;continue;}
-       updates.push({index:matches[0].index,project:String(get(matches[0].r,'project')??key),value:amount,oldValue:get(matches[0].r,'asbuilt')});
+     if(!chosen){
+       const examples=wb.SheetNames.map(n=>{const m=window.XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:'',raw:false});return n+': '+(m.slice(0,8).map(r=>r.map(clean).filter(Boolean).join(' | ')).filter(Boolean).join(' / '));}).join(' || ');
+       throw new Error('Não localizei os cabeçalhos do projeto e do As Built. A planilha precisa ter, na mesma linha, uma coluna “PROJETO” (ou “NÚMERO DO PROJETO”) e outra “VALOR AS BUILT”. Abas verificadas: '+examples.slice(0,900));
      }
-     if(!updates.length){
-       statusEl.textContent=`Nenhum valor válido para atualizar. Não encontrados: ${notFound}; duplicados na carteira: ${ambiguous}; valores inválidos: ${invalid}; linhas vazias: ${blank}.`;
-       return;
+     const {matrix,headerIndex,projectCol,valueCol,sheetName}=chosen;
+     if(!Array.isArray(data)||!data.length) throw new Error('A carteira ainda não terminou de carregar. Aguarde os projetos aparecerem no site e tente novamente.');
+     const byProject=new Map();
+     data.forEach((r,index)=>{const k=projectKey(typeof get==='function'?get(r,'project'):(r.PROJETO??r.PROJETO));if(!k)return;if(!byProject.has(k))byProject.set(k,[]);byProject.get(k).push({r,index});});
+     const seen=new Set(),updates=[];let blank=0,invalid=0,notFound=0,ambiguous=0,duplicate=0,readRows=0;
+     for(let ri=headerIndex+1;ri<matrix.length;ri++){
+       const row=matrix[ri]||[],pk=projectKey(row[projectCol]),raw=row[valueCol];
+       if(!pk)continue;readRows++;
+       if(seen.has(pk)){duplicate++;continue;}seen.add(pk);
+       if(clean(raw)===''){blank++;continue;}
+       const amount=parseMoney(raw);if(!Number.isFinite(amount)||amount<0){invalid++;continue;}
+       const matches=byProject.get(pk)||[];if(!matches.length){notFound++;continue;}if(matches.length!==1){ambiguous++;continue;}
+       updates.push({index:matches[0].index,project:clean(get(matches[0].r,'project'))||pk,value:amount,oldValue:get(matches[0].r,'asbuilt')});
      }
+     if(!readRows)throw new Error('Encontrei os cabeçalhos na aba “'+sheetName+'”, mas não encontrei números de projetos nas linhas seguintes. Verifique se os dados estão abaixo dos títulos.');
+     if(!updates.length){statusEl.textContent=`Aba “${sheetName}” lida (${readRows} linhas com projeto), mas nenhum valor pode ser atualizado. Não encontrados: ${notFound}; repetidos na carteira: ${ambiguous}; valores inválidos: ${invalid}; em branco: ${blank}; duplicados na planilha: ${duplicate}.`;return;}
      prepared=updates;
-     const sample=updates.slice(0,25);
-     const safe=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-     previewEl.innerHTML=`<table><thead><tr><th>Projeto</th><th>Valor As Built na planilha</th><th>Valor atual</th></tr></thead><tbody>${sample.map(x=>`<tr><td>${safe(x.project)}</td><td>${x.value.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</td><td>${(Number(x.oldValue)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</td></tr>`).join('')}</tbody></table>${updates.length>25?`<div class="small muted" style="padding:8px">Exibindo 25 de ${updates.length} atualizações.</div>`:''}`;
-     previewEl.style.display='block';
-     applyBtn.disabled=false;
-     statusEl.textContent=`Conferência concluída: ${updates.length} valores prontos; não encontrados: ${notFound}; duplicados na planilha ignorados: ${duplicate}; projetos repetidos na carteira: ${ambiguous}; valores inválidos: ${invalid}; valores em branco: ${blank}.`;
-   }catch(err){
-     clearPreview();
-     statusEl.textContent='Não foi possível ler a planilha: '+(err?.message||err);
-   }
+     const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+     previewEl.innerHTML=`<table><thead><tr><th>Projeto</th><th>Valor As Built na planilha</th><th>Valor atual</th></tr></thead><tbody>${updates.slice(0,40).map(x=>`<tr><td>${safe(x.project)}</td><td>${x.value.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</td><td>${(parseMoney(x.oldValue)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</td></tr>`).join('')}</tbody></table>${updates.length>40?`<div class="small muted" style="padding:8px">Exibindo 40 de ${updates.length} atualizações.</div>`:''}`;
+     previewEl.style.display='block';applyBtn.disabled=false;
+     statusEl.textContent=`Leitura concluída na aba “${sheetName}”: ${readRows} linhas com projeto; ${updates.length} valores prontos para atualizar; não encontrados: ${notFound}; duplicados na planilha: ${duplicate}; projetos repetidos na carteira: ${ambiguous}; valores inválidos: ${invalid}; valores em branco: ${blank}.`;
+   }catch(err){clearPreview();statusEl.textContent='ERRO NA LEITURA: '+(err&&err.message?err.message:String(err));}
+   finally{checkBtn.disabled=false;}
  });
  applyBtn.addEventListener('click',async()=>{
-   if(!prepared.length) return;
-   if(!document.body.classList.contains('admin-mode')){
-     statusEl.textContent='Somente o administrador pode gravar os valores. Entre como administrador para continuar.';
-     return;
-   }
-   const updates=[...prepared];
-   if(!confirm(`Confirma atualizar o As Built de ${updates.length} projeto(s)? Somente esse campo será alterado.`)) return;
+   if(!prepared.length)return;
+   if(!document.body.classList.contains('admin-mode')){statusEl.textContent='Somente o administrador pode gravar os valores. Entre como administrador para continuar.';return;}
+   const updates=prepared.slice();
+   if(!confirm(`Confirma atualizar o As Built de ${updates.length} projeto(s)? Somente esse campo será alterado.`))return;
    const originals=updates.map(x=>({index:x.index,value:get(data[x.index],'asbuilt')}));
    applyBtn.disabled=true;checkBtn.disabled=true;
    try{
-     updates.forEach(x=>setField(data[x.index],'asbuilt',x.value));
-     render();
+     updates.forEach(x=>setField(data[x.index],'asbuilt',x.value));render();
      const saved=await persistLocal();
-     if(!saved){
-       originals.forEach(x=>{if(data[x.index])setField(data[x.index],'asbuilt',x.value);});
-       render();
-       statusEl.textContent='O Supabase não confirmou a gravação. Os valores As Built anteriores foram restaurados nesta tela.';
-       return;
-     }
-     statusEl.textContent=`Concluído: ${updates.length} valores As Built atualizados e salvos no Supabase.`;
-     clearPreview();fileEl.value='';
-   }catch(err){
-     originals.forEach(x=>{if(data[x.index])setField(data[x.index],'asbuilt',x.value);});
-     render();
-     statusEl.textContent='Falha ao atualizar: '+(err?.message||err);
-   }finally{
-     checkBtn.disabled=false;
-     applyBtn.disabled=!prepared.length;
-   }
+     if(!saved){originals.forEach(x=>{if(data[x.index])setField(data[x.index],'asbuilt',x.value);});render();statusEl.textContent='O Supabase não confirmou a gravação. Os valores anteriores foram restaurados nesta tela.';return;}
+     statusEl.textContent=`Concluído: ${updates.length} valores As Built atualizados e salvos no Supabase.`;clearPreview();fileEl.value='';
+   }catch(err){originals.forEach(x=>{if(data[x.index])setField(data[x.index],'asbuilt',x.value);});render();statusEl.textContent='Falha ao atualizar: '+(err&&err.message?err.message:String(err));}
+   finally{checkBtn.disabled=false;applyBtn.disabled=!prepared.length;}
  });
 })();
 </script>
