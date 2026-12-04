@@ -1,4 +1,5 @@
-[index_asbuilt_massivo_corrigido.html](https://github.com/user-attachments/files/35843575/index_asbuilt_massivo_corrigido.html)[Uploading index_asbuilt_massivo_corri<!doctype html>
+[index_programacao_execucao_filtradas.html](https://github.com/user-attachments/files/35844103/index_programacao_execucao_filtradas.html)
+<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -381,8 +382,10 @@ chart('c-status','doughnut',group(d,'status'));chart('c-cycle','bar',group(d,'cy
  renderFinanceView();
  if(chartRefs['c-budget-asbuilt'])chartRefs['c-budget-asbuilt'].destroy();
 chart('c-city','bar',group(d,'city').slice(0,12),true);
+const activeService=selectedService();
+const belongsToActiveService=r=>!activeService||norm(str(get(r,'type')))===norm(activeService);
 const programmingCycle=$('programming-cycle-filter')?.value||'';
-const programBase=data.filter(r=>['FINALIZAR','REPROGRAMAR'].includes(norm(str(get(r,'status'))))&&(!programmingCycle||str(get(r,'cycle'))===programmingCycle));
+const programBase=data.filter(r=>belongsToActiveService(r)&&['FINALIZAR','REPROGRAMAR'].includes(norm(str(get(r,'status'))))&&(!programmingCycle||str(get(r,'cycle'))===programmingCycle));
 const final=programBase.filter(r=>norm(str(get(r,'status')))==='FINALIZAR');
 const reprog=programBase.filter(r=>norm(str(get(r,'status')))==='REPROGRAMAR');
 const noCycle=programBase.filter(r=>!str(get(r,'cycle'))||str(get(r,'cycle'))==='-');
@@ -395,7 +398,7 @@ set('progcount',toFinalize.length+' projetos a finalizar com data de conclusão 
 table('progtable',toFinalize,['project','city','pi','cycle','status','doneDate','obs']);
 renderManualPendencias();
 let noncancel=d.filter(r=>!cancel(r)),execPhoto=executed.filter(r=>norm(str(get(r,'photos')))==='SIM'),noDate=executed.filter(r=>!dateVal(get(r,'doneDate')));[['e-done',executed.length],['e-open',open.length],['e-photo',(executed.length?Math.round(execPhoto.length/executed.length*100):0)+'%'],['e-nodate',noDate.length],['e-cancel',canceled.length],['e-rate',(noncancel.length?Math.round(executed.length/noncancel.length*100):0)+'%']].forEach(x=>set(x[0],x[1]));
-const executionStatuses=new Set(['EM VIABILIDADE','PEND PROGRAMACAO','FINALIZAR','REPROGRAMAR']);const executionRows=data.filter(r=>executionStatuses.has(norm(str(get(r,'status')))));chart('c-execpi','bar',group(executionRows,'pi'));chart('c-execcycle','bar',group(executionRows,'cycle'));set('execcount',executionRows.length+' projetos');table('exectable',executionRows,['project','city','pi','status','doneDate','cycle','photos','obs']);
+const executionStatuses=new Set(['EM VIABILIDADE','PEND PROGRAMACAO','FINALIZAR','REPROGRAMAR']);const executionRows=data.filter(r=>belongsToActiveService(r)&&executionStatuses.has(norm(str(get(r,'status')))));chart('c-execpi','bar',group(executionRows,'pi'));chart('c-execcycle','bar',group(executionRows,'cycle'));set('execcount',executionRows.length+' projetos');table('exectable',executionRows,['project','city','pi','status','doneDate','cycle','photos','obs']);
 let buckets={'Vencidos':0,'Até 15 dias':0,'16 a 30 dias':0,'Acima de 30 dias':0,'Sem data':0};open.forEach(r=>{let x=daysTo(r);if(x===null)buckets['Sem data']++;else if(x<0)buckets.Vencidos++;else if(x<=15)buckets['Até 15 dias']++;else if(x<=30)buckets['16 a 30 dias']++;else buckets['Acima de 30 dias']++});
 [['t-overdue',buckets.Vencidos],['t-15',buckets['Até 15 dias']],['t-30',buckets['16 a 30 dias']],['t-30plus',buckets['Acima de 30 dias']],['t-nodate',buckets['Sem data']]].forEach(x=>set(x[0],x[1]));chart('c-deadline','doughnut',Object.entries(buckets));chart('c-month','bar',group(d,'cycle'));
 let metaText=metas.length?metas.join(' | '):'Nenhuma meta tabular identificada';set('targetinfo',metaText);set('t-target',metas.length?'Ver':'—');set('t-targetlabel',metas.length?'Meta localizada em outra aba':'Sem meta identificada');
@@ -978,8 +981,6 @@ body:not(.admin-mode) .projects-table td.actions { display:none; }
 </script>
 
 </body></html>
-gido.html…]()
-
 
 
 
