@@ -1,4 +1,4 @@
-[index.html](https://github.com/user-attachments/files/35842987/index.html)[Uploading index.htm<!doctype html>
+[index (1).html](https://github.com/user-attachments/files/35843113/index.1.html)[Uploading index (1).ht<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -766,7 +766,6 @@ body:not(.admin-mode) #resetPortfolio,
 body:not(.admin-mode) #addProject,
 body:not(.admin-mode) #saveLocal,
 body:not(.admin-mode) #saveFinalizing,
-body:not(.admin-mode) #asbuiltBulkPanel,
 body:not(.admin-mode) #file,
 body:not(.admin-mode) #bulkFile,
 body:not(.admin-mode) #bulkImport,
@@ -806,11 +805,6 @@ body:not(.admin-mode) .projects-table td.actions { display:none; }
 .projects-table .column-filters select[multiple]:focus{height:auto;min-height:110px;position:relative;z-index:20}
 .projects-table .column-filters .date-filter select[multiple]:focus{min-height:110px}
 </style>
-l…]()
-
-
-
-
-
+ml…]()
 
 
