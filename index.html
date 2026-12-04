@@ -340,7 +340,8 @@ function tag(v){let cl=statusClass(v);return `<span class="tag ${cl}">${esc(v||'
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function uniq(k){return [...new Set(data.map(r=>str(get(r,k))).filter(v=>v&&v!=='-'))].sort((a,b)=>a.localeCompare(b,'pt-BR'))}
 function fill(id,vals,all){let el=$(id),old=el.value;el.innerHTML=`<option value="">${all}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');el.value=vals.includes(old)?old:''}
-function filtered(){let q=norm($('q').value),doneDate=$('f-doneDate').value;return data.filter(r=>(!$('f-type').value||((str(get(r,'type'))||'Não classificado')===$('f-type').value))&&(!q||['project','city','obs','statusSGO','projectType'].some(k=>norm(str(get(r,k))).includes(q)))&&(!$('f-city').value||str(get(r,'city'))===$('f-city').value)&&(!$('f-status').value||str(get(r,'status'))===$('f-status').value)&&(!$('f-statusSGO').value||str(get(r,'statusSGO'))===$('f-statusSGO').value)&&(!doneDate||isoDate(get(r,'doneDate'))===doneDate)&&(!$('f-projectType').value||str(get(r,'projectType'))===$('f-projectType').value)&&(!$('f-pi').value||str(get(r,'pi'))===$('f-pi').value)&&(!$('f-reference').value||str(get(r,'reference'))===$('f-reference').value)&&(!$('f-cycle').value||str(get(r,'cycle'))===$('f-cycle').value)&&(!$('f-photos').value||norm(str(get(r,'photos')))===$('f-photos').value))}
+function serviceKey(r){const t=norm(str(get(r,'type')));if(t.includes('MANUTENCAO'))return 'MANUTENCAO RD';if(t.includes('OBRAS'))return 'OBRAS RD';return ''}
+function filtered(){let q=norm($('q').value),doneDate=$('f-doneDate').value,chosen=norm($('f-type').value);return data.filter(r=>(!chosen||(chosen==='NAO CLASSIFICADO'?!serviceKey(r):serviceKey(r)===chosen))&&(!q||['project','city','obs','statusSGO','projectType'].some(k=>norm(str(get(r,k))).includes(q)))&&(!$('f-city').value||str(get(r,'city'))===$('f-city').value)&&(!$('f-status').value||str(get(r,'status'))===$('f-status').value)&&(!$('f-statusSGO').value||str(get(r,'statusSGO'))===$('f-statusSGO').value)&&(!doneDate||isoDate(get(r,'doneDate'))===doneDate)&&(!$('f-projectType').value||str(get(r,'projectType'))===$('f-projectType').value)&&(!$('f-pi').value||str(get(r,'pi'))===$('f-pi').value)&&(!$('f-reference').value||str(get(r,'reference'))===$('f-reference').value)&&(!$('f-cycle').value||str(get(r,'cycle'))===$('f-cycle').value)&&(!$('f-photos').value||norm(str(get(r,'photos')))===$('f-photos').value))}
 function group(rows,k){let m={};rows.forEach(r=>{let x=str(get(r,k))||'Não informado';m[x]=(m[x]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
 function stableColor(label){
  const key=norm(label);
@@ -382,9 +383,9 @@ chart('c-status','doughnut',group(d,'status'));chart('c-cycle','bar',group(d,'cy
  if(chartRefs['c-budget-asbuilt'])chartRefs['c-budget-asbuilt'].destroy();
 chart('c-city','bar',group(d,'city').slice(0,12),true);
 const activeService=selectedService();
-const belongsToActiveService=r=>!activeService||norm(str(get(r,'type')))===norm(activeService);
+const belongsToActiveService=r=>!activeService||serviceKey(r)===norm(activeService);
 const programmingCycle=$('programming-cycle-filter')?.value||'';
-const programBase=data.filter(r=>belongsToActiveService(r)&&['FINALIZAR','REPROGRAMAR'].includes(norm(str(get(r,'status'))))&&(!programmingCycle||str(get(r,'cycle'))===programmingCycle));
+const programBase=data.filter(r=>belongsToActiveService(r)&&['FINALIZAR','REPROGRAMAR'].includes(norm(str(get(r,'status'))))&&(!programmingCycle||norm(str(get(r,'cycle')))==norm(programmingCycle)));
 const final=programBase.filter(r=>norm(str(get(r,'status')))==='FINALIZAR');
 const reprog=programBase.filter(r=>norm(str(get(r,'status')))==='REPROGRAMAR');
 const noCycle=programBase.filter(r=>!str(get(r,'cycle'))||str(get(r,'cycle'))==='-');
@@ -435,9 +436,8 @@ $('file').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)retu
  $('updated').textContent='Importado em '+new Date().toLocaleString('pt-BR');
  if(typeof refreshFilters==='function')refreshFilters();updateServiceCounts();render();const cloudSaved=await persistLocal();if(!cloudSaved){$('filemeta').textContent+=' · ATENÇÃO: a importação ficou apenas neste navegador; o Supabase não confirmou a gravação. Não atualize a página até corrigir a conexão.';return}try{localStorage.removeItem('centralGestaoObrasRD_reset_v1')}catch(e){}$('filemeta').textContent+=' · Gravação confirmada no Supabase.';
  }catch(err){alert('Falha ao importar: '+err.message)}finally{$('file').value=''}});
-['q','f-type','f-city','f-status','f-statusSGO','f-doneDate','f-projectType','f-pi','f-reference','f-cycle','f-photos'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',()=>{if(id==='f-type')$('programming-cycle-filter')?.addEventListener('change',()=>render());
-document.querySelectorAll('.service-tab').forEach(x=>x.classList.toggle('active',x.dataset.service===$('f-type').value));render()}));
-function updateServiceCounts(){set('count-all',data.length);set('count-maint',data.filter(r=>norm(str(get(r,'type')))==='MANUTENCAO RD').length);set('count-works',data.filter(r=>norm(str(get(r,'type')))==='OBRAS RD').length)}
+['q','f-type','f-city','f-status','f-statusSGO','f-doneDate','f-projectType','f-pi','f-reference','f-cycle','f-photos'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',()=>{document.querySelectorAll('.service-tab').forEach(x=>x.classList.toggle('active',x.dataset.service===$('f-type').value));render()}));
+function updateServiceCounts(){set('count-all',data.length);set('count-maint',data.filter(r=>serviceKey(r)==='MANUTENCAO RD').length);set('count-works',data.filter(r=>serviceKey(r)==='OBRAS RD').length)}
 document.querySelectorAll('.service-tab').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.service;$('f-type').value=v;document.querySelectorAll('.service-tab').forEach(x=>x.classList.toggle('active',x===b));render()}));
 $('clear').onclick=()=>{['q','f-type','f-city','f-status','f-statusSGO','f-doneDate','f-projectType','f-pi','f-reference','f-cycle','f-photos'].forEach(id=>$(id).value='');document.querySelectorAll('.service-tab').forEach(x=>x.classList.toggle('active',x.dataset.service===''));render()};
 
@@ -980,4 +980,3 @@ body:not(.admin-mode) .projects-table td.actions { display:none; }
 </script>
 
 </body></html>
-
