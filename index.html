@@ -889,6 +889,9 @@ body:not(.admin-mode) .projects-table td.actions { display:none; }
  if(!fileEl||!checkBtn||!applyBtn||!statusEl||!previewEl) return;
  let prepared=[];
  const normKey=v=>String(v??'').trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9]/g,'');
+ // Cabeçalhos aceitos na planilha de atualização; definidos aqui para evitar ReferenceError.
+ const projectHeaders=new Set(['PROJETO','NUMEROPROJETO','NPROJETO','CODIGOPROJETO','CODIGODOPROJETO','PROJ']);
+ const valueHeaders=new Set(['VALORASBUILT','VALORASBUILDR','VALORDOASBUILT','ASBUILT','ASBUILTR','VALORASBUILTREAIS']);
  const isProjectHeader=h=>projectHeaders.has(h)||h.includes('PROJETO');
  const isValueHeader=h=>valueHeaders.has(h)||h.includes('VALORASBUILT')||h.includes('VALORDOASBUILT');
  const parseMoney=v=>{
@@ -909,14 +912,18 @@ body:not(.admin-mode) .projects-table td.actions { display:none; }
    if(!window.XLSX){statusEl.textContent='A biblioteca de leitura Excel não carregou. Atualize a página e tente novamente.';return;}
    try{
      const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});
-     const sheetName=wb.SheetNames[0];
-     if(!sheetName) throw new Error('A planilha não possui uma aba para leitura.');
-     const rows=XLSX.utils.sheet_to_json(wb.Sheets[sheetName],{header:1,defval:''});
-     const headerIndex=rows.findIndex(row=>{
-       const hs=row.map(normKey);
-       return hs.some(isProjectHeader)&&hs.some(isValueHeader);
-     });
-     if(headerIndex<0) throw new Error('Não encontrei os cabeçalhos PROJETO e VALOR AS BUILT na primeira aba.');
+     if(!wb.SheetNames?.length) throw new Error('A planilha não possui abas para leitura.');
+     // Procura a tabela em todas as abas, pois alguns arquivos têm capa ou resumo na primeira aba.
+     let sheetName='',rows=[],headerIndex=-1;
+     for(const name of wb.SheetNames){
+       const candidate=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:''});
+       const found=candidate.findIndex(row=>{
+         const hs=row.map(normKey);
+         return hs.some(isProjectHeader)&&hs.some(isValueHeader);
+       });
+       if(found>=0){sheetName=name;rows=candidate;headerIndex=found;break;}
+     }
+     if(headerIndex<0) throw new Error('Não encontrei, em nenhuma aba, uma linha com as colunas PROJETO (ou Nº PROJETO) e VALOR AS BUILT. Confira se os títulos estão na mesma linha.');
      const headers=rows[headerIndex].map(normKey);
      const projectCol=headers.findIndex(isProjectHeader);
      const valueCol=headers.findIndex(isValueHeader);
@@ -992,8 +999,3 @@ body:not(.admin-mode) .projects-table td.actions { display:none; }
 </script>
 
 </body></html>
-
-
-
-
-
