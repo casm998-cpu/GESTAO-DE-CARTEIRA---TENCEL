@@ -1,4 +1,4 @@
-[index_tencel_atualizado.html](https://github.com/user-attachments/files/36011885/index_tencel_atualizado.html)[Uploading index_tencel_atualizado.html<!doctype html>
+[index_tencel_atualizado.html](https://github.com/user-attachments/files/36011907/index_tencel_atualizado.html)[Uploading index_tenc<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1134,7 +1134,8 @@ body:not(.admin-mode) .projects-table td.actions { display:none; }
 
 </body></html>
 
-…]()
+el_atualizado.html…]()
+
 
 
 
