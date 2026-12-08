@@ -1,4 +1,5 @@
-[index_tencel_corrigido.html](https://github.com/user-attachments/files/36012105/index_tencel_corrigido.html)[Uploading index_tencel_corrigido.html…<!doctype html>
+[index_tencel_corrigido.html](https://github.com/user-attachments/files/36012149/index_tencel_corrigido.html)
+<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1148,7 +1149,7 @@ body:not(.admin-mode) .projects-table td.actions { display:none; }
 
 </body></html>
 
-]()
+
 
 
 
