@@ -1,4 +1,4 @@
-[index_tencel_adequacao_rfi_corrigido.html](https://github.com/user-attachments/files/36012413/index_tencel_adequacao_rfi_corrigido.html)[Uploading index_tencel_a<!doctype html>
+[index_tencel_publico_adequacao_excel.html](https://github.com/user-attachments/files/36012719/index_tencel_publico_adequacao_excel.html)[Uploading index_<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -350,6 +350,16 @@ body:not(.admin-mode) #adequacao-form,body:not(.admin-mode) #page-adequacao .ade
   </div>
   <div style="padding:0 14px 14px"><button id="am-add" type="button">+ Inserir projeto</button></div>
  </div>
+ <div class="panel" style="margin-top:12px;padding:14px">
+  <h3>Importação massiva de projetos para adequação</h3>
+  <p class="small muted">Selecione uma planilha Excel (.xlsx, .xls ou .csv). A primeira linha deve conter os cabeçalhos dos campos da adequação.</p>
+  <div class="bulkbox">
+   <input id="am-bulk-file" type="file" accept=".xlsx,.xls,.csv">
+   <button id="am-bulk-import" type="button">Importar projetos do Excel</button>
+   <button id="am-bulk-template" type="button" class="ghost">Baixar modelo Excel</button>
+  </div>
+  <div id="am-bulk-info" class="small muted" style="margin-top:8px"></div>
+ </div>
  <div class="panel tablepanel">
   <div class="tabletop"><div><h3>Controle de adequação de material</h3><span class="small muted" id="am-count">0 projetos</span></div></div>
   <div class="tablewrap"><table class="adequacao-table"><thead><tr><th>Projeto</th><th>Tipo de obra</th><th>Status SGO</th><th>PI</th><th>Data de conclusão</th><th>Adequado?</th><th>RFI?</th><th>Data de adequação</th><th>Observações</th></tr></thead><tbody id="adequacao-table-body"></tbody></table></div>
@@ -569,38 +579,77 @@ function renderAdequacao(){
 }
 $('am-add')?.addEventListener('click',async()=>{
  const button=$('am-add');
- if(!window.__tencelIsAdmin){alert('Somente o administrador pode inserir projetos.');return;}
- const project=$('am-project').value.trim();
+ const project=$('am-project').value.trim(),type=$('am-type').value;
  if(!project){alert('Informe o número do projeto.');$('am-project').focus();return;}
- const type=$('am-type').value;
  if(!type){alert('Selecione o tipo de obra.');$('am-type').focus();return;}
+ if(!client){alert('A conexão com o Supabase ainda não foi iniciada.');return;}
  const entry={id:'am-'+Date.now()+'-'+Math.random().toString(36).slice(2,9),project,type,statusSGO:$('am-status').value,pi:$('am-pi').value.trim(),doneDate:$('am-done').value,adequate:$('am-done-adequate').value,rfi:$('am-rfi').value,adequacyDate:$('am-date').value,obs:$('am-obs').value.trim()};
- const previous=[...adequacaoMateriais];
  button.disabled=true;button.textContent='Salvando...';
- adequacaoMateriais.push(entry);renderAdequacao();
  try{
-  const ok=await persistLocal();
-  if(!ok){adequacaoMateriais=previous;renderAdequacao();return;}
+  await saveAdequacaoRow(entry);
+  adequacaoMateriais.push(entry);renderAdequacao();
   ['am-project','am-type','am-status','am-pi','am-done','am-done-adequate','am-rfi','am-date','am-obs'].forEach(id=>{const el=$(id);if(el)el.value='';});
-  alert('Projeto incluído e salvo com sucesso no Supabase.');
- }catch(err){
-  adequacaoMateriais=previous;renderAdequacao();
-  console.error('Erro ao inserir projeto para adequação:',err);
-  alert('Não foi possível concluir a inclusão. Verifique a conexão com o Supabase. Detalhe: '+(err.message||err));
- }finally{button.disabled=false;button.textContent='+ Inserir projeto';}
+  $('am-bulk-info').textContent='Projeto incluído e salvo.';
+ }catch(err){console.error(err);alert('Não foi possível salvar o projeto de adequação: '+(err.message||err));}
+ finally{button.disabled=false;button.textContent='+ Inserir projeto';}
 });
 $('adequacao-table-body')?.addEventListener('change',async e=>{
- const el=e.target.closest('[data-am-id][data-am-key]');if(!el)return;if(!window.__tencelIsAdmin){alert('Somente o administrador pode editar este controle.');renderAdequacao();return;}
+ const el=e.target.closest('[data-am-id][data-am-key]');if(!el)return;
  const row=adequacaoMateriais.find(x=>String(x.id)===el.dataset.amId);if(!row)return;
- const previous=row[el.dataset.amKey];row[el.dataset.amKey]=el.value;
- const ok=await persistLocal();if(!ok){row[el.dataset.amKey]=previous;renderAdequacao();}
+ const key=el.dataset.amKey,previous=row[key];row[key]=el.value;
+ try{await saveAdequacaoRow(row);}
+ catch(err){row[key]=previous;renderAdequacao();alert('Não foi possível salvar a alteração: '+(err.message||err));}
 });
 $('adequacao-table-body')?.addEventListener('click',async e=>{
- const btn=e.target.closest('[data-delete-adequacao]');if(!btn)return;if(!window.__tencelIsAdmin){alert('Somente o administrador pode excluir projetos.');return;}
+ const btn=e.target.closest('[data-delete-adequacao]');if(!btn)return;
  if(!confirm('Deseja excluir este projeto do controle de adequação de material?'))return;
  const index=adequacaoMateriais.findIndex(x=>String(x.id)===btn.dataset.deleteAdequacao);if(index<0)return;
- const previous=[...adequacaoMateriais];adequacaoMateriais.splice(index,1);renderAdequacao();
- const ok=await persistLocal();if(!ok){adequacaoMateriais=previous;renderAdequacao();}
+ const [removed]=adequacaoMateriais.splice(index,1);renderAdequacao();
+ try{await deleteAdequacaoRow(removed.id);}
+ catch(err){adequacaoMateriais.splice(index,0,removed);renderAdequacao();alert('Não foi possível excluir: '+(err.message||err));}
+});
+
+// Importação em lote: aceita cabeçalhos equivalentes aos exibidos no controle.
+$('am-bulk-template')?.addEventListener('click',()=>{
+ const rows=[['Projeto','Tipo de obra','Status SGO','PI','Data de conclusão','Adequado?','RFI?','Data de adequação','Observações'],
+ ['430000000','Manutenção','LIB. ATEC','FIM','10/12/2026','Não','Não','','Exemplo']];
+ const ws=XLSX.utils.aoa_to_sheet(rows),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Adequacao');
+ XLSX.writeFile(wb,'modelo_adequacao_material.xlsx');
+});
+$('am-bulk-import')?.addEventListener('click',async()=>{
+ const file=$('am-bulk-file')?.files?.[0],info=$('am-bulk-info');
+ if(!file){alert('Selecione uma planilha Excel ou CSV.');return;}
+ if(!client){alert('A conexão com o Supabase ainda não está disponível.');return;}
+ const btn=$('am-bulk-import');btn.disabled=true;info.textContent='Lendo planilha...';
+ try{
+  const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});
+  const sheet=wb.SheetNames[0],raw=XLSX.utils.sheet_to_json(wb.Sheets[sheet],{defval:''});
+  if(!raw.length)throw Error('A planilha não possui linhas de dados.');
+  const key=o=>headerNorm(o);
+  const pick=(r,aliases)=>{const k=Object.keys(r).find(x=>aliases.some(a=>key(x)===key(a)));return k===undefined?'':r[k];};
+  const date=(v)=>{if(!v)return null;if(v instanceof Date&&!isNaN(v))return v.toISOString().slice(0,10);if(typeof v==='number'&&v>20000&&v<80000)return new Date(Math.round((v-25569)*86400000)).toISOString().slice(0,10);const t=String(v).trim();let m=t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(m)return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;return /^\d{4}-\d{2}-\d{2}$/.test(t)?t:null;};
+  const entries=raw.map((r,i)=>{
+   const project=String(pick(r,['Projeto','Nº Projeto','Numero do projeto'])).trim();
+   if(!project)throw Error(`Linha ${i+2}: informe o projeto.`);
+   const type=String(pick(r,['Tipo de obra','Tipo de projeto'])).trim();
+   if(!['Manutenção','Manutencao','Obras','Obra'].includes(type))throw Error(`Linha ${i+2}: Tipo de obra deve ser Manutenção ou Obras.`);
+   return {id:'am-'+Date.now()+'-'+i+'-'+Math.random().toString(36).slice(2,6),project,type:/obra/i.test(type)?'Obras':'Manutenção',
+    statusSGO:String(pick(r,['Status SGO','Status'])).trim(),pi:String(pick(r,['PI','Parceira'])).trim(),
+    doneDate:date(pick(r,['Data de conclusão','Data de conclusao'])),adequate:String(pick(r,['Adequado?','Adequado'])).trim(),
+    rfi:String(pick(r,['RFI?','RFI'])).trim(),adequacyDate:date(pick(r,['Data de adequação','Data de adequacao'])),
+    obs:String(pick(r,['Observações','Observacoes','Obs'])).trim()};
+  });
+  const invalid=entries.find(x=>x.adequate&&!['Sim','Não','Nao'].includes(x.adequate)||x.rfi&&!['Sim','Não','Nao'].includes(x.rfi));
+  if(invalid)throw Error('Os campos Adequado? e RFI? aceitam apenas Sim ou Não.');
+  entries.forEach(x=>{if(x.adequate==='Nao')x.adequate='Não';if(x.rfi==='Nao')x.rfi='Não';});
+  const dbRows=entries.map(adequacaoToDb);
+  const {error}=await client.from('adequacao_material').upsert(dbRows,{onConflict:'id'});
+  if(error)throw error;
+  await loadAdequacaoPublica();
+  info.textContent=`Importação concluída: ${entries.length} projeto(s) gravado(s) no controle de adequação.`;
+  $('am-bulk-file').value='';
+ }catch(err){console.error(err);info.textContent='Falha na importação: '+(err.message||err);alert(info.textContent);}
+ finally{btn.disabled=false;}
 });
 
 $('clear-manual-pendings')?.addEventListener('click',async()=>{
@@ -836,7 +885,36 @@ $('exportXlsx').onclick=()=>{
  const detailEl = document.getElementById('cloudDetail');
  const loginBtn = document.getElementById('cloudLogin');
  const logoutBtn = document.getElementById('cloudLogout');
- let client, isAdmin = false, realtimeChannel = null, saveQueue = Promise.resolve();
+ let client, isAdmin = false, realtimeChannel = null, adequacaoRealtime = null, saveQueue = Promise.resolve();
+ // Adequação de material usa tabela própria no Supabase para permitir edição pública
+ // sem conceder qualquer permissão de escrita na carteira principal.
+ async function loadAdequacaoPublica(){
+   if(!client) return;
+   const {data:rows,error}=await client.from('adequacao_material').select('*').order('project',{ascending:true});
+   if(error) throw error;
+   adequacaoMateriais=(rows||[]).map(r=>({
+     id:r.id,project:r.project||'',type:r.type||'',statusSGO:r.status_sgo||'',
+     pi:r.pi||'',doneDate:r.done_date||'',adequate:r.adequate||'',rfi:r.rfi||'',
+     adequacyDate:r.adequacy_date||'',obs:r.obs||''
+   }));
+   renderAdequacao();
+ }
+ function adequacaoToDb(r){
+   return {id:String(r.id),project:String(r.project||''),type:String(r.type||''),
+     status_sgo:String(r.statusSGO||''),pi:String(r.pi||''),done_date:r.doneDate||null,
+     adequate:String(r.adequate||''),rfi:String(r.rfi||''),adequacy_date:r.adequacyDate||null,
+     obs:String(r.obs||''),updated_at:new Date().toISOString()};
+ }
+ async function saveAdequacaoRow(r){
+   const {error}=await client.from('adequacao_material').upsert(adequacaoToDb(r),{onConflict:'id'});
+   if(error) throw error;
+   return true;
+ }
+ async function deleteAdequacaoRow(id){
+   const {error}=await client.from('adequacao_material').delete().eq('id',String(id));
+   if(error) throw error;
+   return true;
+ }
  const setStatus = (a,b) => { statusEl.textContent=a; detailEl.textContent=b||''; };
  const updateAccessUI = () => {
    // Expõe apenas o estado de autorização para os controles definidos no script principal.
@@ -850,9 +928,10 @@ $('exportXlsx').onclick=()=>{
  };
  const guardSelector = '.editcell,[data-delete],[data-row][data-key],[data-finance-row],[data-asbuilt-row],#file,#bulkFile,#bulkImport,#asbuiltBulkApply,#addProject,#saveNewProject,#saveLocal,#saveFinalizing,#resetPortfolio,#am-add,[data-delete-adequacao]';
  const deny = e => {
-   if(isAdmin) return;
    const target=e.target && e.target.closest ? e.target.closest(guardSelector) : null;
    if(!target) return;
+   if(target.closest('#page-adequacao') || target.id==='am-add' || target.id==='am-bulk-import' || target.id==='am-bulk-template' || target.id==='am-bulk-file' || target.hasAttribute('data-delete-adequacao')) return;
+   if(isAdmin) return;
    e.preventDefault(); e.stopImmediatePropagation();
    setStatus('Acesso somente para consulta','Entre com a conta administradora para realizar alterações.');
  };
@@ -874,10 +953,12 @@ $('exportXlsx').onclick=()=>{
    }
    const {data:row,error}=result;
    if(error) throw error;
+   // Busca a aba de adequação em tabela separada, com permissões públicas restritas a ela.
+   await loadAdequacaoPublica();
    if(row && row.payload){
      const payload=row.payload;
      data=normalizeEmptyDates(Array.isArray(payload.data)?payload.data:[]);
-     metas=Array.isArray(payload.metas)?payload.metas:[]; manualPendencias=Array.isArray(payload.pendenciasManuais)?payload.pendenciasManuais:[]; adequacaoMateriais=Array.isArray(payload.adequacaoMateriais)?payload.adequacaoMateriais:[];
+     metas=Array.isArray(payload.metas)?payload.metas:[]; manualPendencias=Array.isArray(payload.pendenciasManuais)?payload.pendenciasManuais:[];
      // Recupera a cópia antiga do navegador SOMENTE para o administrador quando a nuvem ainda está vazia.
      // Isso evita perder a carteira que já havia sido importada localmente antes da integração.
      if(isAdmin && data.length===0 && localStorage.getItem('centralGestaoObrasRD_reset_v1')!=='1'){
@@ -910,11 +991,13 @@ $('exportXlsx').onclick=()=>{
      if(hasProjects) document.getElementById('updated').textContent='Carteira atualizada em '+(when||new Date().toLocaleString('pt-BR'));
      setStatus(hasProjects?'Carteira sincronizada com o Supabase':'Banco conectado',hasProjects?(when?'Última atualização: '+when:'Dados carregados.'):'A carteira na nuvem está vazia. Entre como administrador e importe a planilha ou recupere os dados locais.');
    } else {
-     data=[]; metas=[]; adequacaoMateriais=[];
-     document.getElementById('noData').style.display='block';
-     document.getElementById('app').style.display='none';
+     data=[]; metas=[];
+     const hasAdequacao=adequacaoMateriais.length>0;
+     document.getElementById('noData').style.display=hasAdequacao?'none':'block';
+     document.getElementById('app').style.display=hasAdequacao?'block':'none';
      if(typeof render==='function') render();
-     setStatus('Banco conectado','A carteira está vazia. Importe a planilha usando a conta administradora.');
+     if(typeof renderAdequacao==='function') renderAdequacao();
+     setStatus('Banco conectado',hasAdequacao?'A aba de adequação está disponível para edição pública.':'A carteira está vazia. Importe a planilha usando a conta administradora.');
    }
  };
  // Persistência na nuvem: cria a linha singleton se ainda não existir e atualiza se já existir.
@@ -1024,6 +1107,8 @@ $('exportXlsx').onclick=()=>{
        if(typeof renderAdequacao==='function') renderAdequacao();
        setStatus('Carteira atualizada em tempo real','As alterações mais recentes já estão disponíveis.');
      }).subscribe();
+     adequacaoRealtime=client.channel('adequacao-material-sync').on('postgres_changes',{event:'*',schema:'public',table:'adequacao_material'},async()=>{try{await loadAdequacaoPublica();}catch(e){console.warn('Falha ao sincronizar adequação:',e);}});
+     adequacaoRealtime.subscribe();
    }catch(err){
      console.error(err);
      setStatus('Não foi possível conectar ao banco',err.message||'Confira a configuração do Supabase.');
@@ -1148,7 +1233,15 @@ body:not(.admin-mode) .projects-table td.actions { display:none; }
 })();
 </script>
 
+<style>
+/* A aba de adequação é a única área com edição pública; as demais continuam protegidas. */
+body:not(.admin-mode) #page-adequacao #adequacao-form{display:block!important}
+body:not(.admin-mode) #page-adequacao .bulkbox{display:flex!important}
+body:not(.admin-mode) #page-adequacao .adequacao-table [data-delete-adequacao]{display:inline-flex!important}
+body:not(.admin-mode) #page-adequacao .editcell{pointer-events:auto!important;opacity:1!important}
+</style>
 </body></html>
 
-dequacao_rfi_corrigido.html…]()
+tencel_publico_adequacao_excel.html…]()
+
 
