@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gestão de carteira Tencel</title>
+<title>Gestão de Carteira Tencel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
@@ -206,7 +206,7 @@ nav button[data-page="finalizing"].active{background:#ed7416;color:#fff;border-c
 <div class="notice">Visão indicativa baseada na coluna SITUAÇÃO e no preenchimento de CICLO. Confirme os critérios internos de aptidão antes de liberar uma programação.</div>
 
 <div class="grid"><div class="panel"><h3>Projetos por situação de programação</h3><div class="chartbox"><canvas id="c-prog"></canvas></div></div><div class="panel"><h3>Projetos por ciclo e situação</h3><div class="chartbox"><canvas id="c-progcycle"></canvas></div></div></div>
-<div class="panel tablepanel"><div class="tabletop" style="display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h3>Projetos a finalizar</h3><span class="small muted" id="progcount"></span></div><div><label for="programming-cycle-filter">CICLO</label><select id="programming-cycle-filter" class="independent-filter"><option value="">Todos os ciclos</option></select></div></div><div class="tablewrap"><table class="operational-table"><thead><tr><th>Projeto</th><th>Tipo de obra</th><th>Cidade</th><th>PI</th><th>Ciclo</th><th>Situação</th><th>Data de conclusão</th><th>Observação</th></tr><tr class="operational-filters" data-filter-table="progtable"><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th></tr></thead><tbody id="progtable"></tbody></table></div></div>
+<div class="panel tablepanel"><div class="tabletop" style="display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h3>Projetos a finalizar</h3><span class="small muted" id="progcount"></span></div><div><label for="programming-cycle-filter">CICLO</label><select id="programming-cycle-filter" class="independent-filter"><option value="">Todos os ciclos</option></select></div></div><div class="tablewrap"><table class="operational-table"><thead><tr><th>Projeto</th><th>Tipo de obra</th><th>Tipo de projeto</th><th>Cidade</th><th>PI</th><th>Ciclo</th><th>Situação</th><th>Data de conclusão</th><th>Observação</th></tr><tr class="operational-filters" data-filter-table="progtable"><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th></tr></thead><tbody id="progtable"></tbody></table></div></div>
 </section>
 <section class="page" id="page-pending">
 <div class="panel" id="manual-pending-panel">
@@ -224,7 +224,7 @@ nav button[data-page="finalizing"].active{background:#ed7416;color:#fff;border-c
 <section class="page" id="page-execution">
 <div class="kpis"><div class="kpi"><div class="name">EXECUTADOS</div><div class="value" id="e-done">0</div></div><div class="kpi"><div class="name">NÃO EXECUTADOS</div><div class="value" id="e-open">0</div></div><div class="kpi"><div class="name">EXECUTADOS COM FOTOS</div><div class="value" id="e-photo">0%</div></div><div class="kpi"><div class="name">EXECUTADOS SEM DATA</div><div class="value" id="e-nodate">0</div></div><div class="kpi"><div class="name">CANCELADOS</div><div class="value" id="e-cancel">0</div></div><div class="kpi"><div class="name">TAXA DE EXECUÇÃO*</div><div class="value" id="e-rate">0%</div><div class="detail">Executados / não cancelados</div></div></div>
 <div class="grid"><div class="panel"><h3>Execução por PI / parceira</h3><div class="chartbox"><canvas id="c-execpi"></canvas></div></div><div class="panel"><h3>Execução por ciclo</h3><div class="chartbox"><canvas id="c-execcycle"></canvas></div></div></div>
-<div class="panel tablepanel"><div class="tabletop"><h3>Projetos em execução</h3><span class="small muted" id="execcount"></span></div><div class="tablewrap"><table class="operational-table"><thead><tr><th>Projeto</th><th>Tipo de obra</th><th>Cidade</th><th>PI</th><th>Situação</th><th>Data de conclusão</th><th>Ciclo</th><th>Fotos</th><th>Observação</th></tr><tr class="operational-filters" data-filter-table="exectable"><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th></tr></thead><tbody id="exectable"></tbody></table></div></div>
+<div class="panel tablepanel"><div class="tabletop"><h3>Projetos em execução</h3><span class="small muted" id="execcount"></span></div><div class="tablewrap"><table class="operational-table"><thead><tr><th>Projeto</th><th>Tipo de obra</th><th>Tipo de projeto</th><th>Cidade</th><th>PI</th><th>Situação</th><th>Data de conclusão</th><th>Ciclo</th><th>Fotos</th><th>Observação</th></tr><tr class="operational-filters" data-filter-table="exectable"><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th></tr></thead><tbody id="exectable"></tbody></table></div></div>
 </section>
 <section class="page" id="page-finalizing">
 <div class="notice">Acompanhamento dos projetos por ciclo, incluindo projetos em andamento para finalização e projetos já finalizados. A lista é ordenada da data mais antiga para a mais recente. Os valores de orçamento e As Built podem ser editados diretamente na tabela.</div>
@@ -376,7 +376,7 @@ function stableColor(label){
  const key=norm(label);
  const statusColors={'CANCELADO':'#8b0000','SUSPENSO':'#e5a0a0','FINALIZAR':'#69a9e8','EM VIABILIDADE':'#a986d1','REPROGRAMAR':'#333333','PEND PROGRAMACAO':'#123b70','PROGRAMACAO PARCIAL':'#f4a340','EXECUTADO':'#23834d','VIABILIZADO':'#2c9caa'};
  if(statusColors[key])return statusColors[key];
- const palette=['#ed7416','#222222','#f29a4a','#666666','#c85d08','#9a9a9a','#d9a06e','#454545','#f6bd8b','#777777','#b94f08','#bdbdbd'];
+ const palette=['#2563a6','#2c9caa','#d39a37','#7d79b7','#ca6d62','#4d9b70','#8192a5','#bd83a7','#8da94a','#a88762','#4f7599','#b7a24a'];
  let hash=0;for(let i=0;i<key.length;i++)hash=(hash*31+key.charCodeAt(i))>>>0;
  return palette[hash%palette.length];
 }
@@ -404,8 +404,8 @@ function renderPendingLedger(projectRows){
  body.innerHTML=all||'<tr><td colspan="8" class="empty">Nenhuma pendência ou projeto em acompanhamento.</td></tr>';
 }
 const operationalFilterConfig={
- progtable:[['project','Projeto'],['type','Tipo de obra'],['city','Cidade'],['pi','PI'],['cycle','Ciclo'],['status','Situação'],['doneDate','Data de conclusão'],['obs','Observação']],
- exectable:[['project','Projeto'],['type','Tipo de obra'],['city','Cidade'],['pi','PI'],['status','Situação'],['doneDate','Data de conclusão'],['cycle','Ciclo'],['photos','Fotos'],['obs','Observação']]
+ progtable:[['project','Projeto'],['type','Tipo de obra'],['projectType','Tipo de projeto'],['city','Cidade'],['pi','PI'],['cycle','Ciclo'],['status','Situação'],['doneDate','Data de conclusão'],['obs','Observação']],
+ exectable:[['project','Projeto'],['type','Tipo de obra'],['projectType','Tipo de projeto'],['city','Cidade'],['pi','PI'],['status','Situação'],['doneDate','Data de conclusão'],['cycle','Ciclo'],['photos','Fotos'],['obs','Observação']]
 };
 function renderOperationalTable(id,rows){
  const cfg=operationalFilterConfig[id],body=$(id),filterRow=document.querySelector(`[data-filter-table="${id}"]`);if(!body||!cfg||!filterRow)return;
@@ -427,7 +427,7 @@ function renderOperationalTable(id,rows){
   if(k==='status')return `<td>${tag(value)}</td>`;
   if(k==='doneDate'){const d=dateVal(get(r,k));return `<td>${d?d.toLocaleDateString('pt-BR'):'-'}</td>`;}
   if(k==='obs'){const idx=data.indexOf(r);return `<td class="obs"><textarea class="table-observation" data-table-obs="${idx}" rows="2" aria-label="Editar observação">${esc(value)}</textarea></td>`;}
-  if(k==='type')return `<td><span class="type-pill">${esc(value||'Não classificado')}</span></td>`;
+  if(k==='type'||k==='projectType')return `<td><span class="type-pill">${esc(value||'Não classificado')}</span></td>`;
   return `<td>${esc(value)||'—'}</td>`;
  }).join('')+'</tr>').join(''):`<tr><td colspan="${cfg.length}" class="empty">Nenhum registro encontrado.</td></tr>`;
 }
@@ -498,7 +498,7 @@ $('file').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)retu
 ['q','f-type','f-city','f-status','f-statusSGO','f-doneDate','f-projectType','f-pi','f-reference','f-cycle','f-photos'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',()=>{document.querySelectorAll('.service-tab').forEach(x=>x.classList.toggle('active',x.dataset.service===$('f-type').value));render()}));
 function updateServiceCounts(){set('count-all',data.length);set('count-maint',data.filter(r=>serviceKey(r)==='MANUTENCAO RD').length);set('count-works',data.filter(r=>serviceKey(r)==='OBRAS RD').length)}
 document.querySelectorAll('.service-tab').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.service;$('f-type').value=v;document.querySelectorAll('.service-tab').forEach(x=>x.classList.toggle('active',x===b));render()}));
-$('clear').onclick=()=>{['q','f-type','f-city','f-status','f-statusSGO','f-doneDate','f-projectType','f-pi','f-reference','f-cycle','f-photos'].forEach(id=>$(id).value='');document.querySelectorAll('.service-tab').forEach(x=>x.classList.toggle('active',x.dataset.service===''));document.querySelectorAll('[data-op-filter]').forEach(el=>[...el.options].forEach(o=>o.selected=false));document.querySelectorAll('[data-op-sort]').forEach(el=>el.value='');document.querySelectorAll('[data-col-filter]').forEach(el=>[...el.options].forEach(o=>o.selected=false));document.querySelectorAll('[data-date-sort]').forEach(el=>el.value='');render()};
+$('clear').onclick=()=>{['q','f-type','f-city','f-status','f-statusSGO','f-doneDate','f-projectType','f-pi','f-reference','f-cycle','f-photos','programming-cycle-filter','finance-cycle-filter','finalizing-cycle-filter'].forEach(id=>{const el=$(id);if(el)el.value=''});document.querySelectorAll('.service-tab').forEach(x=>x.classList.toggle('active',x.dataset.service===''));document.querySelectorAll('[data-op-filter],[data-col-filter]').forEach(el=>[...el.options].forEach(o=>o.selected=false));document.querySelectorAll('[data-op-sort],[data-date-sort]').forEach(el=>el.value='');render()};
 
 $('clear-manual-pendings')?.addEventListener('click',async()=>{
  if(!isAdmin){alert('Somente o administrador pode zerar as pendências.');return;}
@@ -1048,6 +1048,7 @@ body:not(.admin-mode) .projects-table td.actions { display:none; }
 </script>
 
 </body></html>
+
 
 
 
