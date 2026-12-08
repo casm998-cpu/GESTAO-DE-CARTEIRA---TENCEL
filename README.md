@@ -1,4 +1,4 @@
-[index_tencel_adequacao_rfi_corrigido.html](https://github.com/user-attachments/files/36012348/index_tencel_adequacao_rfi_corrigido.html)[Uploading index_tencel_adequacao_rfi_corrig<!doctype html>
+[index_tencel_adequacao_rfi_corrigido.html](https://github.com/user-attachments/files/36012381/index_tencel_adequacao_rfi_corrigido.html)[Uploading index_tencel_adequac<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1150,8 +1150,7 @@ body:not(.admin-mode) .projects-table td.actions { display:none; }
 
 </body></html>
 
-ido.html…]()
-
+ao_rfi_corrigido.html…]()
 
 
 
