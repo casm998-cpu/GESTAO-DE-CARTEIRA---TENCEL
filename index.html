@@ -582,11 +582,11 @@ $('am-add')?.addEventListener('click',async()=>{
  const project=$('am-project').value.trim(),type=$('am-type').value;
  if(!project){alert('Informe o número do projeto.');$('am-project').focus();return;}
  if(!type){alert('Selecione o tipo de obra.');$('am-type').focus();return;}
- if(!client){alert('A conexão com o Supabase ainda não foi iniciada.');return;}
+ if(!window.__adequacaoApi?.isReady()){alert('A conexão com o Supabase ainda não foi iniciada. Aguarde o status Banco conectado e tente novamente.');return;}
  const entry={id:'am-'+Date.now()+'-'+Math.random().toString(36).slice(2,9),project,type,statusSGO:$('am-status').value,pi:$('am-pi').value.trim(),doneDate:$('am-done').value,adequate:$('am-done-adequate').value,rfi:$('am-rfi').value,adequacyDate:$('am-date').value,obs:$('am-obs').value.trim()};
  button.disabled=true;button.textContent='Salvando...';
  try{
-  await saveAdequacaoRow(entry);
+  await window.__adequacaoApi.save(entry);
   adequacaoMateriais.push(entry);renderAdequacao();
   ['am-project','am-type','am-status','am-pi','am-done','am-done-adequate','am-rfi','am-date','am-obs'].forEach(id=>{const el=$(id);if(el)el.value='';});
   $('am-bulk-info').textContent='Projeto incluído e salvo.';
@@ -597,7 +597,7 @@ $('adequacao-table-body')?.addEventListener('change',async e=>{
  const el=e.target.closest('[data-am-id][data-am-key]');if(!el)return;
  const row=adequacaoMateriais.find(x=>String(x.id)===el.dataset.amId);if(!row)return;
  const key=el.dataset.amKey,previous=row[key];row[key]=el.value;
- try{await saveAdequacaoRow(row);}
+ try{await window.__adequacaoApi.save(row);}
  catch(err){row[key]=previous;renderAdequacao();alert('Não foi possível salvar a alteração: '+(err.message||err));}
 });
 $('adequacao-table-body')?.addEventListener('click',async e=>{
@@ -605,7 +605,7 @@ $('adequacao-table-body')?.addEventListener('click',async e=>{
  if(!confirm('Deseja excluir este projeto do controle de adequação de material?'))return;
  const index=adequacaoMateriais.findIndex(x=>String(x.id)===btn.dataset.deleteAdequacao);if(index<0)return;
  const [removed]=adequacaoMateriais.splice(index,1);renderAdequacao();
- try{await deleteAdequacaoRow(removed.id);}
+ try{await window.__adequacaoApi.remove(removed.id);}
  catch(err){adequacaoMateriais.splice(index,0,removed);renderAdequacao();alert('Não foi possível excluir: '+(err.message||err));}
 });
 
@@ -619,7 +619,7 @@ $('am-bulk-template')?.addEventListener('click',()=>{
 $('am-bulk-import')?.addEventListener('click',async()=>{
  const file=$('am-bulk-file')?.files?.[0],info=$('am-bulk-info');
  if(!file){alert('Selecione uma planilha Excel ou CSV.');return;}
- if(!client){alert('A conexão com o Supabase ainda não está disponível.');return;}
+ if(!window.__adequacaoApi?.isReady()){alert('A conexão com o Supabase ainda não está disponível. Aguarde o status Banco conectado e tente novamente.');return;}
  const btn=$('am-bulk-import');btn.disabled=true;info.textContent='Lendo planilha...';
  try{
   const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});
@@ -642,10 +642,7 @@ $('am-bulk-import')?.addEventListener('click',async()=>{
   const invalid=entries.find(x=>x.adequate&&!['Sim','Não','Nao'].includes(x.adequate)||x.rfi&&!['Sim','Não','Nao'].includes(x.rfi));
   if(invalid)throw Error('Os campos Adequado? e RFI? aceitam apenas Sim ou Não.');
   entries.forEach(x=>{if(x.adequate==='Nao')x.adequate='Não';if(x.rfi==='Nao')x.rfi='Não';});
-  const dbRows=entries.map(adequacaoToDb);
-  const {error}=await client.from('adequacao_material').upsert(dbRows,{onConflict:'id'});
-  if(error)throw error;
-  await loadAdequacaoPublica();
+  await window.__adequacaoApi.saveMany(entries);
   info.textContent=`Importação concluída: ${entries.length} projeto(s) gravado(s) no controle de adequação.`;
   $('am-bulk-file').value='';
  }catch(err){console.error(err);info.textContent='Falha na importação: '+(err.message||err);alert(info.textContent);}
@@ -915,6 +912,21 @@ $('exportXlsx').onclick=()=>{
    if(error) throw error;
    return true;
  }
+ // Ponte explícita entre os scripts da aba Adequação e o cliente Supabase.
+ window.__adequacaoApi = {
+   isReady: () => !!client,
+   save: saveAdequacaoRow,
+   remove: deleteAdequacaoRow,
+   async saveMany(rows){
+     if(!client) throw new Error('A conexão com o Supabase ainda não está disponível.');
+     const dbRows=(rows||[]).map(adequacaoToDb);
+     const {error}=await client.from('adequacao_material').upsert(dbRows,{onConflict:'id'});
+     if(error) throw error;
+     await loadAdequacaoPublica();
+     return true;
+   },
+   reload: loadAdequacaoPublica
+ };
  const setStatus = (a,b) => { statusEl.textContent=a; detailEl.textContent=b||''; };
  const updateAccessUI = () => {
    // Expõe apenas o estado de autorização para os controles definidos no script principal.
@@ -1241,6 +1253,10 @@ body:not(.admin-mode) #page-adequacao .adequacao-table [data-delete-adequacao]{d
 body:not(.admin-mode) #page-adequacao .editcell{pointer-events:auto!important;opacity:1!important}
 </style>
 </body></html>
+
+
+
+
 
 
 
