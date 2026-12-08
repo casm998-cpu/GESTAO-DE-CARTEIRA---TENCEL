@@ -1,4 +1,4 @@
-[index_tencel_atualizado.html](https://github.com/user-attachments/files/36011907/index_tencel_atualizado.html)[Uploading index_tenc<!doctype html>
+[index_tencel_corrigido.html](https://github.com/user-attachments/files/36012105/index_tencel_corrigido.html)[Uploading index_tencel_corrigido.html…<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -566,22 +566,35 @@ function renderAdequacao(){
  }).join(''):'<tr><td colspan="8" class="empty">Nenhum projeto cadastrado para adequação de material.</td></tr>';
 }
 $('am-add')?.addEventListener('click',async()=>{
- if(!isAdmin){alert('Somente o administrador pode inserir projetos.');return;}
- const project=$('am-project').value.trim();if(!project){alert('Informe o número do projeto.');$('am-project').focus();return;}
- const entry={id:'am-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),project,type:$('am-type').value,statusSGO:$('am-status').value,pi:$('am-pi').value.trim(),doneDate:$('am-done').value,adequate:$('am-done-adequate').value,adequacyDate:$('am-date').value,obs:$('am-obs').value.trim()};
- if(!entry.type){alert('Selecione o tipo de obra.');return;}
- const previous=[...adequacaoMateriais];adequacaoMateriais.push(entry);renderAdequacao();
- const ok=await persistLocal();if(!ok){adequacaoMateriais=previous;renderAdequacao();return;}
- ['am-project','am-type','am-status','am-pi','am-done','am-done-adequate','am-date','am-obs'].forEach(id=>{const el=$(id);if(el)el.value='';});
+ const button=$('am-add');
+ if(!window.__tencelIsAdmin){alert('Somente o administrador pode inserir projetos.');return;}
+ const project=$('am-project').value.trim();
+ if(!project){alert('Informe o número do projeto.');$('am-project').focus();return;}
+ const type=$('am-type').value;
+ if(!type){alert('Selecione o tipo de obra.');$('am-type').focus();return;}
+ const entry={id:'am-'+Date.now()+'-'+Math.random().toString(36).slice(2,9),project,type,statusSGO:$('am-status').value,pi:$('am-pi').value.trim(),doneDate:$('am-done').value,adequate:$('am-done-adequate').value,adequacyDate:$('am-date').value,obs:$('am-obs').value.trim()};
+ const previous=[...adequacaoMateriais];
+ button.disabled=true;button.textContent='Salvando...';
+ adequacaoMateriais.push(entry);renderAdequacao();
+ try{
+  const ok=await persistLocal();
+  if(!ok){adequacaoMateriais=previous;renderAdequacao();return;}
+  ['am-project','am-type','am-status','am-pi','am-done','am-done-adequate','am-date','am-obs'].forEach(id=>{const el=$(id);if(el)el.value='';});
+  setStatus('Projeto incluído na adequação','O novo registro foi gravado e confirmado no Supabase.');
+ }catch(err){
+  adequacaoMateriais=previous;renderAdequacao();
+  console.error('Erro ao inserir projeto para adequação:',err);
+  alert('Não foi possível inserir o projeto: '+(err.message||err));
+ }finally{button.disabled=false;button.textContent='+ Inserir projeto';}
 });
 $('adequacao-table-body')?.addEventListener('change',async e=>{
- const el=e.target.closest('[data-am-id][data-am-key]');if(!el)return;if(!isAdmin){alert('Somente o administrador pode editar este controle.');renderAdequacao();return;}
+ const el=e.target.closest('[data-am-id][data-am-key]');if(!el)return;if(!window.__tencelIsAdmin){alert('Somente o administrador pode editar este controle.');renderAdequacao();return;}
  const row=adequacaoMateriais.find(x=>String(x.id)===el.dataset.amId);if(!row)return;
  const previous=row[el.dataset.amKey];row[el.dataset.amKey]=el.value;
  const ok=await persistLocal();if(!ok){row[el.dataset.amKey]=previous;renderAdequacao();}
 });
 $('adequacao-table-body')?.addEventListener('click',async e=>{
- const btn=e.target.closest('[data-delete-adequacao]');if(!btn)return;if(!isAdmin){alert('Somente o administrador pode excluir projetos.');return;}
+ const btn=e.target.closest('[data-delete-adequacao]');if(!btn)return;if(!window.__tencelIsAdmin){alert('Somente o administrador pode excluir projetos.');return;}
  if(!confirm('Deseja excluir este projeto do controle de adequação de material?'))return;
  const index=adequacaoMateriais.findIndex(x=>String(x.id)===btn.dataset.deleteAdequacao);if(index<0)return;
  const previous=[...adequacaoMateriais];adequacaoMateriais.splice(index,1);renderAdequacao();
@@ -824,6 +837,8 @@ $('exportXlsx').onclick=()=>{
  let client, isAdmin = false, realtimeChannel = null, saveQueue = Promise.resolve();
  const setStatus = (a,b) => { statusEl.textContent=a; detailEl.textContent=b||''; };
  const updateAccessUI = () => {
+   // Expõe apenas o estado de autorização para os controles definidos no script principal.
+   window.__tencelIsAdmin = isAdmin;
    loginBtn.style.display = isAdmin ? 'none' : '';
    logoutBtn.style.display = isAdmin ? '' : 'none';
    document.body.classList.toggle('admin-mode',isAdmin);
@@ -904,21 +919,19 @@ $('exportXlsx').onclick=()=>{
  // A confirmação só é exibida depois que o Supabase retorna a linha gravada.
  persistLocal = function(){
    if(!isAdmin){ setStatus('Modo consulta','Somente o administrador pode salvar alterações.'); return Promise.resolve(false); }
-   const payload={data,metas,pendenciasManuais:manualPendencias,adequacaoMateriais};
-   // Cópia de segurança local; o indicador de sucesso na nuvem só aparece após confirmação do Supabase.
-   try{
-     localStorage.setItem('centralGestaoObrasRD_v2',JSON.stringify(data));
-     localStorage.setItem('centralGestaoObrasRD_cloud_backup_v1',JSON.stringify(payload));
-   }catch(localError){ console.warn('Backup local indisponível:',localError); }
+   if(!client){ setStatus('Aguardando conexão','O Supabase ainda não está disponível.'); return Promise.resolve(false); }
+   // Serializa as gravações e monta o payload quando cada gravação chega à fila,
+   // evitando que uma gravação antiga sobrescreva uma inclusão recente da aba Adequação.
    saveQueue=saveQueue.then(async()=>{
-     // A linha id=1 é criada pelo SQL de implantação. UPDATE é compatível com a política RLS
-     // existente (que concede UPDATE ao proprietário), ao contrário de upsert, que também exige INSERT.
+     const payload={data,metas,pendenciasManuais:manualPendencias,adequacaoMateriais};
+     try{
+       localStorage.setItem('centralGestaoObrasRD_v2',JSON.stringify(data));
+       localStorage.setItem('centralGestaoObrasRD_cloud_backup_v1',JSON.stringify(payload));
+     }catch(localError){ console.warn('Backup local indisponível:',localError); }
      let {data:saved,error}=await client.from('carteira_state')
        .update({payload,updated_at:new Date().toISOString(),updated_by:ADMIN_UID})
        .eq('id',1).select('id,updated_at').maybeSingle();
      if(error) throw error;
-     // Se a linha singleton ainda não existir, tenta criá-la. A política INSERT do administrador
-     // precisa estar ativa somente para esse caso inicial.
      if(!saved){
        const inserted=await client.from('carteira_state').insert({id:1,payload,updated_at:new Date().toISOString(),updated_by:ADMIN_UID}).select('id,updated_at').single();
        if(inserted.error) throw new Error('A linha id=1 não existe e o Supabase não permitiu criá-la. Confira a política INSERT do administrador: '+inserted.error.message);
@@ -1006,6 +1019,7 @@ $('exportXlsx').onclick=()=>{
        if(typeof refreshFilters==='function') refreshFilters();
        if(typeof updateServiceCounts==='function') updateServiceCounts();
        if(typeof render==='function') render();
+       if(typeof renderAdequacao==='function') renderAdequacao();
        setStatus('Carteira atualizada em tempo real','As alterações mais recentes já estão disponíveis.');
      }).subscribe();
    }catch(err){
@@ -1134,7 +1148,8 @@ body:not(.admin-mode) .projects-table td.actions { display:none; }
 
 </body></html>
 
-el_atualizado.html…]()
+]()
+
 
 
 
