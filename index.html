@@ -344,6 +344,7 @@ body:not(.admin-mode) #adequacao-form,body:not(.admin-mode) #page-adequacao .ade
    <div><label>PI</label><input id="am-pi" placeholder="PI / parceira"></div>
    <div><label>DATA DE CONCLUSÃO</label><input id="am-done" type="date"></div>
    <div><label>ADEQUADO?</label><select id="am-done-adequate"><option value="">Selecione</option><option>Sim</option><option>Não</option></select></div>
+    <div><label>RFI?</label><select id="am-rfi"><option value="">Selecione</option><option>Sim</option><option>Não</option></select></div>
    <div><label>DATA DE ADEQUAÇÃO</label><input id="am-date" type="date"></div>
    <div class="span2"><label>OBSERVAÇÕES</label><input id="am-obs" placeholder="Observações do projeto"></div>
   </div>
@@ -351,7 +352,7 @@ body:not(.admin-mode) #adequacao-form,body:not(.admin-mode) #page-adequacao .ade
  </div>
  <div class="panel tablepanel">
   <div class="tabletop"><div><h3>Controle de adequação de material</h3><span class="small muted" id="am-count">0 projetos</span></div></div>
-  <div class="tablewrap"><table class="adequacao-table"><thead><tr><th>Projeto</th><th>Tipo de obra</th><th>Status SGO</th><th>PI</th><th>Data de conclusão</th><th>Adequado?</th><th>Data de adequação</th><th>Observações</th></tr></thead><tbody id="adequacao-table-body"></tbody></table></div>
+  <div class="tablewrap"><table class="adequacao-table"><thead><tr><th>Projeto</th><th>Tipo de obra</th><th>Status SGO</th><th>PI</th><th>Data de conclusão</th><th>Adequado?</th><th>RFI?</th><th>Data de adequação</th><th>Observações</th></tr></thead><tbody id="adequacao-table-body"></tbody></table></div>
  </div>
 </section></div>
 <p class="small muted" style="margin:13px 3px">Carteira compartilhada: os dados são carregados e armazenados no Supabase. As alterações feitas pelo administrador são sincronizadas para os demais usuários. Exporte uma cópia Excel periodicamente como backup.</p>
@@ -560,10 +561,11 @@ function renderAdequacao(){
    <td><input class="editcell" data-am-id="${id}" data-am-key="pi" value="${esc(r.pi||'')}" aria-label="PI"></td>
    <td><input class="editcell" type="date" data-am-id="${id}" data-am-key="doneDate" value="${esc(r.doneDate||'')}"></td>
    <td><select class="editcell" data-am-id="${id}" data-am-key="adequate"><option value="">Selecione</option><option ${r.adequate==='Sim'?'selected':''}>Sim</option><option ${r.adequate==='Não'?'selected':''}>Não</option></select></td>
+   <td><select class="editcell" data-am-id="${id}" data-am-key="rfi"><option value="">Selecione</option><option ${r.rfi==='Sim'?'selected':''}>Sim</option><option ${r.rfi==='Não'?'selected':''}>Não</option></select></td>
    <td><input class="editcell" type="date" data-am-id="${id}" data-am-key="adequacyDate" value="${esc(r.adequacyDate||'')}"></td>
    <td class="obs-cell"><input class="editcell" data-am-id="${id}" data-am-key="obs" value="${esc(r.obs||'')}" aria-label="Observações"></td>
   </tr>`;
- }).join(''):'<tr><td colspan="8" class="empty">Nenhum projeto cadastrado para adequação de material.</td></tr>';
+ }).join(''):'<tr><td colspan="9" class="empty">Nenhum projeto cadastrado para adequação de material.</td></tr>';
 }
 $('am-add')?.addEventListener('click',async()=>{
  const button=$('am-add');
@@ -572,19 +574,19 @@ $('am-add')?.addEventListener('click',async()=>{
  if(!project){alert('Informe o número do projeto.');$('am-project').focus();return;}
  const type=$('am-type').value;
  if(!type){alert('Selecione o tipo de obra.');$('am-type').focus();return;}
- const entry={id:'am-'+Date.now()+'-'+Math.random().toString(36).slice(2,9),project,type,statusSGO:$('am-status').value,pi:$('am-pi').value.trim(),doneDate:$('am-done').value,adequate:$('am-done-adequate').value,adequacyDate:$('am-date').value,obs:$('am-obs').value.trim()};
+ const entry={id:'am-'+Date.now()+'-'+Math.random().toString(36).slice(2,9),project,type,statusSGO:$('am-status').value,pi:$('am-pi').value.trim(),doneDate:$('am-done').value,adequate:$('am-done-adequate').value,rfi:$('am-rfi').value,adequacyDate:$('am-date').value,obs:$('am-obs').value.trim()};
  const previous=[...adequacaoMateriais];
  button.disabled=true;button.textContent='Salvando...';
  adequacaoMateriais.push(entry);renderAdequacao();
  try{
   const ok=await persistLocal();
   if(!ok){adequacaoMateriais=previous;renderAdequacao();return;}
-  ['am-project','am-type','am-status','am-pi','am-done','am-done-adequate','am-date','am-obs'].forEach(id=>{const el=$(id);if(el)el.value='';});
-  setStatus('Projeto incluído na adequação','O novo registro foi gravado e confirmado no Supabase.');
+  ['am-project','am-type','am-status','am-pi','am-done','am-done-adequate','am-rfi','am-date','am-obs'].forEach(id=>{const el=$(id);if(el)el.value='';});
+  alert('Projeto incluído e salvo com sucesso no Supabase.');
  }catch(err){
   adequacaoMateriais=previous;renderAdequacao();
   console.error('Erro ao inserir projeto para adequação:',err);
-  alert('Não foi possível inserir o projeto: '+(err.message||err));
+  alert('Não foi possível concluir a inclusão. Verifique a conexão com o Supabase. Detalhe: '+(err.message||err));
  }finally{button.disabled=false;button.textContent='+ Inserir projeto';}
 });
 $('adequacao-table-body')?.addEventListener('change',async e=>{
@@ -1147,6 +1149,7 @@ body:not(.admin-mode) .projects-table td.actions { display:none; }
 </script>
 
 </body></html>
+
 
 
 
