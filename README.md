@@ -1,4 +1,4 @@
-[index_tencel_publico_adequacao_excel.html](https://github.com/user-attachments/files/36012719/index_tencel_publico_adequacao_excel.html)[Uploading index_<!doctype html>
+[index_tencel_publico_adequacao_excel.html](https://github.com/user-attachments/files/36012758/index_tencel_publico_adequacao_excel.html)[Uploading index_tencel_pub<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1242,6 +1242,6 @@ body:not(.admin-mode) #page-adequacao .editcell{pointer-events:auto!important;op
 </style>
 </body></html>
 
-tencel_publico_adequacao_excel.html…]()
+lico_adequacao_excel.html…]()
 
 
