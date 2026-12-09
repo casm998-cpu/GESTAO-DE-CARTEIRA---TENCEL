@@ -1,4 +1,4 @@
-[index_gestao_obras_pendencias_corrigido.html](https://github.com/user-attachments/files/36122441/index_gestao_obras_pendencias_corrigido.html)[Uploading index_gestao_obras_pend<!doctype html>
+[index_gestao_obras_pendencias_melhorado.html](https://github.com/user-attachments/files/36123093/index_gestao_obras_pendencias_melhorado.html)[Uploading index_gestao_obras_pendenci<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -56,6 +56,13 @@ td.actions{position:sticky;right:0;background:#fff}
 .projects-table .project-type-roomy{min-width:205px;width:205px}
 .projects-table .year-cell{min-width:75px;text-align:center}
 #page-projects .tablewrap{max-height:650px}
+/* Pendências: observações multilinha com quebra automática, no padrão da carteira. */
+#page-pending #pending-description{box-sizing:border-box;width:100%;min-height:58px;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:12px;line-height:1.4;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background:#fff;color:inherit}
+#page-pending .pending-obs{box-sizing:border-box;width:100%;min-width:270px;max-width:460px;min-height:58px;height:58px;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:11px;line-height:1.4;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background:#fff;color:inherit}
+#page-pending .obs-cell{min-width:285px;width:310px;max-width:460px;white-space:normal}
+#page-pending .pending-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+#page-pending .pending-charts{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:650px){#page-pending .pending-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#page-pending .pending-charts{grid-template-columns:1fr}}
 @media(max-width:650px){.editbar{align-items:stretch}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid .span4{grid-column:1/-1}}
 .newproject{display:none;padding:16px;border-bottom:1px solid var(--line);background:#f8fafc}.newproject.open{display:block}.formgrid{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px}.formgrid .span2{grid-column:span 2}.formgrid .span4{grid-column:1/-1}.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.bulkbox{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}.bulkbox input[type=file]{max-width:290px}.service-tabs{display:flex;gap:9px;margin:0 0 12px;flex-wrap:wrap}.service-tab{background:#e8edf3;color:#344b63;border:2px solid transparent;padding:11px 17px;border-radius:10px}.service-tab span{display:inline-flex;min-width:24px;justify-content:center;margin-left:7px;padding:2px 7px;border-radius:20px;background:#fff;font-size:11px}.service-tab.active{background:#fff;border-color:#2563a6;color:#14283f;box-shadow:0 2px 7px #14283f14}.service-tab.maintenance.active{border-color:#d39a37}.service-tab.works.active{border-color:#2563a6}
 .money-input{min-width:125px;text-align:right}.final-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:12px 0}.final-table th{background:#2563a6!important;color:#fff!important;border-color:#1b4e80}.final-table tfoot td{background:#fff0c2;font-weight:800;border-top:2px solid #d7bd72}.final-table input{min-width:115px;padding:6px;font-size:11px}.final-table input.money-input{min-width:130px;text-align:right}@media(max-width:800px){.final-kpis{grid-template-columns:repeat(2,1fr)}}
@@ -241,6 +248,16 @@ body:not(.admin-mode) #adequacao-form,body:not(.admin-mode) #page-adequacao .ade
    <div class="span2"><label>OBS</label><textarea id="pending-description" rows="2" placeholder="Descreva a pendência"></textarea></div>
   </div>
   <div style="padding:0 14px 14px"><button id="add-manual-pending" type="button">+ Inserir pendência</button></div>
+ </div>
+ <div class="kpis pending-kpis" style="margin-top:12px">
+  <div class="kpi"><div class="name">TOTAL DE PENDÊNCIAS</div><div class="value" id="pending-kpi-total">0</div><div class="detail">Registros cadastrados</div></div>
+  <div class="kpi"><div class="name">OBRAS</div><div class="value" id="pending-kpi-works">0</div><div class="detail">Pendências de obras</div></div>
+  <div class="kpi"><div class="name">MANUTENÇÃO</div><div class="value" id="pending-kpi-maint">0</div><div class="detail">Pendências de manutenção</div></div>
+  <div class="kpi"><div class="name">COM OBSERVAÇÃO</div><div class="value" id="pending-kpi-obs">0</div><div class="detail">Registros com descrição preenchida</div></div>
+ </div>
+ <div class="grid pending-charts">
+  <div class="panel"><h3>Pendências por tipo de obra</h3><div class="chartbox"><canvas id="c-pending-type"></canvas></div></div>
+  <div class="panel"><h3>Pendências por situação</h3><div class="chartbox"><canvas id="c-pending-situation"></canvas></div></div>
  </div>
  <div class="panel" style="margin-top:12px;padding:14px">
   <h3>Importação massiva de pendências</h3>
@@ -464,13 +481,22 @@ function renderManualPendencias(){
   const statusOptions=[...new Set(['-',...uniq('statusSGO')])],situationOptions=uniq('status');
   const val=(p,key,...legacy)=>{for(const k of [key,...legacy])if(p[k]!==undefined&&p[k]!==null&&String(p[k])!=='')return String(p[k]);return '';};
   $('pending-count').textContent=manualPendencias.length+' pendência(s) cadastrada(s)';
+  const total=manualPendencias.length;
+  const obras=manualPendencias.filter(p=>norm(p.tipoObra||p.tipoServico||p.tipo)==='OBRAS').length;
+  const manut=manualPendencias.filter(p=>norm(p.tipoObra||p.tipoServico||p.tipo)==='MANUTENCAO').length;
+  const comObs=manualPendencias.filter(p=>String(p.obs??p.descricao??'').trim()).length;
+  [['pending-kpi-total',total],['pending-kpi-works',obras],['pending-kpi-maint',manut],['pending-kpi-obs',comObs]].forEach(([id,value])=>{if($(id))set(id,value);});
+  const byType=[['Obras',obras],['Manutenção',manut]].filter(x=>x[1]>0);
+  const bySituation=group(manualPendencias.map(p=>({status:p.situacao||p.situacaoPI||'Não informado'})),'status');
+  chart('c-pending-type','doughnut',byType.length?byType:[['Sem registros',0]]);
+  chart('c-pending-situation','bar',bySituation.length?bySituation:[['Sem registros',0]],true);
   body.innerHTML=manualPendencias.length?manualPendencias.map((p,i)=>`<tr>
    <td><input class="editcell" data-pending-index="${i}" data-pending-key="projeto" value="${esc(val(p,'projeto','project'))}" aria-label="Projeto"></td>
    <td><select class="editcell" data-pending-index="${i}" data-pending-key="tipoObra"><option value="Obras" ${norm(val(p,'tipoObra','tipoServico','tipo'))==='OBRAS'?'selected':''}>Obras</option><option value="Manutenção" ${norm(val(p,'tipoObra','tipoServico','tipo'))==='MANUTENCAO'?'selected':''}>Manutenção</option></select></td>
    <td><select class="editcell" data-pending-index="${i}" data-pending-key="statusSGO">${pendingSelectOptions(statusOptions,val(p,'statusSGO'))}</select></td>
    <td><select class="editcell" data-pending-index="${i}" data-pending-key="situacao">${pendingSelectOptions(situationOptions,val(p,'situacao','situacaoPI'))}</select></td>
    <td><input class="editcell" data-pending-index="${i}" data-pending-key="pi" value="${esc(val(p,'pi','responsavel'))}" aria-label="PI"></td>
-   <td class="obs-cell"><input class="editcell" data-pending-index="${i}" data-pending-key="obs" value="${esc(val(p,'obs','descricao'))}" aria-label="Observação"></td>
+   <td class="obs-cell"><textarea class="pending-obs" data-pending-index="${i}" data-pending-key="obs" rows="2" aria-label="Observação">${esc(val(p,'obs','descricao'))}</textarea></td>
    <td><button type="button" class="rowbtn row-delete" data-delete-manual-pending="${i}">Excluir</button></td>
   </tr>`).join(''):'<tr><td colspan="7" class="empty">Nenhuma pendência cadastrada.</td></tr>';
 }
@@ -1353,4 +1379,4 @@ body:not(.admin-mode) #page-adequacao .editcell{pointer-events:auto!important;op
 
 
 
-encias_corrigido.html…]()
+as_melhorado.html…]()
