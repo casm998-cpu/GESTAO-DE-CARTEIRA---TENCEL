@@ -1,4 +1,4 @@
-[index_gestao_obras_melhorias.html](https://github.com/user-attachments/files/36121323/index_gestao_obras_melhorias.html)[Uploading index_gestao_o<!doctype html>
+[index_gestao_obras_pendencias_corrigido.html](https://github.com/user-attachments/files/36122395/index_gestao_obras_pendencias_corrigido.html)[Uploading index_gestao_obras_pendencias_corrigido<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -231,25 +231,26 @@ body:not(.admin-mode) #adequacao-form,body:not(.admin-mode) #page-adequacao .ade
 </section>
 <section class="page" id="page-pending">
  <div class="panel" id="pending-form">
-  <div class="tabletop"><div><h3>Cadastrar pendência</h3><span class="small muted">Registro independente da carteira principal</span></div></div>
+  <div class="tabletop"><div><h3>Cadastrar pendência</h3><span class="small muted">Cadastro independente da carteira principal</span></div></div>
   <div class="formgrid" style="padding:0 14px 14px">
-   <div><label>PROJETO</label><input id="pending-project" placeholder="Número do projeto"></div>
-   <div><label>TIPO DE SERVIÇO</label><select id="pending-type"><option value="">Selecione</option><option>Manutenção</option><option>Obras</option></select></div>
-   <div><label>STATUS SGO</label><input id="pending-status-sgo" placeholder="Status SGO"></div>
-   <div><label>SITUAÇÃO PI</label><input id="pending-pi-status" placeholder="Situação PI"></div>
-   <div class="span4"><label>DESCRIÇÃO DA PENDÊNCIA</label><textarea id="pending-description" rows="2" placeholder="Descreva a pendência"></textarea></div>
+   <div><label>PROJETO *</label><input id="pending-project" placeholder="Número do projeto"></div>
+   <div><label>TIPO DE OBRA *</label><select id="pending-type"><option value="">Selecione</option><option value="Obras">Obras</option><option value="Manutenção">Manutenção</option></select></div>
+   <div><label>STATUS SGO</label><select id="pending-status-sgo"><option value="">Selecione</option><option value="-">-</option></select></div>
+   <div><label>SITUAÇÃO</label><select id="pending-situation"><option value="">Selecione</option></select></div>
+   <div><label>PI</label><input id="pending-pi" placeholder="PI / Parceira"></div>
+   <div class="span2"><label>OBS</label><textarea id="pending-description" rows="2" placeholder="Descreva a pendência"></textarea></div>
   </div>
   <div style="padding:0 14px 14px"><button id="add-manual-pending" type="button">+ Inserir pendência</button></div>
  </div>
  <div class="panel" style="margin-top:12px;padding:14px">
   <h3>Importação massiva de pendências</h3>
-  <p class="small muted">Importe Excel (.xlsx, .xls) ou CSV. Cabeçalhos: Projeto, Tipo de Serviço, Status SGO, Situação PI e descrição da pendência.</p>
+  <p class="small muted">Importe Excel (.xlsx, .xls) ou CSV. Cabeçalhos: PROJETO, TIPO DE OBRA, STATUS SGO, SITUAÇÃO, PI e OBS.</p>
   <div class="bulkbox"><input id="pending-bulk-file" type="file" accept=".xlsx,.xls,.csv"><button id="pending-bulk-import" type="button">Importar pendências do Excel</button><button id="pending-bulk-template" type="button" class="ghost">Baixar modelo Excel</button></div>
   <div id="pending-bulk-info" class="small muted" style="margin-top:8px"></div>
  </div>
  <div class="panel tablepanel" style="margin-top:12px">
   <div class="tabletop"><h3>Relação de pendências</h3><span class="small muted" id="pending-count"></span></div>
-  <div class="tablewrap"><table class="adequacao-table"><thead><tr><th>PROJETO</th><th>TIPO DE SERVIÇO</th><th>STATUS SGO</th><th>SITUAÇÃO PI</th><th>DESCRIÇÃO DA PENDÊNCIA</th><th>AÇÕES</th></tr></thead><tbody id="pending-table-body"></tbody></table></div>
+  <div class="tablewrap"><table class="adequacao-table"><thead><tr><th>PROJETO</th><th>TIPO DE OBRA</th><th>STATUS SGO</th><th>SITUAÇÃO</th><th>PI</th><th>OBS</th><th>AÇÕES</th></tr></thead><tbody id="pending-table-body"></tbody></table></div>
  </div>
 </section>
 <section class="page" id="page-execution">
@@ -453,18 +454,25 @@ function refreshVisibleCharts(){Object.entries(pendingCharts).forEach(([id,p])=>
 function table(id,rows,keys){$(id).innerHTML=rows.length?rows.slice(0,1500).map(r=>'<tr>'+keys.map(k=>{let v=str(get(r,k));if(k==='status')v=tag(v);else if(k==='reg'||k==='doneDate'){const d=dateVal(get(r,k));v=d?d.toLocaleDateString('pt-BR'):'-';}else v=esc(v)||'—';if(k==='obs'){const idx=data.indexOf(r);return `<td class="obs"><textarea class="table-observation" data-table-obs="${idx}" rows="2" aria-label="Editar observação">${esc(str(get(r,'obs')))}</textarea></td>`}return `<td class="${k==='obs'?'obs':''}">${v}</td>`}).join('')+'</tr>').join(''):'<tr><td colspan="'+keys.length+'" class="empty">Nenhum registro encontrado.</td></tr>'}
 function set(id,v){$(id).textContent=v}
 
+function pendingSelectOptions(values,current=''){
+  const list=[...new Set((values||[]).map(v=>String(v??'').trim()).filter(Boolean))];
+  if(current&&!list.some(v=>norm(v)===norm(current)))list.push(current);
+  return '<option value="">Selecione</option>'+list.map(v=>`<option value="${esc(v)}" ${norm(v)===norm(current)?'selected':''}>${esc(v)}</option>`).join('');
+}
 function renderManualPendencias(){
- const body=$('pending-table-body');if(!body)return;
- const value=(p,k,legacy='')=>str(p[k]??p[legacy]??'');
- $('pending-count').textContent=manualPendencias.length+' pendência(s) cadastrada(s)';
- body.innerHTML=manualPendencias.length?manualPendencias.map((p,i)=>`<tr>
-  <td>${esc(value(p,'projeto','project')||'—')}</td>
-  <td>${esc(value(p,'tipoServico','tipo')||'—')}</td>
-  <td>${esc(value(p,'statusSGO')||'—')}</td>
-  <td>${esc(value(p,'situacaoPI','responsavel')||'—')}</td>
-  <td class="obs-cell" style="white-space:normal;min-width:260px">${esc(value(p,'descricao')||'—')}</td>
-  <td><button type="button" class="rowbtn row-delete" data-delete-manual-pending="${i}">Excluir</button></td>
- </tr>`).join(''):'<tr><td colspan="6" class="empty">Nenhuma pendência cadastrada.</td></tr>';
+  const body=$('pending-table-body');if(!body)return;
+  const statusOptions=[...new Set(['-',...uniq('statusSGO')])],situationOptions=uniq('status');
+  const val=(p,key,...legacy)=>{for(const k of [key,...legacy])if(p[k]!==undefined&&p[k]!==null&&String(p[k])!=='')return String(p[k]);return '';};
+  $('pending-count').textContent=manualPendencias.length+' pendência(s) cadastrada(s)';
+  body.innerHTML=manualPendencias.length?manualPendencias.map((p,i)=>`<tr>
+   <td><input class="editcell" data-pending-index="${i}" data-pending-key="projeto" value="${esc(val(p,'projeto','project'))}" aria-label="Projeto"></td>
+   <td><select class="editcell" data-pending-index="${i}" data-pending-key="tipoObra"><option value="Obras" ${norm(val(p,'tipoObra','tipoServico','tipo'))==='OBRAS'?'selected':''}>Obras</option><option value="Manutenção" ${norm(val(p,'tipoObra','tipoServico','tipo'))==='MANUTENCAO'?'selected':''}>Manutenção</option></select></td>
+   <td><select class="editcell" data-pending-index="${i}" data-pending-key="statusSGO">${pendingSelectOptions(statusOptions,val(p,'statusSGO'))}</select></td>
+   <td><select class="editcell" data-pending-index="${i}" data-pending-key="situacao">${pendingSelectOptions(situationOptions,val(p,'situacao','situacaoPI'))}</select></td>
+   <td><input class="editcell" data-pending-index="${i}" data-pending-key="pi" value="${esc(val(p,'pi','responsavel'))}" aria-label="PI"></td>
+   <td class="obs-cell"><input class="editcell" data-pending-index="${i}" data-pending-key="obs" value="${esc(val(p,'obs','descricao'))}" aria-label="Observação"></td>
+   <td><button type="button" class="rowbtn row-delete" data-delete-manual-pending="${i}">Excluir</button></td>
+  </tr>`).join(''):'<tr><td colspan="7" class="empty">Nenhuma pendência cadastrada.</td></tr>';
 }
 function renderPendingLedger(projectRows){
  const body=$('pendingtable');if(!body)return;
@@ -475,7 +483,7 @@ function renderPendingLedger(projectRows){
  }).join('');
  const manualHtml=manualPendencias.map((p,i)=>{
    const project=data.find(r=>str(get(r,'project'))===String(p.projeto||'').trim());
-   return `<tr><td>Pendência ${esc(p.tipo||'Individual')}</td><td>${esc(p.projeto||'—')}</td><td>${esc(project?str(get(project,'city')):'—')}</td><td>${esc(p.responsavel|| (project?str(get(project,'pi')):'—'))}</td><td>${esc(p.tipo||'Individual')}</td><td>${esc(p.data?new Date(p.data+'T00:00:00').toLocaleDateString('pt-BR'):'—')}</td><td style="white-space:normal;min-width:220px">${esc(p.descricao)}</td><td><button type="button" class="rowbtn row-delete" data-delete-ledger-pending="${i}">Excluir</button></td></tr>`;
+   return `<tr><td>Pendência ${esc(p.tipoObra||p.tipoServico||p.tipo||'Individual')}</td><td>${esc(p.projeto||'—')}</td><td>${esc(project?str(get(project,'city')):'—')}</td><td>${esc(p.pi||p.responsavel||(project?str(get(project,'pi')):'—'))}</td><td>${esc(p.situacao||p.situacaoPI||p.statusSGO||'—')}</td><td>—</td><td style="white-space:normal;min-width:220px">${esc(p.obs||p.descricao||'')}</td><td><button type="button" class="rowbtn row-delete" data-delete-ledger-pending="${i}">Excluir</button></td></tr>`;
  }).join('');
  const all=projectHtml+manualHtml;
  body.innerHTML=all||'<tr><td colspan="8" class="empty">Nenhuma pendência ou projeto em acompanhamento.</td></tr>';
@@ -511,7 +519,7 @@ function renderOperationalTable(id,rows){
 }
 document.addEventListener('change',e=>{const f=e.target.closest('[data-op-filter],[data-op-sort]');if(!f)return;const id=f.dataset.opTable||f.dataset.opSort;tablePageLimits[id]=100;const rows=id==='progtable'?lastProgrammingRows:lastExecutionRows;renderOperationalTable(id,rows||[]);});
 let lastProgrammingRows=[],lastExecutionRows=[];
-function render(){updateServiceCounts();populateIndependentCycleFilters();populateStatusSGOOptions();let d=filtered(),n=d.length,executed=d.filter(done),canceled=d.filter(cancel),open=d.filter(isOpen),photos=d.filter(r=>norm(str(get(r,'photos')))==='SIM');
+function render(){updateServiceCounts();populateIndependentCycleFilters();populateStatusSGOOptions();populatePendingFormOptions();let d=filtered(),n=d.length,executed=d.filter(done),canceled=d.filter(cancel),open=d.filter(isOpen),photos=d.filter(r=>norm(str(get(r,'photos')))==='SIM');
 set('k-total',n);set('k-done',executed.length);set('k-done-pct',(n?Math.round(executed.length/n*100):0)+'% da carteira');set('k-open',open.length);set('k-cancel',canceled.length);set('k-photos',(n?Math.round(photos.length/n*100):0)+'%');
 let overdue=open.filter(r=>daysTo(r)!==null&&daysTo(r)<0);set('k-overdue',overdue.length);
 chart('c-status','doughnut',group(d,'status'));chart('c-cycle','bar',group(d,'cycle'));chart('c-pi','bar',group(d,'pi'));
@@ -579,7 +587,7 @@ document.querySelectorAll('.service-tab').forEach(b=>b.addEventListener('click',
 $('clear').onclick=()=>{clearTimeout(searchDebounceTimer);resetTablePageLimits();['q','f-type','f-city','f-status','f-statusSGO','f-doneDate','f-projectType','f-pi','f-reference','f-cycle','f-photos','programming-cycle-filter','finance-cycle-filter','finalizing-cycle-filter'].forEach(id=>{const el=$(id);if(el)el.value=''});document.querySelectorAll('.service-tab').forEach(x=>x.classList.toggle('active',x.dataset.service===''));document.querySelectorAll('[data-op-filter],[data-col-filter],[data-summary-filter]').forEach(el=>[...el.options].forEach(o=>o.selected=false));document.querySelectorAll('[data-op-sort],[data-date-sort]').forEach(el=>el.value='');render()};
 
 function adequateStatusOptions(current=''){
- const values=[...new Set([...uniq('statusSGO'),String(current||'').trim()].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR',{sensitivity:'base'}));
+ const values=[...new Set(['-',...uniq('statusSGO'),String(current||'').trim()].filter(Boolean))].sort((a,b)=>a==='-'?-1:b==='-'?1:a.localeCompare(b,'pt-BR',{sensitivity:'base'}));
  return '<option value="">Selecione</option>'+values.map(v=>`<option value="${esc(v)}" ${norm(v)===norm(current)?'selected':''}>${esc(v)}</option>`).join('');
 }
 function renderAdequacao(){
@@ -674,53 +682,74 @@ $('am-bulk-import')?.addEventListener('click',async()=>{
  finally{btn.disabled=false;}
 });
 
+function populatePendingFormOptions(){
+ const sgo=$('pending-status-sgo'),sit=$('pending-situation');
+ if(sgo){const old=sgo.value,vals=[...new Set(['-',...uniq('statusSGO')])];sgo.innerHTML='<option value="">Selecione</option>'+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');sgo.value=vals.includes(old)?old:'';}
+ if(sit){const old=sit.value,vals=uniq('status');sit.innerHTML='<option value="">Selecione</option>'+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');sit.value=vals.includes(old)?old:'';}
+}
 $('add-manual-pending')?.addEventListener('click',async()=>{
- if(!isAdmin){alert('Somente o administrador pode cadastrar pendências.');return;}
- const projeto=$('pending-project').value.trim(),tipoServico=$('pending-type').value,statusSGO=$('pending-status-sgo').value.trim(),situacaoPI=$('pending-pi-status').value.trim(),descricao=$('pending-description').value.trim();
- if(!projeto||!tipoServico||!descricao){alert('Preencha Projeto, Tipo de Serviço e Descrição da Pendência.');return;}
- const entry={id:'pend-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),projeto,tipoServico,statusSGO,situacaoPI,descricao};
- manualPendencias.push(entry);
- ['pending-project','pending-type','pending-status-sgo','pending-pi-status','pending-description'].forEach(id=>$(id).value='');
- render();const ok=await persistLocal();if(!ok){manualPendencias=manualPendencias.filter(p=>p.id!==entry.id);render();alert('Não foi possível salvar a pendência no Supabase. A inclusão foi desfeita para evitar divergência.');}
+ const button=$('add-manual-pending');
+ if(!window.__tencelIsAdmin){alert('Somente o administrador pode cadastrar pendências. Entre como administrador e tente novamente.');return;}
+ const projeto=$('pending-project').value.trim(),tipoObra=$('pending-type').value,statusSGO=$('pending-status-sgo').value,
+  situacao=$('pending-situation').value,pi=$('pending-pi').value.trim(),obs=$('pending-description').value.trim();
+ if(!projeto){alert('Informe o número do projeto.');$('pending-project').focus();return;}
+ if(!tipoObra){alert('Selecione o tipo de obra.');$('pending-type').focus();return;}
+ if(!window.__adequacaoApi?.isReady()){alert('A conexão com o Supabase ainda não foi iniciada. Aguarde e tente novamente.');return;}
+ const entry={id:'pend-'+Date.now()+'-'+Math.random().toString(36).slice(2,9),projeto,tipoObra,statusSGO,situacao,pi,obs};
+ button.disabled=true;button.textContent='Salvando...';manualPendencias.push(entry);renderManualPendencias();
+ try{
+  const saved=await persistLocal();if(!saved)throw new Error('O Supabase não confirmou a gravação da pendência.');
+  ['pending-project','pending-type','pending-status-sgo','pending-situation','pending-pi','pending-description'].forEach(id=>{const el=$(id);if(el)el.value='';});
+  $('pending-bulk-info').textContent='Pendência incluída e salva.';populatePendingFormOptions();
+ }catch(err){manualPendencias=manualPendencias.filter(p=>p.id!==entry.id);renderManualPendencias();alert('Não foi possível inserir/salvar a pendência: '+(err.message||err));}
+ finally{button.disabled=false;button.textContent='+ Inserir pendência';}
 });
 $('pending-bulk-template')?.addEventListener('click',()=>{
  if(!window.XLSX){alert('Biblioteca Excel não carregada.');return;}
- const rows=[['Projeto','Tipo de Serviço','Status SGO','Situação PI','Descrição da Pendência'],['430150000','Obras','Pendente','Aguardando PI','Descrever a pendência']];
+ const rows=[['PROJETO','TIPO DE OBRA','STATUS SGO','SITUAÇÃO','PI','OBS'],['430150000','Obras','-','EM VIABILIDADE','FIM','Descrever a pendência']];
  const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(rows);XLSX.utils.book_append_sheet(wb,ws,'PENDENCIAS');XLSX.writeFile(wb,'modelo_importacao_pendencias.xlsx');
 });
 $('pending-bulk-import')?.addEventListener('click',async()=>{
- if(!isAdmin){alert('Somente o administrador pode importar pendências.');return;}
+ if(!window.__tencelIsAdmin){alert('Somente o administrador pode importar pendências.');return;}
  const file=$('pending-bulk-file').files?.[0];if(!file){$('pending-bulk-info').textContent='Selecione uma planilha Excel ou CSV.';return;}
  if(!window.XLSX){$('pending-bulk-info').textContent='Biblioteca Excel não carregada.';return;}
  const btn=$('pending-bulk-import');btn.disabled=true;
  try{
   const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true}),sheet=wb.Sheets[wb.SheetNames[0]],records=XLSX.utils.sheet_to_json(sheet,{defval:''});
-  const aliases={projeto:['PROJETO','NUMERO DO PROJETO','N PROJETO'],tipoServico:['TIPO DE SERVICO','TIPO DE SERVIÇO','TIPO'],statusSGO:['STATUS SGO','STATUS'],situacaoPI:['SITUACAO PI','SITUAÇÃO PI','SITUACAO DA PI'],descricao:['DESCRICAO DA PENDENCIA','DESCRIÇÃO DA PENDÊNCIA','DESCRICAO','PENDENCIA','PENDÊNCIA']};
+  const aliases={projeto:['PROJETO','NUMERO DO PROJETO','N PROJETO'],tipoObra:['TIPO DE OBRA','TIPO DE SERVICO','TIPO DE SERVIÇO','TIPO'],statusSGO:['STATUS SGO','STATUS'],situacao:['SITUACAO','SITUAÇÃO','SITUACAO PI','SITUAÇÃO PI'],pi:['PI','PARCEIRA'],obs:['OBS','OBSERVACAO','OBSERVAÇÃO','DESCRICAO DA PENDENCIA','DESCRIÇÃO DA PENDÊNCIA','DESCRICAO','PENDENCIA','PENDÊNCIA']};
   const find=(row,key)=>{const wanted=aliases[key].map(headerNorm),col=Object.keys(row).find(k=>wanted.includes(headerNorm(k)));return col===undefined?'':String(row[col]??'').trim();};
   const entries=[];let skipped=0;
-  records.forEach(row=>{const entry={id:'pend-'+Date.now()+'-'+Math.random().toString(36).slice(2,9),projeto:find(row,'projeto'),tipoServico:find(row,'tipoServico'),statusSGO:find(row,'statusSGO'),situacaoPI:find(row,'situacaoPI'),descricao:find(row,'descricao')};if(!entry.projeto||!entry.tipoServico||!entry.descricao){skipped++;return;}entries.push(entry);});
-  if(!entries.length)throw new Error('Nenhuma linha válida. Informe Projeto, Tipo de Serviço e Descrição da Pendência.');
-  manualPendencias.push(...entries);render();const saved=await persistLocal();
-  if(!saved){manualPendencias=manualPendencias.filter(p=>!entries.some(x=>x.id===p.id));render();throw new Error('O Supabase não confirmou a gravação; as inclusões foram desfeitas.');}
+  records.forEach(row=>{const entry={id:'pend-'+Date.now()+'-'+Math.random().toString(36).slice(2,9),projeto:find(row,'projeto'),tipoObra:find(row,'tipoObra'),statusSGO:find(row,'statusSGO'),situacao:find(row,'situacao'),pi:find(row,'pi'),obs:find(row,'obs')};if(!entry.projeto||!entry.tipoObra){skipped++;return;}entries.push(entry);});
+  if(!entries.length)throw new Error('Nenhuma linha válida. Informe pelo menos PROJETO e TIPO DE OBRA.');
+  manualPendencias.push(...entries);renderManualPendencias();const saved=await persistLocal();
+  if(!saved){manualPendencias=manualPendencias.filter(p=>!entries.some(x=>x.id===p.id));renderManualPendencias();throw new Error('O Supabase não confirmou a gravação; as inclusões foram desfeitas.');}
   $('pending-bulk-info').textContent=`Importação concluída: ${entries.length} pendência(s) incluída(s); ${skipped} linha(s) ignorada(s).`;$('pending-bulk-file').value='';
  }catch(err){$('pending-bulk-info').textContent='Falha na importação: '+(err.message||err);alert($('pending-bulk-info').textContent);}
  finally{btn.disabled=false;}
 });
+$('pending-table-body')?.addEventListener('change',async e=>{
+ const el=e.target.closest('[data-pending-index][data-pending-key]');if(!el)return;
+ if(!window.__tencelIsAdmin){alert('Somente o administrador pode editar pendências.');renderManualPendencias();return;}
+ const index=Number(el.dataset.pendingIndex),row=manualPendencias[index];if(!row)return;
+ const key=el.dataset.pendingKey,previous=row[key];row[key]=el.value;
+ try{const saved=await persistLocal();if(!saved)throw new Error('O Supabase não confirmou a alteração.');}
+ catch(err){row[key]=previous;renderManualPendencias();alert('Não foi possível salvar a alteração: '+(err.message||err));}
+});
 $('pendingtable')?.addEventListener('click',async e=>{
  const btn=e.target.closest('[data-delete-ledger-pending]');if(!btn)return;
- if(!isAdmin){alert('Somente o administrador pode excluir pendências.');return;}
+ if(!window.__tencelIsAdmin){alert('Somente o administrador pode excluir pendências.');return;}
  const i=Number(btn.dataset.deleteLedgerPending);if(!Number.isInteger(i)||!manualPendencias[i])return;
  if(!confirm('Excluir esta pendência do controle?'))return;
- const previous=[...manualPendencias];manualPendencias.splice(i,1);
- render();const ok=await persistLocal();
- if(!ok){manualPendencias=previous;render();alert('Não foi possível confirmar a exclusão no Supabase. A pendência foi restaurada.');}
+ const previous=[...manualPendencias];manualPendencias.splice(i,1);render();
+ const ok=await persistLocal();if(!ok){manualPendencias=previous;render();alert('Não foi possível confirmar a exclusão no Supabase. A pendência foi restaurada.');}
 });
-$('manual-pending-table')?.addEventListener('click',async e=>{
+$('pending-table-body')?.addEventListener('click',async e=>{
  const btn=e.target.closest('[data-delete-manual-pending]');if(!btn)return;
- if(!isAdmin){alert('Somente o administrador pode excluir pendências.');return;}
+ if(!window.__tencelIsAdmin){alert('Somente o administrador pode excluir pendências.');return;}
  const i=Number(btn.dataset.deleteManualPending);if(!Number.isInteger(i)||!manualPendencias[i])return;
- if(!confirm('Excluir esta pendência?'))return;
- const previous=[...manualPendencias];manualPendencias.splice(i,1);render();const ok=await persistLocal();if(!ok){manualPendencias=previous;render();alert('A exclusão não foi confirmada no Supabase. A pendência foi restaurada.');}
+ if(!confirm('Deseja excluir esta pendência?'))return;
+ const previous=[...manualPendencias];manualPendencias.splice(i,1);renderManualPendencias();
+ const ok=await persistLocal();if(!ok){manualPendencias=previous;renderManualPendencias();alert('A exclusão não foi confirmada no Supabase. A pendência foi restaurada.');}
 });
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('page-'+b.dataset.page).classList.add('active');requestAnimationFrame(refreshVisibleCharts)});
 $('export').onclick=()=>{let d=filtered();if(!d.length){alert('Não há registros para exportar.');return}let keys=['project','city','pi','reg','days','deadline','doneDate','cycle','photos','status','budget','asbuilt','obs'];let labels=['PROJETO','CIDADE','PI','DATA REGULATÓRIA','DIAS RESTANTES','PRAZO','DATA DE CONCLUSÃO','CICLO','FOTOS ANEXADAS?','SITUAÇÃO','VALOR ORÇADO','VALOR AS BUILT','OBS'];let csv=[labels,...d.map(r=>keys.map(k=>k==='days'?daysRemainingFormula(r):k==='deadline'?deadlineFormula(r):str(get(r,k))))].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='carteira_filtrada.csv';a.click();URL.revokeObjectURL(url)};
@@ -732,7 +761,7 @@ function editableInput(r,k,idx){
  const val=k==='year'?yearValue(r):str(get(r,k));
  if(k==='type')return `<select class="editcell" data-row="${idx}" data-key="type"><option ${val==='Manutenção RD'?'selected':''}>Manutenção RD</option><option ${val==='Obras RD'?'selected':''}>Obras RD</option><option ${(!val||val==='Não classificado')?'selected':''}>Não classificado</option></select>`;
  if(k==='statusSGO'){
-  const options=[...new Set([...uniq('statusSGO'),val].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR',{sensitivity:'base'}));
+  const options=[...new Set(['-',...uniq('statusSGO'),val].filter(Boolean))].sort((a,b)=>a==='-'?-1:b==='-'?1:a.localeCompare(b,'pt-BR',{sensitivity:'base'}));
   return `<select class="editcell" data-row="${idx}" data-key="statusSGO"><option value="">Selecione</option>${options.map(x=>`<option value="${esc(x)}" ${norm(val)===norm(x)?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
  }
  if(k==='proj'){
@@ -802,9 +831,9 @@ $('financeTable')?.addEventListener('focusout',e=>{const el=e.target.closest('[d
 function renderEditableTable(rows){
  const body=$('alltable');
  const filterKeys=['project','type','statusSGO','proj','reference','city','pi','projectType','reg','days','deadline','year','doneDate','cycle','photos','status','obs'];
- const valueFor=(r,k)=>k==='reg'||k==='doneDate'?(isoDate(get(r,k))||''):k==='days'?String(daysRemainingFormula(r)):k==='deadline'?deadlineFormula(r):k==='year'?String(yearValue(r)??''):str(get(r,k));
+ const valueFor=(r,k)=>k==='reg'||k==='doneDate'?(isoDate(get(r,k))||''):k==='days'?String(daysRemainingFormula(r)):k==='deadline'?deadlineFormula(r):k==='year'?String(yearValue(r)??''):k==='proj'?(()=>{const v=norm(str(get(r,k))).replace(/[^A-Z0-9]/g,'');return v==='V1'?'V1':v==='V2'?'V2':''})():str(get(r,k));
  // Cada cabeçalho recebe a lista completa e atualizada de valores existentes naquele campo.
- if(filterOptionsDirty){filterKeys.forEach(k=>{const el=document.querySelector(`[data-col-filter="${k}"]`);if(!el)return;const selected=[...el.selectedOptions].map(o=>o.value);const values=[...new Set(rows.map(r=>valueFor(r,k)).filter(v=>v&&v!=='-'))].sort((a,b)=>((k==='reg'||k==='doneDate')?a.localeCompare(b):a.localeCompare(b,'pt-BR',{numeric:true,sensitivity:'base'})));el.innerHTML=values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');[...el.options].forEach(o=>o.selected=selected.includes(o.value));});filterOptionsDirty=false;}
+ if(filterOptionsDirty){filterKeys.forEach(k=>{const el=document.querySelector(`[data-col-filter="${k}"]`);if(!el)return;const selected=[...el.selectedOptions].map(o=>o.value);const values=k==='proj'?['V1','V2'].filter(v=>rows.some(r=>valueFor(r,k)===v)):[...new Set(rows.map(r=>valueFor(r,k)).filter(v=>v&&v!=='-'))].sort((a,b)=>((k==='reg'||k==='doneDate')?a.localeCompare(b):a.localeCompare(b,'pt-BR',{numeric:true,sensitivity:'base'})));el.innerHTML=values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');[...el.options].forEach(o=>o.selected=selected.includes(o.value));});filterOptionsDirty=false;}
  const activeFilters=[...document.querySelectorAll('[data-col-filter]')].map(el=>[el.dataset.colFilter,[...el.selectedOptions].map(o=>norm(o.value))]).filter(([,vals])=>vals.length);
  let visibleRows=rows.filter(r=>activeFilters.every(([k,vals])=>vals.includes(norm(valueFor(r,k)))));
  const sortControl=[...document.querySelectorAll('[data-date-sort]')].find(el=>el.value);
@@ -857,7 +886,7 @@ $('exportFinalizing').onclick=()=>{if(!window.XLSX){alert('Biblioteca Excel não
 function persistLocal(){try{localStorage.setItem('centralGestaoObrasRD_v2',JSON.stringify(data));$('saveInfo').textContent='Salvo neste navegador às '+new Date().toLocaleTimeString('pt-BR');}catch(e){$('saveInfo').textContent='Não foi possível salvar localmente. Exporte uma cópia Excel/CSV.'}}
 function populateStatusSGOOptions(){
  const el=$('np-statusSGO');if(!el||!statusSGOOptionsDirty)return;const old=el.value;
- const values=uniq('statusSGO');el.innerHTML='<option value="">Selecione</option>'+values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
+ const values=[...new Set(['-',...uniq('statusSGO')])];el.innerHTML='<option value="">Selecione</option>'+values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
  if(values.includes(old))el.value=old;statusSGOOptionsDirty=false;
 }
 function refreshFilters(){filterOptionsDirty=true;operationalFilterOptionsDirty=true;cycleOptionsDirty=true;statusSGOOptionsDirty=true;['city','status','pi','cycle','reference'].forEach(k=>fill('f-'+k,uniq(k),k==='cycle'?'Todos':'Todas'))}
@@ -943,6 +972,7 @@ $('exportXlsx').onclick=()=>{
  const loginBtn = document.getElementById('cloudLogin');
  const logoutBtn = document.getElementById('cloudLogout');
  let client, isAdmin = false, realtimeChannel = null, adequacaoRealtime = null, saveQueue = Promise.resolve();
+ window.__tencelIsAdmin = false;
  // Adequação de material usa tabela própria no Supabase para permitir edição pública
  // sem conceder qualquer permissão de escrita na carteira principal.
  async function loadAdequacaoPublica(){
@@ -1323,7 +1353,9 @@ body:not(.admin-mode) #page-adequacao .editcell{pointer-events:auto!important;op
 
 
 
-bras_melhorias.html…]()
+.html…]()
+
+
 
 
 
