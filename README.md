@@ -1,4 +1,4 @@
-[index_gestao_obras_melhorias.html](https://github.com/user-attachments/files/36121281/index_gestao_obras_melhorias.html)[Uploading index_gestao_obras_<!doctype html>
+[index_gestao_obras_melhorias.html](https://github.com/user-attachments/files/36121323/index_gestao_obras_melhorias.html)[Uploading index_gestao_o<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1323,8 +1323,7 @@ body:not(.admin-mode) #page-adequacao .editcell{pointer-events:auto!important;op
 
 
 
-melhorias.html…]()
-
+bras_melhorias.html…]()
 
 
 
