@@ -1,4 +1,4 @@
-[index_gestao_carteira_tencel_otimizado.html](https://github.com/user-attachments/files/36128671/index_gestao_carteira_tencel_otimizado.html)[Uploading index_gestao_carteira_tencel_otimizado.html…]<!doctype html>
+[index_gestao_carteira_tencel_otimizado.html](https://github.com/user-attachments/files/36128695/index_gestao_carteira_tencel_otimizado.html)<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de Carteira Tencel</title>\n<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ed7416'/%3E%3Cpath d='M13 48h38' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='16' y='32' width='7' height='12' rx='2' fill='white'/%3E%3Crect x='28' y='23' width='7' height='21' rx='2' fill='white'/%3E%3Crect x='40' y='14' width='7' height='30' rx='2' fill='white'/%3E%3Cpath d='m15 25 12-7 10 2 13-9' fill='none' stroke='%23171717' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1569,9 +1569,6 @@ body:not(.admin-mode) #page-adequacao .editcell{pointer-events:auto!important;op
 
 
 
-
-
-()
 
 
 
