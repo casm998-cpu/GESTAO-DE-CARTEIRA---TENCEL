@@ -1,4 +1,4 @@
-[index_gestao_carteira_tencel_com_icone_carteira.html](https://github.com/user-attachments/files/36129851/index_gestao_carteira_tencel_com_icone_carteira.html)<!doctype html>
+[index_gestao_carteira_tencel_com_icone_carteira.html](https://github.com/user-attachments/files/36129880/index_gestao_carteira_tencel_com_icone_carteira.html)<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de Carteira Tencel</title>\n
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1562,9 +1562,6 @@ body:not(.admin-mode) #page-adequacao .adequacao-table [data-delete-adequacao]{d
 body:not(.admin-mode) #page-adequacao .editcell{pointer-events:auto!important;opacity:1!important}
 </style>
 </body></html>
-
-
-
 
 
 
