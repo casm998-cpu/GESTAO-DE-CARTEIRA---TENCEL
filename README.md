@@ -1,7 +1,6 @@
-[index_gestao_carteira_tencel_melhorias.html](https://github.com/user-attachments/files/36127950/index_gestao_carteira_tencel_melhorias.html)
-<!doctype html>
+[index_gestao_carteira_tencel_melhorias_atualizado.html](https://github.com/user-attachments/files/36128337/index_gestao_carteira_tencel_melhorias_atualizado.html)<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gestão de Carteira Tencel</title>\n<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ed7416'/%3E%3Cpath d='M13 48h38' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='16' y='32' width='7' height='12' rx='2' fill='white'/%3E%3Crect x='28' y='23' width='7' height='21' rx='2' fill='white'/%3E%3Crect x='40' y='14' width='7' height='30' rx='2' fill='white'/%3E%3Cpath d='m15 25 12-7 10 2 13-9' fill='none' stroke='%23171717' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Gestão de Carteira Tencel</title>\n<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ed7416'/%3E%3Cpath d='M13 19a5 5 0 0 1 5-5h29a4 4 0 0 1 4 4v4H18a5 5 0 0 0-5 5v-8Z' fill='white'/%3E%3Crect x='10' y='21' width='44' height='32' rx='6' fill='white'/%3E%3Cpath d='M10 28a5 5 0 0 1 5-5h34a5 5 0 0 1 5 5v2H10v-2Z' fill='%23f7b36f'/%3E%3Cpath d='M40 34h14v11H40a5.5 5.5 0 0 1 0-11Z' fill='%23171717'/%3E%3Ccircle cx='42' cy='39.5' r='1.8' fill='white'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
@@ -451,7 +450,7 @@ body:not(.admin-mode) #adequacao-form,body:not(.admin-mode) #page-adequacao .ade
  <div class="panel" style="margin-bottom:13px"><h3>Resumo das equipes</h3><div id="production-summary" class="small muted">Selecione a data para visualizar os registros.</div><div class="progress" style="height:12px;margin-top:12px"><i id="production-running-bar" style="width:0%"></i></div></div>
  <div class="panel tablepanel">
   <div class="tabletop"><div><h3>Registro por equipe</h3><span class="small muted">Informe se a equipe irá rodar. Se marcar “Não”, o motivo será obrigatório.</span></div></div>
-  <div class="tablewrap"><table class="production-table"><thead><tr><th>Equipe</th><th>Vai rodar?</th><th>Produção (quantidade)</th><th>Unidade</th><th>Motivo se não rodar</th><th>Observações</th></tr></thead><tbody id="production-table-body"></tbody></table></div>
+  <div class="tablewrap"><table class="production-table"><thead><tr><th>Equipe</th><th>Vai rodar?</th><th>Produção (R$)</th><th>Motivo se não rodar</th><th>Observações</th></tr></thead><tbody id="production-table-body"></tbody></table></div>
  </div>
  <p class="small muted" style="margin-top:10px">A edição e o salvamento seguem a regra de acesso administrativo já aplicada ao restante da carteira. Usuários sem login podem consultar os registros.</p>
 </section>
@@ -493,18 +492,18 @@ let data=[], metas=[], manualPendencias=[], adequacaoMateriais=[], producaoDiari
 const productionTeams=['APAU030M','APAU031M','APAU032M','APAU033M','APAU042M','APAU043M','APAV030M','APAV031M'];
 const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 function parseProductionQuantity(value){
- const raw=String(value??'').trim().replace(/\\s/g,'');
+ const raw=String(value??'').trim().replace(/R\$/gi,'').replace(/\s/g,'');
  if(!raw)return '';
  let normalized=raw;
- if(normalized.includes(',')&&normalized.includes('.')) normalized=normalized.replace(/\\./g,'').replace(',','.');
+ if(normalized.includes(',')&&normalized.includes('.')) normalized=normalized.replace(/\./g,'').replace(',','.');
  else if(normalized.includes(',')) normalized=normalized.replace(',','.');
- else if(/^\\d{1,3}(?:\\.\\d{3})+$/.test(normalized)) normalized=normalized.replace(/\\./g,'');
+ else if(/^\d{1,3}(?:\.\d{3})+$/.test(normalized)) normalized=normalized.replace(/\./g,'');
  const number=Number(normalized);
  return Number.isFinite(number)&&number>=0?number:null;
 }
 function formatProductionQuantity(value){
  const number=parseProductionQuantity(value);
- return number===''?'':number===null?String(value??''):number.toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:2});
+ return number===''?'':number===null?String(value??''):number.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 }
 document.addEventListener('focusout',e=>{
  const input=e.target;
@@ -512,12 +511,12 @@ document.addEventListener('focusout',e=>{
 });
 function renderProductionDaily(){
  const dateEl=$('production-date');if(!dateEl)return;if(!dateEl.value)dateEl.value=todayISO();
- const day=dateEl.value,rows=productionTeams.map(team=>producaoDiaria.find(x=>x.team===team&&x.date===day)||{team,date:day,rodara:'',production:'',unit:'unid.',reason:'',obs:''});
+ const day=dateEl.value,rows=productionTeams.map(team=>producaoDiaria.find(x=>x.team===team&&x.date===day)||{team,date:day,rodara:'',production:'',reason:'',obs:''});
  const admin=!!window.__tencelIsAdmin;$('production-access').textContent=admin?'Edição administrativa':'Somente consulta';$('production-save').style.display=admin?'':'none';
  const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
- $('production-table-body').innerHTML=rows.map((r,i)=>`<tr data-production-row="${i}"><td><strong>${r.team}</strong></td><td><select data-prod-key="rodara" ${admin?'':'disabled'}><option value="">Selecione</option><option value="Sim" ${String(r.rodara)==='Sim'?'selected':''}>Sim</option><option value="Não" ${String(r.rodara)==='Não'?'selected':''}>Não</option></select></td><td><input class="production-input" type="text" inputmode="decimal" data-prod-key="production" placeholder="0,00" value="${esc(formatProductionQuantity(r.production))}" ${admin?'':'disabled'}></td><td><input type="text" data-prod-key="unit" value="${esc(r.unit||'unid.')}" ${admin?'':'disabled'}></td><td><input class="reason-input" type="text" data-prod-key="reason" placeholder="Obrigatório se não for rodar" value="${esc(r.reason)}" ${admin?'':'disabled'}></td><td><input class="reason-input" type="text" data-prod-key="obs" placeholder="Observações" value="${esc(r.obs)}" ${admin?'':'disabled'}></td></tr>`).join('');
+ $('production-table-body').innerHTML=rows.map((r,i)=>`<tr data-production-row="${i}"><td><strong>${r.team}</strong></td><td><select data-prod-key="rodara" ${admin?'':'disabled'}><option value="">Selecione</option><option value="Sim" ${String(r.rodara)==='Sim'?'selected':''}>Sim</option><option value="Não" ${String(r.rodara)==='Não'?'selected':''}>Não</option></select></td><td><input class="production-input" type="text" inputmode="decimal" data-prod-key="production" placeholder="0,00" value="${esc(formatProductionQuantity(r.production))}" ${admin?'':'disabled'}></td><td><input class="reason-input" type="text" data-prod-key="reason" placeholder="Obrigatório se não for rodar" value="${esc(r.reason)}" ${admin?'':'disabled'}></td><td><input class="reason-input" type="text" data-prod-key="obs" placeholder="Observações" value="${esc(r.obs)}" ${admin?'':'disabled'}></td></tr>`).join('');
  const running=rows.filter(r=>String(r.rodara)==='Sim').length,stopped=rows.filter(r=>String(r.rodara)==='Não').length,pending=rows.length-running-stopped,total=rows.reduce((a,r)=>a+(Number(r.production)||0),0);
- $('prod-total').textContent=String(rows.length);$('prod-running').textContent=String(running);$('prod-stopped').textContent=String(stopped);$('prod-pending').textContent=String(pending);$('prod-quantity').textContent=total.toLocaleString('pt-BR',{maximumFractionDigits:2});
+ $('prod-total').textContent=String(rows.length);$('prod-running').textContent=String(running);$('prod-stopped').textContent=String(stopped);$('prod-pending').textContent=String(pending);$('prod-quantity').textContent=total.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
  $('production-summary').textContent=`${running} equipe(s) com previsão de rodar · ${stopped} equipe(s) sem operação · ${pending} equipe(s) sem check-in.`;$('production-running-bar').style.width=(running/rows.length*100)+'%';
  $('production-save-info').textContent=rows.some(r=>r.updatedAt)?'Há registros salvos para esta data.':'Preencha as informações e clique em “Salvar produção do dia”.';
 }
@@ -1549,6 +1548,8 @@ body:not(.admin-mode) #page-adequacao .adequacao-table [data-delete-adequacao]{d
 body:not(.admin-mode) #page-adequacao .editcell{pointer-events:auto!important;opacity:1!important}
 </style>
 </body></html>
+
+
 
 
 
