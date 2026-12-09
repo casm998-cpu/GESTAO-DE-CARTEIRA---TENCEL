@@ -1,4 +1,5 @@
-[index_gestao_obras_pendencias_melhorado.html](https://github.com/user-attachments/files/36123093/index_gestao_obras_pendencias_melhorado.html)[Uploading index_gestao_obras_pendenci<!doctype html>
+[index_saude_sistema_tencel.html](https://github.com/user-attachments/files/36127545/index_saude_sistema_tencel.html)
+<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de carteira Tencel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -100,6 +101,12 @@ td.actions{position:sticky;right:0;background:#fff}
 .projects-table .column-filters .date-filter{display:flex;flex-direction:column;gap:4px;min-width:115px}
 .projects-table .column-filters .date-filter select{font-size:9px}
 .table-load-more{display:flex;justify-content:center;align-items:center;padding:10px;color:var(--muted);font-size:11px}.table-load-more button{padding:8px 14px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font-weight:700;cursor:pointer}.table-load-more button:hover{border-color:#ed7416}
+
+.health-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#page-health .kpi .value{overflow-wrap:anywhere}
+#page-health a{color:#d96b12;font-weight:650}
+@media(max-width:850px){.health-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.health-grid{grid-template-columns:1fr}}
 </style>
 <style>
 /* Identificação visual dos projetos por situação */
@@ -183,6 +190,19 @@ body:not(.admin-mode) #adequacao-form,body:not(.admin-mode) #page-adequacao .ade
 .summary-filters th{background:#fff7f0!important;padding:5px 6px!important}
 .summary-filters select{width:100%;min-width:0;height:30px;padding:4px;font-size:10px}
 .summary-filters select[multiple]:focus{height:auto;min-height:105px;position:relative;z-index:20}
+/* Produção diária */
+#page-production .production-controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:14px}
+#page-production .production-controls>div{min-width:190px;flex:1}
+#page-production .production-table{min-width:1000px}
+#page-production .production-table input,#page-production .production-table select{min-width:105px;padding:7px;border:1px solid var(--line);border-radius:6px}
+#page-production .production-table .reason-input{min-width:220px;width:100%}
+#page-production .production-table .production-input{width:120px}
+#page-production .production-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+#page-health .usage-card{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff}
+#page-health .usage-card strong{display:block;font-size:22px;color:#ed7416;margin:4px 0}
+#page-health .usage-card .progress{height:10px}
+#page-health .usage-card .progress i{width:0;transition:width .2s}
+@media(max-width:650px){#page-production .production-kpis{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head><body>
 <header><div class="brand-lockup"><img class="brand-logo" src="data:image/png;base64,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" alt="Logo Tencel Engenharia"><div><h1>Gestão de carteira Tencel</h1><div class="subtitle">Painel integrado de carteira, programação, pendências, execução e metas</div></div></div><div class="header-right"><div id="updated">Aguardando planilha Excel</div><div>Gestão operacional e gerencial</div></div></header>
@@ -202,7 +222,7 @@ body:not(.admin-mode) #adequacao-form,body:not(.admin-mode) #page-adequacao .ade
 <button class="service-tab works" data-service="Obras RD">Obras RD <span id="count-works">0</span></button>
 </div>
 <nav>
-<button class="active" data-page="overview">Visão geral</button><button data-page="programming">Programação</button><button data-page="pending">Pendências</button><button data-page="execution">Execução</button><button data-page="finalizing">Projetos por ciclo</button><button data-page="targets">Metas e prazos</button><button data-page="projects">Carteira de projetos</button><button data-page="finance">Controle financeiro</button><button data-page="adequacao">Adequação de material</button>
+<button class="active" data-page="overview">Visão geral</button><button data-page="programming">Programação</button><button data-page="pending">Pendências</button><button data-page="execution">Execução</button><button data-page="finalizing">Projetos por ciclo</button><button data-page="targets">Metas e prazos</button><button data-page="projects">Carteira de projetos</button><button data-page="finance">Controle financeiro</button><button data-page="adequacao">Adequação de material</button><button data-page="production">Produção diária</button><button data-page="health" id="healthNav" style="display:none">Saúde do sistema 🔒</button>
 </nav>
 <section class="filters">
 <div><label>PESQUISA LIVRE</label><input id="q" placeholder="Projeto, cidade ou observação"></div>
@@ -399,11 +419,81 @@ body:not(.admin-mode) #adequacao-form,body:not(.admin-mode) #page-adequacao .ade
   <div class="tabletop"><div><h3>Controle de adequação de material</h3><span class="small muted" id="am-count">0 projetos</span></div></div>
   <div class="tablewrap"><table class="adequacao-table"><thead><tr><th>Projeto</th><th>Tipo de obra</th><th>Status SGO</th><th>PI</th><th>Data de conclusão</th><th>Adequado?</th><th>RFI?</th><th>Data de adequação</th><th>Observações</th></tr></thead><tbody id="adequacao-table-body"></tbody></table></div>
  </div>
+</section>
+<section class="page" id="page-production">
+ <div class="panel" style="margin-bottom:13px">
+  <div class="tabletop" style="padding:0 0 12px"><div><h2 style="margin:0">Produção diária</h2><span class="small muted">Acompanhamento diário das equipes e registro de produção.</span></div><span class="tag blue" id="production-access">Consulta</span></div>
+  <div class="production-controls">
+   <div><label for="production-date">DATA DA PRODUÇÃO</label><input type="date" id="production-date"></div>
+   <div><label>REFERÊNCIA</label><div class="small muted" style="padding:9px 0">Registros separados por equipe e data.</div></div>
+   <div style="flex:0 0 auto"><button type="button" id="production-save">Salvar produção do dia</button></div>
+  </div>
+  <div class="small muted" id="production-save-info">As alterações serão compartilhadas com os demais usuários após confirmação do Supabase.</div>
+ </div>
+ <div class="kpis production-kpis">
+  <div class="kpi"><div class="name">EQUIPES CADASTRADAS</div><div class="value" id="prod-total">8</div><div class="detail">Equipes acompanhadas</div></div>
+  <div class="kpi"><div class="name">VÃO RODAR</div><div class="value" id="prod-running">0</div><div class="detail">Equipes previstas para operar</div></div>
+  <div class="kpi"><div class="name">NÃO VÃO RODAR</div><div class="value" id="prod-stopped">0</div><div class="detail">Com motivo registrado</div></div>
+  <div class="kpi"><div class="name">SEM CHECK-IN</div><div class="value" id="prod-pending">8</div><div class="detail">Aguardando confirmação</div></div>
+  <div class="kpi"><div class="name">PRODUÇÃO INFORMADA</div><div class="value" id="prod-quantity">0</div><div class="detail">Soma das quantidades do dia</div></div>
+ </div>
+ <div class="panel" style="margin-bottom:13px"><h3>Resumo das equipes</h3><div id="production-summary" class="small muted">Selecione a data para visualizar os registros.</div><div class="progress" style="height:12px;margin-top:12px"><i id="production-running-bar" style="width:0%"></i></div></div>
+ <div class="panel tablepanel">
+  <div class="tabletop"><div><h3>Registro por equipe</h3><span class="small muted">Informe se a equipe irá rodar. Se marcar “Não”, o motivo será obrigatório.</span></div></div>
+  <div class="tablewrap"><table class="production-table"><thead><tr><th>Equipe</th><th>Vai rodar?</th><th>Produção (quantidade)</th><th>Unidade</th><th>Motivo se não rodar</th><th>Observações</th></tr></thead><tbody id="production-table-body"></tbody></table></div>
+ </div>
+ <p class="small muted" style="margin-top:10px">A edição e o salvamento seguem a regra de acesso administrativo já aplicada ao restante da carteira. Usuários sem login podem consultar os registros.</p>
+</section>
+<section class="page" id="page-health">
+ <div class="panel" style="padding:16px;margin-bottom:12px">
+  <div class="tabletop" style="padding:0 0 12px"><div><h2 style="margin:0">Saúde do sistema</h2><span class="small muted">Painel administrativo restrito à conta administradora.</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="healthRefresh" type="button" class="secondary">↻ Atualizar diagnóstico</button><button id="healthBackup" type="button">⬇ Gerar backup JSON</button></div></div>
+  <div id="health-access-note" class="notice">Informações operacionais e diagnóstico da conexão.</div>
+ </div>
+ <div class="grid kpis health-grid">
+  <div class="panel kpi"><div class="name">CONEXÃO COM SUPABASE</div><div class="value" id="health-connection">Verificando...</div><div class="detail" id="health-connection-detail">Teste de leitura do banco</div></div>
+  <div class="panel kpi"><div class="name">PROJETOS NA CARTEIRA</div><div class="value" id="health-projects">—</div><div class="detail">Registros carregados nesta sessão</div></div>
+  <div class="panel kpi"><div class="name">PENDÊNCIAS</div><div class="value" id="health-pendencias">—</div><div class="detail">Registros independentes</div></div>
+  <div class="panel kpi"><div class="name">ADEQUAÇÃO DE MATERIAL</div><div class="value" id="health-adequacao">—</div><div class="detail">Registros na tabela independente</div></div>
+  <div class="panel kpi"><div class="name">ÚLTIMA ATUALIZAÇÃO NA NUVEM</div><div class="value" id="health-last-sync" style="font-size:17px">—</div><div class="detail" id="health-last-sync-detail">Data registrada pelo Supabase</div></div>
+  <div class="panel kpi"><div class="name">ÚLTIMO BACKUP NESTE NAVEGADOR</div><div class="value" id="health-last-backup" style="font-size:17px">Não registrado</div><div class="detail">O backup é baixado manualmente pelo administrador</div></div>
+ </div>
+ <div class="panel" style="padding:16px;margin-top:12px">
+  <div class="tabletop" style="padding:0 0 12px"><div><h3 style="margin:0">Armazenamento e limites do plano</h3><span class="small muted">Consumo atual consultado no banco; limites de referência do plano Free.</span></div><button type="button" class="secondary" id="healthUsageRefresh">Atualizar armazenamento</button></div>
+  <div class="grid" style="margin-bottom:0">
+   <div class="usage-card"><span class="small muted">BANCO DE DADOS</span><strong id="health-db-used">Aguardando configuração</strong><span class="small muted" id="health-db-limit">Limite de referência: 500 MB</span><div class="progress"><i id="health-db-bar"></i></div><span class="small muted" id="health-db-pct">—</span></div>
+   <div class="usage-card"><span class="small muted">ARMAZENAMENTO DE ARQUIVOS</span><strong id="health-storage-used">Aguardando configuração</strong><span class="small muted" id="health-storage-limit">Limite de referência: 1 GB</span><div class="progress"><i id="health-storage-bar"></i></div><span class="small muted" id="health-storage-pct">—</span></div>
+  </div>
+  <div class="metricrows" style="margin-top:12px">
+   <div class="metric"><strong>5 GB</strong><span>Egress / transferência incluída no Free. O consumo mensal deve ser conferido no painel Usage.</span></div>
+   <div class="metric"><strong>50.000</strong><span>Usuários ativos mensais incluídos no Free (MAU).</span></div>
+  </div>
+  <div class="notice" id="health-usage-note" style="margin:12px 0 0">Para habilitar os números reais de banco e arquivos, execute o SQL complementar fornecido com esta atualização. A função é restrita ao UID administrador.</div>
+ </div>
+ <div class="grid two" style="margin-top:12px">
+  <div class="panel" style="padding:16px"><h3>Monitoramento dos serviços</h3><p class="small muted">O site está hospedado no GitHub Pages e os dados compartilhados ficam no Supabase.</p><div class="metricrows"><div class="metric"><strong>GitHub Pages</strong><span>Hospedagem da interface</span><p><a href="https://github.com/casm998-cpu/GESTAO-DE-CARTEIRA---TENCEL" target="_blank" rel="noopener">Abrir repositório</a></p></div><div class="metric"><strong>Supabase</strong><span>Banco de dados e sincronização</span><p><a href="https://supabase.com/dashboard/project/vwkobravgjcirpodeldt" target="_blank" rel="noopener">Abrir painel do projeto</a></p></div></div></div>
+  <div class="panel" style="padding:16px"><h3>Limites do plano gratuito</h3><p class="small muted">Banco de dados e arquivos são consultados no painel acima. Egress, requisições de API, disponibilidade e status de pausa devem ser conferidos no painel Usage do Supabase.</p><ul class="small"><li>Database Size e Storage Usage.</li><li>Egress / transferência de dados.</li><li>API Requests e disponibilidade do projeto.</li><li>Alertas de limite e status de pausa.</li></ul><p class="small"><strong>Importante:</strong> tamanho do banco, tráfego e armazenamento não são estimados aqui para evitar apresentar números incorretos.</p></div>
+ </div>
+ <div class="panel" style="padding:16px;margin-top:12px"><h3>Rotina de proteção</h3><div class="metricrows"><div class="metric"><strong>Backup manual</strong><span>Use “Gerar backup JSON” semanalmente e guarde o arquivo fora do navegador.</span></div><div class="metric"><strong>Revisão mensal</strong><span>Confira o consumo do Supabase e o status do GitHub Pages.</span></div></div><div id="health-status-message" class="small muted" style="margin-top:12px">Aguardando diagnóstico.</div></div>
 </section></div>
 <p class="small muted" style="margin:13px 3px">Carteira compartilhada: os dados são carregados e armazenados no Supabase. As alterações feitas pelo administrador são sincronizadas para os demais usuários. Exporte uma cópia Excel periodicamente como backup.</p>
 </main>
 <script>
-let data=[], metas=[], manualPendencias=[], adequacaoMateriais=[], chartRefs={}, pendingCharts={}; const $=id=>document.getElementById(id);
+let data=[], metas=[], manualPendencias=[], adequacaoMateriais=[], producaoDiaria=[], chartRefs={}, pendingCharts={}; const $=id=>document.getElementById(id);
+const productionTeams=['APAU030M','APAU031M','APAU032M','APAU033M','APAU042M','APAU043M','APAV030M','APAV031M'];
+const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+function renderProductionDaily(){
+ const dateEl=$('production-date');if(!dateEl)return;if(!dateEl.value)dateEl.value=todayISO();
+ const day=dateEl.value,rows=productionTeams.map(team=>producaoDiaria.find(x=>x.team===team&&x.date===day)||{team,date:day,rodara:'',production:'',unit:'unid.',reason:'',obs:''});
+ const admin=!!window.__tencelIsAdmin;$('production-access').textContent=admin?'Edição administrativa':'Somente consulta';$('production-save').style.display=admin?'':'none';
+ const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+ $('production-table-body').innerHTML=rows.map((r,i)=>`<tr data-production-row="${i}"><td><strong>${r.team}</strong></td><td><select data-prod-key="rodara" ${admin?'':'disabled'}><option value="">Selecione</option><option value="Sim" ${String(r.rodara)==='Sim'?'selected':''}>Sim</option><option value="Não" ${String(r.rodara)==='Não'?'selected':''}>Não</option></select></td><td><input class="production-input" type="number" min="0" step="any" data-prod-key="production" value="${esc(r.production)}" ${admin?'':'disabled'}></td><td><input type="text" data-prod-key="unit" value="${esc(r.unit||'unid.')}" ${admin?'':'disabled'}></td><td><input class="reason-input" type="text" data-prod-key="reason" placeholder="Obrigatório se não for rodar" value="${esc(r.reason)}" ${admin?'':'disabled'}></td><td><input class="reason-input" type="text" data-prod-key="obs" placeholder="Observações" value="${esc(r.obs)}" ${admin?'':'disabled'}></td></tr>`).join('');
+ const running=rows.filter(r=>String(r.rodara)==='Sim').length,stopped=rows.filter(r=>String(r.rodara)==='Não').length,pending=rows.length-running-stopped,total=rows.reduce((a,r)=>a+(Number(r.production)||0),0);
+ $('prod-total').textContent=String(rows.length);$('prod-running').textContent=String(running);$('prod-stopped').textContent=String(stopped);$('prod-pending').textContent=String(pending);$('prod-quantity').textContent=total.toLocaleString('pt-BR',{maximumFractionDigits:2});
+ $('production-summary').textContent=`${running} equipe(s) com previsão de rodar · ${stopped} equipe(s) sem operação · ${pending} equipe(s) sem check-in.`;$('production-running-bar').style.width=(running/rows.length*100)+'%';
+ $('production-save-info').textContent=rows.some(r=>r.updatedAt)?'Há registros salvos para esta data.':'Preencha as informações e clique em “Salvar produção do dia”.';
+}
+$('production-date')?.addEventListener('change',renderProductionDaily);
+document.addEventListener('click',async e=>{if(e.target?.id!=='production-save')return;if(!window.__tencelIsAdmin){alert('Somente o administrador pode registrar a produção.');return;}const day=$('production-date').value||todayISO(),tbody=$('production-table-body'),rows=[];for(const tr of tbody.querySelectorAll('tr[data-production-row]')){const team=productionTeams[Number(tr.dataset.productionRow)],v={team,date:day};tr.querySelectorAll('[data-prod-key]').forEach(el=>v[el.dataset.prodKey]=el.value.trim());if(!v.rodara){alert('Informe se a equipe '+team+' irá rodar ou não.');tr.querySelector('[data-prod-key="rodara"]')?.focus();return;}if(v.rodara==='Não'&&!v.reason){alert('Informe o motivo para a equipe '+team+' que não irá rodar.');tr.querySelector('[data-prod-key="reason"]')?.focus();return;}if(v.production!==''&&(!Number.isFinite(Number(v.production))||Number(v.production)<0)){alert('Informe uma quantidade válida para a equipe '+team+'.');return;}v.updatedAt=new Date().toISOString();rows.push(v);}const previous=[...producaoDiaria];producaoDiaria=producaoDiaria.filter(x=>x.date!==day).concat(rows);const btn=e.target;btn.disabled=true;btn.textContent='Salvando...';try{const ok=await persistLocal();if(!ok)throw new Error('O Supabase não confirmou a gravação.');renderProductionDaily();$('production-save-info').textContent='Produção de '+new Date(day+'T00:00:00').toLocaleDateString('pt-BR')+' salva e compartilhada.';}catch(err){producaoDiaria=previous;renderProductionDaily();alert('Não foi possível salvar a produção: '+(err.message||err));}finally{btn.disabled=false;btn.textContent='Salvar produção do dia';}});
 // Renderização progressiva: mantém todos os registros e reduz a quantidade de linhas simultâneas no navegador.
 const tablePageLimits={alltable:100,progtable:100,exectable:100,financeTable:100};
 let filterOptionsDirty=true,operationalFilterOptionsDirty=true,cycleOptionsDirty=true,statusSGOOptionsDirty=true,operationalFilterOptions={},searchDebounceTimer=null;
@@ -777,7 +867,7 @@ $('pending-table-body')?.addEventListener('click',async e=>{
  const previous=[...manualPendencias];manualPendencias.splice(i,1);renderManualPendencias();
  const ok=await persistLocal();if(!ok){manualPendencias=previous;renderManualPendencias();alert('A exclusão não foi confirmada no Supabase. A pendência foi restaurada.');}
 });
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('page-'+b.dataset.page).classList.add('active');requestAnimationFrame(refreshVisibleCharts)});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(b.dataset.page==='health'&&!window.__tencelIsAdmin){alert('A aba Saúde do sistema é restrita ao administrador.');return;}document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('page-'+b.dataset.page).classList.add('active');if(b.dataset.page==='health')window.__tencelRenderHealth?.();if(b.dataset.page==='production')renderProductionDaily();requestAnimationFrame(refreshVisibleCharts)});
 $('export').onclick=()=>{let d=filtered();if(!d.length){alert('Não há registros para exportar.');return}let keys=['project','city','pi','reg','days','deadline','doneDate','cycle','photos','status','budget','asbuilt','obs'];let labels=['PROJETO','CIDADE','PI','DATA REGULATÓRIA','DIAS RESTANTES','PRAZO','DATA DE CONCLUSÃO','CICLO','FOTOS ANEXADAS?','SITUAÇÃO','VALOR ORÇADO','VALOR AS BUILT','OBS'];let csv=[labels,...d.map(r=>keys.map(k=>k==='days'?daysRemainingFormula(r):k==='deadline'?deadlineFormula(r):str(get(r,k))))].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='carteira_filtrada.csv';a.click();URL.revokeObjectURL(url)};
 
 const fieldNames={type:'TIPO DE SERVIÇO',statusSGO:'STATUS SGO',project:'PROJETO',proj:'PROJ',reference:'REFERÊNCIA',city:'CIDADE',pi:'PI',reg:'DATA REGULATÓRIA',deadline:'PRAZO',doneDate:'DATA DE CONCLUSÃO',cycle:'CICLO',photos:'FOTOS ANEXADAS?',status:'SITUAÇÃO',obs:'OBSERVAÇÃO',budget:'VALOR ORÇ.',asbuilt:'VALOR AS BUILT'};
@@ -1049,11 +1139,69 @@ $('exportXlsx').onclick=()=>{
    window.__tencelIsAdmin = isAdmin;
    loginBtn.style.display = isAdmin ? 'none' : '';
    logoutBtn.style.display = isAdmin ? '' : 'none';
+   const healthNav=document.getElementById('healthNav');
+   if(healthNav) healthNav.style.display=isAdmin?'':'none';
+   if(!isAdmin && document.getElementById('page-health')?.classList.contains('active')){
+     document.getElementById('page-health').classList.remove('active');
+     document.getElementById('page-overview')?.classList.add('active');
+     document.querySelector('nav button[data-page="health"]')?.classList.remove('active');
+     document.querySelector('nav button[data-page="overview"]')?.classList.add('active');
+   }
    document.body.classList.toggle('admin-mode',isAdmin);
+   if(typeof renderProductionDaily==='function') renderProductionDaily();
    const hint=document.getElementById('saveInfo');
    if(hint && !isAdmin) hint.textContent='Modo consulta: somente o administrador autorizado pode editar a carteira.';
    if(hint && isAdmin) hint.textContent='Edição habilitada · salvamento automático no banco de dados.';
  };
+ const healthEl=id=>document.getElementById(id);
+ const showHealth=(id,value)=>{const el=healthEl(id);if(el)el.textContent=value;};
+ const formatBytes=bytes=>{const n=Number(bytes)||0;if(n<1024)return n+' B';const u=['KB','MB','GB','TB'];let v=n/1024,i=0;while(v>=1024&&i<u.length-1){v/=1024;i++;}return v.toLocaleString('pt-BR',{maximumFractionDigits:2})+' '+u[i]};
+ const setUsage=(prefix,used,limit)=>{const pct=limit>0?used/limit*100:0;showHealth('health-'+prefix+'-used',formatBytes(used));showHealth('health-'+prefix+'-limit','Limite de referência: '+formatBytes(limit));showHealth('health-'+prefix+'-pct',pct.toLocaleString('pt-BR',{maximumFractionDigits:1})+'% utilizado');const bar=healthEl('health-'+prefix+'-bar');if(bar)bar.style.width=Math.min(100,Math.max(0,pct))+'%';};
+ const refreshStorageUsage=async()=>{if(!isAdmin||!client)return;showHealth('health-usage-note','Consultando consumo real no Supabase...');try{const {data:usage,error}=await client.rpc('tencel_admin_storage_usage');if(error)throw error;if(!usage||usage.database_bytes==null||usage.storage_bytes==null)throw new Error('A função retornou dados incompletos.');setUsage('db',Number(usage.database_bytes),500*1024*1024);setUsage('storage',Number(usage.storage_bytes),1024*1024*1024);showHealth('health-usage-note','Consumo real consultado em '+new Date().toLocaleString('pt-BR')+'. Limites de referência Free: banco 500 MB e arquivos 1 GB. Egress e demais métricas mensais são conferidos em Usage no painel Supabase. O Storage exibido é o uso instantâneo; a cobrança pode considerar a média do período.');}catch(err){showHealth('health-usage-note','Não foi possível consultar o consumo real. Execute o arquivo SQL complementar no SQL Editor do Supabase e tente novamente. Detalhe: '+(err?.message||String(err)));}};
+ const renderSystemHealth=async()=>{
+   if(!isAdmin){setStatus('Acesso negado','A aba Saúde do sistema é exclusiva do administrador.');return;}
+   showHealth('health-connection','Verificando...');
+   showHealth('health-status-message','Executando teste de leitura no Supabase...');
+   showHealth('health-projects',String(Array.isArray(data)?data.length:0));
+   showHealth('health-pendencias',String(Array.isArray(manualPendencias)?manualPendencias.length:0));
+   showHealth('health-adequacao',String(Array.isArray(adequacaoMateriais)?adequacaoMateriais.length:0));
+   const lastBackup=localStorage.getItem('tencel_health_last_backup');
+   showHealth('health-last-backup',lastBackup?new Date(lastBackup).toLocaleString('pt-BR'):'Não registrado');
+   try{
+     if(!client)throw new Error('Cliente Supabase ainda não inicializado.');
+     const {data:row,error}=await client.from('carteira_state').select('id,updated_at').eq('id',1).maybeSingle();
+     if(error)throw error;
+     const {count,error:countError}=await client.from('adequacao_material').select('id',{count:'exact',head:true});
+     if(countError)throw countError;
+     showHealth('health-connection','Conectado');
+     showHealth('health-connection-detail','Leitura do banco confirmada agora');
+     showHealth('health-adequacao',String(count??adequacaoMateriais.length));
+     const stamp=row?.updated_at?new Date(row.updated_at):null;
+     showHealth('health-last-sync',stamp&&!Number.isNaN(stamp.getTime())?stamp.toLocaleDateString('pt-BR'):'Sem registro');
+     showHealth('health-last-sync-detail',stamp&&!Number.isNaN(stamp.getTime())?stamp.toLocaleTimeString('pt-BR'):'A linha principal ainda não possui atualização');
+     showHealth('health-status-message','Diagnóstico concluído em '+new Date().toLocaleString('pt-BR')+'. Os dados foram consultados sem realizar alterações.');
+     await refreshStorageUsage();
+   }catch(err){
+     showHealth('health-connection','Atenção');
+     showHealth('health-connection-detail','Falha no teste de leitura');
+     showHealth('health-status-message','Não foi possível concluir o diagnóstico: '+(err?.message||String(err)));
+   }
+ };
+ window.__tencelRenderHealth=renderSystemHealth;
+ const downloadSystemBackup=()=>{
+   if(!isAdmin){alert('Somente o administrador pode gerar o backup.');return;}
+   const payload={sistema:'Gestão de Carteira Tencel',geradoEm:new Date().toISOString(),data,metas,pendenciasManuais:manualPendencias,adequacaoMateriais,producaoDiaria};
+   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+   const url=URL.createObjectURL(blob);const a=document.createElement('a');
+   a.href=url;a.download='backup_gestao_carteira_tencel_'+new Date().toISOString().slice(0,10)+'.json';
+   document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+   const now=new Date().toISOString();try{localStorage.setItem('tencel_health_last_backup',now);}catch(e){}
+   showHealth('health-last-backup',new Date(now).toLocaleString('pt-BR'));
+   showHealth('health-status-message','Backup JSON gerado neste navegador. Confirme que o arquivo foi baixado e guarde-o em local seguro.');
+ };
+ document.getElementById('healthRefresh')?.addEventListener('click',renderSystemHealth);
+ document.getElementById('healthUsageRefresh')?.addEventListener('click',refreshStorageUsage);
+ document.getElementById('healthBackup')?.addEventListener('click',downloadSystemBackup);
  const guardSelector = '.editcell,[data-delete],[data-row][data-key],[data-finance-row],[data-asbuilt-row],#file,#bulkFile,#bulkImport,#asbuiltBulkApply,#addProject,#saveNewProject,#saveLocal,#saveFinalizing,#resetPortfolio,#am-add,[data-delete-adequacao]';
  const deny = e => {
    const target=e.target && e.target.closest ? e.target.closest(guardSelector) : null;
@@ -1086,7 +1234,7 @@ $('exportXlsx').onclick=()=>{
    if(row && row.payload){
      const payload=row.payload;
      data=normalizeEmptyDates(Array.isArray(payload.data)?payload.data:[]);
-     metas=Array.isArray(payload.metas)?payload.metas:[]; manualPendencias=Array.isArray(payload.pendenciasManuais)?payload.pendenciasManuais:[];
+     metas=Array.isArray(payload.metas)?payload.metas:[]; manualPendencias=Array.isArray(payload.pendenciasManuais)?payload.pendenciasManuais:[]; producaoDiaria=Array.isArray(payload.producaoDiaria)?payload.producaoDiaria:[];
      // Recupera a cópia antiga do navegador SOMENTE para o administrador quando a nuvem ainda está vazia.
      // Isso evita perder a carteira que já havia sido importada localmente antes da integração.
      if(isAdmin && data.length===0 && localStorage.getItem('centralGestaoObrasRD_reset_v1')!=='1'){
@@ -1109,12 +1257,13 @@ $('exportXlsx').onclick=()=>{
      }
      // A resposta da nuvem precisa também alternar os painéis da interface.
      // Sem isso, os contadores são atualizados, mas #app continua oculto e #noData permanece visível.
-     const hasProjects = data.length > 0 || adequacaoMateriais.length > 0 || manualPendencias.length > 0;
+     const hasProjects = data.length > 0 || adequacaoMateriais.length > 0 || manualPendencias.length > 0 || producaoDiaria.length > 0;
      document.getElementById('noData').style.display = hasProjects ? 'none' : 'block';
-     document.getElementById('app').style.display = hasProjects ? 'block' : 'none';
+     document.getElementById('app').style.display = 'block';
      if(typeof refreshFilters==='function') refreshFilters();
      if(typeof updateServiceCounts==='function') updateServiceCounts();
      if(typeof render==='function') render();
+     renderProductionDaily();
      const when=row.updated_at?new Date(row.updated_at).toLocaleString('pt-BR'):'';
      if(hasProjects) document.getElementById('updated').textContent='Carteira atualizada em '+(when||new Date().toLocaleString('pt-BR'));
      setStatus(hasProjects?'Carteira sincronizada com o Supabase':'Banco conectado',hasProjects?(when?'Última atualização: '+when:'Dados carregados.'):'A carteira na nuvem está vazia. Entre como administrador e importe a planilha ou recupere os dados locais.');
@@ -1122,7 +1271,7 @@ $('exportXlsx').onclick=()=>{
      data=[]; metas=[];
      const hasAdequacao=adequacaoMateriais.length>0 || manualPendencias.length>0;
      document.getElementById('noData').style.display=hasAdequacao?'none':'block';
-     document.getElementById('app').style.display=hasAdequacao?'block':'none';
+     document.getElementById('app').style.display='block';
      if(typeof render==='function') render();
      if(typeof renderAdequacao==='function') renderAdequacao();
      setStatus('Banco conectado',hasAdequacao?'A aba de adequação está disponível para edição pública.':'A carteira está vazia. Importe a planilha usando a conta administradora.');
@@ -1136,7 +1285,7 @@ $('exportXlsx').onclick=()=>{
    // Serializa as gravações e monta o payload quando cada gravação chega à fila,
    // evitando que uma gravação antiga sobrescreva uma inclusão recente da aba Adequação.
    saveQueue=saveQueue.then(async()=>{
-     const payload={data,metas,pendenciasManuais:manualPendencias,adequacaoMateriais};
+     const payload={data,metas,pendenciasManuais:manualPendencias,adequacaoMateriais,producaoDiaria};
      try{
        localStorage.setItem('centralGestaoObrasRD_v2',JSON.stringify(data));
        localStorage.setItem('centralGestaoObrasRD_cloud_backup_v1',JSON.stringify(payload));
@@ -1225,14 +1374,16 @@ $('exportXlsx').onclick=()=>{
        if(isAdmin) return;
        const p=payload.new?.payload;
        if(!p) return;
-       data=Array.isArray(p.data)?normalizeEmptyDates(p.data):[]; metas=Array.isArray(p.metas)?p.metas:[]; manualPendencias=Array.isArray(p.pendenciasManuais)?p.pendenciasManuais:[]; adequacaoMateriais=Array.isArray(p.adequacaoMateriais)?p.adequacaoMateriais:[];
-       const hasProjects=data.length>0||adequacaoMateriais.length>0||manualPendencias.length>0;
+       data=Array.isArray(p.data)?normalizeEmptyDates(p.data):[]; metas=Array.isArray(p.metas)?p.metas:[]; manualPendencias=Array.isArray(p.pendenciasManuais)?p.pendenciasManuais:[]; adequacaoMateriais=Array.isArray(p.adequacaoMateriais)?p.adequacaoMateriais:[]; producaoDiaria=Array.isArray(p.producaoDiaria)?p.producaoDiaria:[];
+       if(document.getElementById('page-production')?.classList.contains('active'))renderProductionDaily();
+       const hasProjects=data.length>0||adequacaoMateriais.length>0||manualPendencias.length>0||producaoDiaria.length>0;
        document.getElementById('noData').style.display=hasProjects?'none':'block';
-       document.getElementById('app').style.display=hasProjects?'block':'none';
+       document.getElementById('app').style.display='block';
        if(typeof refreshFilters==='function') refreshFilters();
        if(typeof updateServiceCounts==='function') updateServiceCounts();
        if(typeof render==='function') render();
        if(typeof renderAdequacao==='function') renderAdequacao();
+       renderProductionDaily();
        setStatus('Carteira atualizada em tempo real','As alterações mais recentes já estão disponíveis.');
      }).subscribe();
      adequacaoRealtime=client.channel('adequacao-material-sync').on('postgres_changes',{event:'*',schema:'public',table:'adequacao_material'},async()=>{try{await loadAdequacaoPublica();}catch(e){console.warn('Falha ao sincronizar adequação:',e);}});
@@ -1379,4 +1530,10 @@ body:not(.admin-mode) #page-adequacao .editcell{pointer-events:auto!important;op
 
 
 
-as_melhorado.html…]()
+
+
+
+
+
+
+
