@@ -1,4 +1,5 @@
-[index_gestao_carteira_tencel_melhorias_atualizado.html](https://github.com/user-attachments/files/36128337/index_gestao_carteira_tencel_melhorias_atualizado.html)<!doctype html>
+[index_gestao_carteira_tencel_melhorias_atualizado.html](https://github.com/user-attachments/files/36128374/index_gestao_carteira_tencel_melhorias_atualizado.html)
+<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de Carteira Tencel</title>\n<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ed7416'/%3E%3Cpath d='M13 19a5 5 0 0 1 5-5h29a4 4 0 0 1 4 4v4H18a5 5 0 0 0-5 5v-8Z' fill='white'/%3E%3Crect x='10' y='21' width='44' height='32' rx='6' fill='white'/%3E%3Cpath d='M10 28a5 5 0 0 1 5-5h34a5 5 0 0 1 5 5v2H10v-2Z' fill='%23f7b36f'/%3E%3Cpath d='M40 34h14v11H40a5.5 5.5 0 0 1 0-11Z' fill='%23171717'/%3E%3Ccircle cx='42' cy='39.5' r='1.8' fill='white'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1548,14 +1549,6 @@ body:not(.admin-mode) #page-adequacao .adequacao-table [data-delete-adequacao]{d
 body:not(.admin-mode) #page-adequacao .editcell{pointer-events:auto!important;opacity:1!important}
 </style>
 </body></html>
-
-
-
-
-
-
-
-
 
 
 
