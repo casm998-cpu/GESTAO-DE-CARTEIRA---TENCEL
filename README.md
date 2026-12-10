@@ -1,4 +1,4 @@
-[index_gestao_tencel_melhorias_adequacao_producao (1).html](https://github.com/user-attachments/files/36187491/index_gestao_tencel_melhorias_adequacao_producao.1.html)<!doctype html>
+[index_gestao_tencel_adequacao_corrigido_salvamento.html](https://github.com/user-attachments/files/36187592/index_gestao_tencel_adequacao_corrigido_salvamento.html)<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de Carteira Tencel</title>\n
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -805,7 +805,7 @@ function renderAdequacao(){
  const body=$('adequacao-table-body');if(!body)return;
  const statusSelect=$('am-status');if(statusSelect){const old=statusSelect.value;statusSelect.innerHTML=adequateStatusOptions(old);statusSelect.value=old;}
  const rows=adequacaoMateriais;
- const counts={adequate:rows.filter(r=>norm(r.adequate)==='sim').length,rfi:rows.filter(r=>norm(r.rfi)==='sim').length,works:rows.filter(r=>norm(r.type)==='obras').length,maint:rows.filter(r=>['manutenção','manutencao'].includes(norm(r.type))).length};
+ const counts={adequate:rows.filter(r=>norm(r.adequate)==='SIM').length,rfi:rows.filter(r=>norm(r.rfi)==='SIM').length,works:rows.filter(r=>norm(r.type)==='OBRAS').length,maint:rows.filter(r=>['MANUTENCAO'].includes(norm(r.type))).length};
  $('am-kpi-adequate').textContent=counts.adequate;$('am-kpi-rfi').textContent=counts.rfi;$('am-kpi-works').textContent=counts.works;$('am-kpi-maint').textContent=counts.maint;
  const keys=['project','type','statusSGO','pi','doneDate','adequate','rfi','adequacyDate','obs'];
  keys.forEach(k=>{const el=document.querySelector(`[data-am-filter="${k}"]`);if(!el)return;const selected=[...el.selectedOptions].map(o=>o.value);const values=[...new Set(rows.map(r=>String(r[k]??'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true,sensitivity:'base'}));el.innerHTML=values.map(v=>`<option value="${esc(v)}">${esc(v||'(vazio)')}</option>`).join('');[...el.options].forEach(o=>o.selected=selected.includes(o.value));});
@@ -813,15 +813,15 @@ function renderAdequacao(){
  $('am-count').textContent=visible.length+' de '+rows.length+' projeto(s)';
  body.innerHTML=visible.length?visible.map(r=>{
   const id=esc(r.id||'');const st=norm(r.adequate);
-  const rowClass=st==='sim'?'adequado-sim':(st==='não'||st==='nao')?'adequado-nao':'';
+  const rowClass=st==='SIM'?'adequado-sim':st==='NAO'?'adequado-nao':'';
   return `<tr class="${rowClass}">
    <td><div class="am-project-cell"><input class="editcell" data-am-id="${id}" data-am-key="project" value="${esc(r.project||'')}" aria-label="Projeto"><button type="button" class="secondary" data-delete-adequacao="${id}" title="Excluir projeto">Excluir</button></div></td>
-   <td><select class="editcell" data-am-id="${id}" data-am-key="type"><option value="Manutenção" ${norm(r.type)==='manutenção'?'selected':''}>Manutenção</option><option value="Obras" ${norm(r.type)==='obras'?'selected':''}>Obras</option></select></td>
+   <td><select class="editcell" data-am-id="${id}" data-am-key="type"><option value="Manutenção" ${norm(r.type)==='MANUTENCAO'?'selected':''}>Manutenção</option><option value="Obras" ${norm(r.type)==='OBRAS'?'selected':''}>Obras</option></select></td>
    <td><select class="editcell" data-am-id="${id}" data-am-key="statusSGO">${adequateStatusOptions(r.statusSGO||'')}</select></td>
    <td><input class="editcell" data-am-id="${id}" data-am-key="pi" value="${esc(r.pi||'')}" aria-label="PI"></td>
    <td><input class="editcell" type="date" data-am-id="${id}" data-am-key="doneDate" value="${esc(r.doneDate||'')}"></td>
-   <td><select class="editcell" data-am-id="${id}" data-am-key="adequate"><option value="">Selecione</option><option ${norm(r.adequate)==='sim'?'selected':''}>Sim</option><option ${['não','nao'].includes(norm(r.adequate))?'selected':''}>Não</option></select></td>
-   <td><select class="editcell" data-am-id="${id}" data-am-key="rfi"><option value="">Selecione</option><option ${norm(r.rfi)==='sim'?'selected':''}>Sim</option><option ${['não','nao'].includes(norm(r.rfi))?'selected':''}>Não</option></select></td>
+   <td><select class="editcell" data-am-id="${id}" data-am-key="adequate"><option value="">Selecione</option><option ${norm(r.adequate)==='SIM'?'selected':''}>Sim</option><option ${norm(r.adequate)==='NAO'?'selected':''}>Não</option></select></td>
+   <td><select class="editcell" data-am-id="${id}" data-am-key="rfi"><option value="">Selecione</option><option ${norm(r.rfi)==='SIM'?'selected':''}>Sim</option><option ${norm(r.rfi)==='NAO'?'selected':''}>Não</option></select></td>
    <td><input class="editcell" type="date" data-am-id="${id}" data-am-key="adequacyDate" value="${esc(r.adequacyDate||'')}"></td>
    <td class="obs-cell"><input class="editcell" data-am-id="${id}" data-am-key="obs" value="${esc(r.obs||'')}" aria-label="Observações"></td>
   </tr>`;
@@ -850,12 +850,41 @@ $('am-add')?.addEventListener('click',async()=>{
  }catch(err){console.error(err);alert('Não foi possível salvar o projeto de adequação: '+(err.message||err));}
  finally{button.disabled=false;button.textContent='+ Inserir projeto';}
 });
+function applyAdequacaoRowColor(tr,row){
+ if(!tr||!row)return;
+ tr.classList.remove('adequado-sim','adequado-nao');
+ const status=norm(row.adequate);
+ if(status==='SIM')tr.classList.add('adequado-sim');
+ else if(status==='NAO')tr.classList.add('adequado-nao');
+}
 $('adequacao-table-body')?.addEventListener('change',async e=>{
  const el=e.target.closest('[data-am-id][data-am-key]');if(!el)return;
  const row=adequacaoMateriais.find(x=>String(x.id)===el.dataset.amId);if(!row)return;
- const key=el.dataset.amKey,previous=row[key];row[key]=el.value;
- try{await window.__adequacaoApi.save(row);renderAdequacao();}
- catch(err){row[key]=previous;renderAdequacao();alert('Não foi possível salvar a alteração: '+(err.message||err));}
+ const key=el.dataset.amKey,previous=row[key],nextValue=el.value;
+ if(!window.__adequacaoApi?.isReady()){
+  el.value=previous||'';
+  alert('Não foi possível salvar: o banco de dados ainda não está conectado. Aguarde o status “Banco conectado” e tente novamente.');
+  return;
+ }
+ row[key]=nextValue;
+ const tr=el.closest('tr');
+ if(key==='adequate')applyAdequacaoRowColor(tr,row);
+ el.disabled=true;
+ try{
+  await window.__adequacaoApi.save(row);
+  // Atualiza os indicadores sem reconstruir a linha e perder a seleção recém-salva.
+  const rows=adequacaoMateriais;
+  $('am-kpi-adequate').textContent=rows.filter(r=>norm(r.adequate)==='SIM').length;
+  $('am-kpi-rfi').textContent=rows.filter(r=>norm(r.rfi)==='SIM').length;
+  $('am-kpi-works').textContent=rows.filter(r=>norm(r.type)==='OBRAS').length;
+  $('am-kpi-maint').textContent=rows.filter(r=>norm(r.type)==='MANUTENCAO').length;
+  $('am-bulk-info').textContent='Alteração salva com sucesso.';
+  el.disabled=false;
+ }catch(err){
+  row[key]=previous;
+  renderAdequacao();
+  alert('Não foi possível salvar a alteração no banco de dados. A opção anterior foi restaurada. Detalhe: '+(err.message||err));
+ }
 });
 $('adequacao-table-body')?.addEventListener('click',async e=>{
  const btn=e.target.closest('[data-delete-adequacao]');if(!btn)return;
@@ -1634,6 +1663,9 @@ body:not(.admin-mode) #page-adequacao .adequacao-table [data-delete-adequacao]{d
 body:not(.admin-mode) #page-adequacao .editcell{pointer-events:auto!important;opacity:1!important}
 </style>
 </body></html>
+
+
+
 
 
 
