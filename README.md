@@ -1,4 +1,4 @@
-[index_gestao_carteira_tencel_producao_sem_unidade.html](https://github.com/user-attachments/files/36130294/index_gestao_carteira_tencel_producao_sem_unidade.html)<!doctype html>
+<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de Carteira Tencel</title>\n
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1576,6 +1576,10 @@ body:not(.admin-mode) #page-adequacao .editcell{pointer-events:auto!important;op
 
 
 
+
+
+
+[index_gestao_carteira_tencel_producao_sem_unidade.html](https://github.com/user-attachments/files/36130325/index_gestao_carteira_tencel_producao_sem_unidade.html)
 
 
 
