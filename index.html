@@ -106,6 +106,14 @@ td.actions{position:sticky;right:0;background:#fff}
 #page-health a{color:#d96b12;font-weight:650}
 @media(max-width:850px){.health-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.health-grid{grid-template-columns:1fr}}
+
+/* Ajustes solicitados: fachada sem faixa superior e cabeçalho fixo em Projetos por Ciclo */
+html,body{margin:0;padding:0}body>header{display:flex;width:100%;max-width:none;margin:0;box-sizing:border-box}
+#page-finalizing .tablepanel{overflow:visible}
+#page-finalizing .tablewrap{overflow:visible;max-height:none}
+#page-finalizing .final-table{width:100%;border-collapse:separate;border-spacing:0}
+#page-finalizing .final-table thead th{position:sticky;top:0;z-index:8;background:#222!important;color:#fff!important;box-shadow:0 1px 0 #111}
+#page-finalizing .final-table thead tr.summary-filters th{top:38px;z-index:7;background:#fff7f0!important;color:#42566d!important}
 </style>
 <style>
 /* Identificação visual dos projetos por situação */
@@ -247,7 +255,7 @@ body:not(.admin-mode) #adequacao-form,body:not(.admin-mode) #page-adequacao .ade
 </nav>
 <section class="filters">
 <div><label>PESQUISA LIVRE</label><input id="q" placeholder="Projeto, cidade ou observação"></div>
-<div><label>TIPO DE SERVIÇO</label><select id="f-type"><option value="">Todos</option><option>Manutenção RD</option><option>Obras RD</option><option>Não classificado</option></select></div>
+<div><label>TIPO DE OBRA</label><select id="f-type"><option value="">Todos</option><option>Manutenção RD</option><option>Obras RD</option><option>Não classificado</option></select></div>
 <div><label>CIDADE</label><select id="f-city"><option value="">Todas</option></select></div>
 <div><label>SITUAÇÃO</label><select id="f-status"><option value="">Todas</option></select></div><div><label>STATUS SGO</label><select id="f-statusSGO"><option value="">Todos</option></select></div><div><label>DATA DE CONCLUSÃO</label><input id="f-doneDate" type="date" aria-label="Filtrar por data de conclusão"></div><div><label>TIPO DE PROJETO</label><select id="f-projectType"><option value="">Todos</option></select></div>
 <div><label>REFERÊNCIA</label><select id="f-reference"><option value="">Todas</option></select></div>
@@ -682,7 +690,7 @@ function renderOperationalTable(id,rows){
 }
 document.addEventListener('change',e=>{const f=e.target.closest('[data-op-filter],[data-op-sort]');if(!f)return;const id=f.dataset.opTable||f.dataset.opSort;tablePageLimits[id]=100;const rows=id==='progtable'?lastProgrammingRows:lastExecutionRows;renderOperationalTable(id,rows||[]);});
 let lastProgrammingRows=[],lastExecutionRows=[];
-function render(){dataIndexMap=new Map(data.map((row,index)=>[row,index]));updateServiceCounts();populateIndependentCycleFilters();populateStatusSGOOptions();populatePendingFormOptions();let d=filtered(),n=d.length,executed=d.filter(done),canceled=d.filter(cancel),open=d.filter(isOpen),photos=d.filter(r=>norm(str(get(r,'photos')))==='SIM');
+function render(){dataIndexMap=new Map(data.map((row,index)=>[row,index]));refreshFilters();updateServiceCounts();populateIndependentCycleFilters();populateStatusSGOOptions();populatePendingFormOptions();let d=filtered(),n=d.length,executed=d.filter(done),canceled=d.filter(cancel),open=d.filter(isOpen),photos=d.filter(r=>norm(str(get(r,'photos')))==='SIM');
 set('k-total',n);set('k-done',executed.length);set('k-done-pct',(n?Math.round(executed.length/n*100):0)+'% da carteira');set('k-open',open.length);set('k-cancel',canceled.length);set('k-photos',(n?Math.round(photos.length/n*100):0)+'%');
 let overdue=open.filter(r=>daysTo(r)!==null&&daysTo(r)<0);set('k-overdue',overdue.length);
 chart('c-status','doughnut',group(d,'status'));chart('c-cycle','bar',group(d,'cycle'));chart('c-pi','bar',group(d,'pi'));
@@ -1052,7 +1060,13 @@ function populateStatusSGOOptions(){
  const values=[...new Set(['-',...uniq('statusSGO')])];el.innerHTML='<option value="">Selecione</option>'+values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
  if(values.includes(old))el.value=old;statusSGOOptionsDirty=false;
 }
-function refreshFilters(){filterOptionsDirty=true;operationalFilterOptionsDirty=true;cycleOptionsDirty=true;statusSGOOptionsDirty=true;['city','status','pi','cycle','reference'].forEach(k=>fill('f-'+k,uniq(k),k==='cycle'?'Todos':'Todas'))}
+function refreshFilters(){
+ filterOptionsDirty=true;operationalFilterOptionsDirty=true;cycleOptionsDirty=true;statusSGOOptionsDirty=true;
+ ['city','status','pi','cycle','reference','projectType','statusSGO'].forEach(k=>fill('f-'+k,uniq(k),k==='cycle'?'Todos':'Todas'));
+ const types=[...new Set(data.map(r=>serviceKey(r)).filter(Boolean))].map(v=>v==='MANUTENCAO RD'?'Manutenção RD':'Obras RD');
+ if(data.some(r=>!serviceKey(r)))types.push('Não classificado');
+ fill('f-type',types,'Todos');
+}
 document.querySelectorAll('[data-col-filter]').forEach(el=>el.addEventListener(el.tagName==='INPUT'&&el.type!=='date'?'input':'change',()=>{tablePageLimits.alltable=100;renderEditableTable(filtered())}));
  document.querySelectorAll('[data-date-sort]').forEach(el=>el.addEventListener('change',()=>{tablePageLimits.alltable=100;if(el.value)document.querySelectorAll('[data-date-sort]').forEach(other=>{if(other!==el)other.value=''});renderEditableTable(filtered())}));
  $('alltable').addEventListener('focusin',e=>{
@@ -1567,6 +1581,15 @@ body:not(.admin-mode) #page-adequacao .adequacao-table [data-delete-adequacao]{d
 body:not(.admin-mode) #page-adequacao .editcell{pointer-events:auto!important;opacity:1!important}
 </style>
 </body></html>
+
+
+
+
+
+
+
+
+
 
 
 
