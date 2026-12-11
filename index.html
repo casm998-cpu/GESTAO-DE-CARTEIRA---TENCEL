@@ -215,7 +215,7 @@ body:not(.admin-mode) #adequacao-form,body:not(.admin-mode) #page-adequacao .ade
 
 <style>
 /* Produção diária: cabeçalho visível durante a rolagem e quantidade no padrão brasileiro. */
-#page-production .tablewrap{max-height:calc(100vh - 285px);min-height:220px;overflow:auto;overscroll-behavior:contain}
+#page-production .tablewrap{max-height:calc(100vh - 285px);min-height:220px;overflow:auto;overscroll-behavior:auto}
 #page-production .production-table thead th{position:sticky;top:0;z-index:4;background:#222;color:#fff}
 #page-production .production-table .production-input{box-sizing:border-box;width:145px;min-width:145px;text-align:right;font-variant-numeric:tabular-nums}
 #page-production .production-table tbody td{background:#fff}
@@ -241,7 +241,7 @@ body:not(.admin-mode) #adequacao-form,body:not(.admin-mode) #page-adequacao .ade
 </style>
 <style id="performance-tuning">
 /* Ajustes de desempenho sem alterar dimensões, cores ou comportamento visual. */
-.tablewrap{overscroll-behavior:contain;scrollbar-gutter:stable}
+.tablewrap{overscroll-behavior:auto;scrollbar-gutter:stable}
 .page:not(.active) .chartbox{content-visibility:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
@@ -267,7 +267,7 @@ body:not(.admin-mode) #adequacao-form,body:not(.admin-mode) #page-adequacao .ade
 <button class="service-tab works" data-service="Obras RD">Obras RD <span id="count-works">0</span></button>
 </div>
 <nav>
-<button class="active" data-page="overview">Visão geral</button><button data-page="programming">Programação</button><button data-page="pending">Pendências</button><button data-page="execution">Execução</button><button data-page="finalizing">Projetos por ciclo</button><button data-page="targets">Metas e prazos</button><button data-page="projects">Carteira de projetos</button><button data-page="finance">Controle financeiro</button><button data-page="adequacao">Adequação de material</button><button data-page="production">Produção diária</button><button data-page="health" id="healthNav" style="display:none">Saúde do sistema 🔒</button>
+<button class="active" data-page="overview">Visão geral</button><button data-page="projects">Carteira de projetos</button><button data-page="programming">Programação</button><button data-page="execution">Execução</button><button data-page="finalizing">Projetos por ciclo</button><button data-page="finance">Controle financeiro</button><button data-page="targets">Metas e prazos</button><button data-page="pending">Pendências</button><button data-page="adequacao">Adequação de material</button><button data-page="production">Produção diária</button><button data-page="health" id="healthNav" style="display:none">Saúde do sistema 🔒</button>
 </nav>
 <section class="filters">
 <div><label>PESQUISA LIVRE</label><input id="q" placeholder="Projeto, cidade ou observação"></div>
@@ -1662,7 +1662,369 @@ body:not(.admin-mode) #page-adequacao .bulkbox{display:flex!important}
 body:not(.admin-mode) #page-adequacao .adequacao-table [data-delete-adequacao]{display:inline-flex!important}
 body:not(.admin-mode) #page-adequacao .editcell{pointer-events:auto!important;opacity:1!important}
 </style>
+
+
+<style id="layout-abas-laterais-alinhadas">
+/* Ajuste visual: fachada ocupa toda a faixa superior; menu escuro começa abaixo dela. */
+:root {
+  --sidebar-width: 218px;
+  --layout-gutter: 18px;
+  --facade-height: 92px;
+}
+html, body {
+  min-width: 320px;
+  overflow-x: hidden;
+}
+body > header {
+  position: sticky !important;
+  top: 0 !important;
+  left: 0 !important;
+  z-index: 1200 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: var(--facade-height) !important;
+  min-height: var(--facade-height) !important;
+  margin: 0 !important;
+  padding-left: clamp(18px, 2.2vw, 34px) !important;
+  padding-right: clamp(18px, 2.2vw, 34px) !important;
+  align-items: center !important;
+}
+#cloudBar {
+  width: calc(100% - var(--sidebar-width) - 2 * var(--layout-gutter)) !important;
+  max-width: none !important;
+  margin: 12px var(--layout-gutter) 0 calc(var(--sidebar-width) + var(--layout-gutter)) !important;
+}
+main.shell {
+  width: calc(100% - var(--sidebar-width) - 2 * var(--layout-gutter)) !important;
+  max-width: none !important;
+  margin: 18px var(--layout-gutter) 24px calc(var(--sidebar-width) + var(--layout-gutter)) !important;
+  padding: 0 !important;
+}
+main.shell > nav {
+  position: fixed !important;
+  z-index: 1100 !important;
+  top: var(--facade-height) !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: var(--sidebar-width) !important;
+  height: calc(100vh - var(--facade-height)) !important;
+  max-height: calc(100vh - var(--facade-height)) !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 22px 12px !important;
+  border: 0 !important;
+  border-right: 1px solid #292929 !important;
+  border-radius: 0 !important;
+  background: #090909 !important;
+  color: #f5f5f5 !important;
+  box-shadow: 2px 0 12px rgba(0,0,0,.18) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 7px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+main.shell > nav button {
+  width: 100% !important;
+  min-height: 42px !important;
+  flex: 0 0 auto !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  white-space: normal !important;
+  padding: 10px 12px !important;
+  margin: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: #f1f1f1 !important;
+  line-height: 1.25 !important;
+}
+main.shell > nav button.active {
+  background: #252525 !important;
+  border-color: #3a3a3a !important;
+  color: #fff !important;
+  box-shadow: inset 3px 0 0 #e2a12b !important;
+}
+main.shell > nav button:not(.active):hover {
+  background: #1d1d1d !important;
+  color: #fff !important;
+}
+/* Mantém os componentes do conteúdo com alinhamento e largura consistentes. */
+main.shell > .toolbar,
+main.shell > .service-tabs,
+main.shell > .filters,
+main.shell > .page,
+main.shell > section {
+  min-width: 0;
+}
+main.shell .tablewrap {
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  body > header {
+    width: 100% !important;
+    height: auto !important;
+    min-height: var(--facade-height) !important;
+    margin: 0 !important;
+  }
+  /* Em telas menores, o menu também permanece fixo durante a rolagem,
+     em formato horizontal logo abaixo da fachada. */
+  #cloudBar {
+    width: calc(100% - 24px) !important;
+    margin: 68px 12px 0 !important;
+  }
+  main.shell {
+    width: calc(100% - 24px) !important;
+    margin: 14px 12px 24px !important;
+  }
+  main.shell > nav {
+    position: fixed !important;
+    z-index: 1300 !important;
+    top: var(--facade-height) !important;
+    bottom: auto !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+    box-sizing: border-box !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 5px 8px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #292929 !important;
+    border-radius: 0 !important;
+    background: #090909 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    white-space: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  main.shell > nav button {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: max-content !important;
+    min-height: 36px !important;
+    padding: 7px 12px !important;
+    white-space: nowrap !important;
+  }
+}
+</style>
+
+
+<style id="fix-menu-fixo-degrade-final">
+/*
+  Correção definitiva do layout:
+  - fachada fixa no viewport;
+  - navegação fixa abaixo da fachada, independente da rolagem da página;
+  - menu com o mesmo degradê visual da fachada.
+*/
+:root {
+  --facade-height: 92px !important;
+  --sidebar-width: 218px !important;
+}
+
+/* A fachada sai do fluxo e fica presa ao topo da janela. */
+html, body {
+  min-height: 100%;
+  overflow-x: hidden !important;
+}
+body {
+  padding-top: var(--facade-height) !important;
+}
+body > header {
+  position: fixed !important;
+  inset: 0 0 auto 0 !important;
+  width: 100% !important;
+  height: var(--facade-height) !important;
+  min-height: var(--facade-height) !important;
+  max-height: var(--facade-height) !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  z-index: 5000 !important;
+  background: linear-gradient(115deg, #111111 0%, #242424 58%, #ef7617 100%) !important;
+}
+
+/* Menu lateral fixo em relação à janela, não ao conteúdo rolável. */
+main.shell > nav {
+  position: fixed !important;
+  inset: var(--facade-height) auto 0 0 !important;
+  width: var(--sidebar-width) !important;
+  height: calc(100vh - var(--facade-height)) !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  z-index: 4500 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  border: 0 !important;
+  border-right: 1px solid rgba(255,255,255,.12) !important;
+  border-radius: 0 !important;
+  padding: 22px 12px !important;
+  background: linear-gradient(180deg, #111111 0%, #242424 58%, #ef7617 100%) !important;
+  box-shadow: 3px 0 14px rgba(0,0,0,.22) !important;
+}
+
+/* Itens do menu preservam o contraste sobre o degradê. */
+main.shell > nav button {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  min-height: 42px !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+main.shell > nav button:hover {
+  background: rgba(255,255,255,.12) !important;
+}
+main.shell > nav button.active {
+  color: #ffffff !important;
+  background: rgba(255,255,255,.19) !important;
+  border-color: rgba(255,255,255,.22) !important;
+  box-shadow: inset 3px 0 0 #ffb24a !important;
+}
+
+/* Mantém os painéis do sistema alinhados à direita do menu fixo. */
+#cloudBar {
+  margin-left: calc(var(--sidebar-width) + var(--layout-gutter)) !important;
+  width: calc(100% - var(--sidebar-width) - 2 * var(--layout-gutter)) !important;
+}
+main.shell {
+  margin-left: calc(var(--sidebar-width) + var(--layout-gutter)) !important;
+  width: calc(100% - var(--sidebar-width) - 2 * var(--layout-gutter)) !important;
+}
+
+/* Em telas estreitas, a navegação vira uma faixa horizontal fixa abaixo da fachada. */
+@media (max-width: 760px) {
+  body {
+    padding-top: var(--facade-height) !important;
+  }
+  body > header {
+    height: var(--facade-height) !important;
+    min-height: var(--facade-height) !important;
+    max-height: var(--facade-height) !important;
+  }
+  #cloudBar {
+    width: calc(100% - 24px) !important;
+    margin: 12px 12px 0 !important;
+  }
+  main.shell {
+    width: calc(100% - 24px) !important;
+    margin: 14px 12px 24px !important;
+  }
+  main.shell > nav {
+    inset: var(--facade-height) 0 auto 0 !important;
+    width: 100% !important;
+    height: 50px !important;
+    min-height: 50px !important;
+    max-height: 50px !important;
+    padding: 5px 8px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 6px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    white-space: nowrap !important;
+    background: linear-gradient(90deg, #111111 0%, #242424 58%, #ef7617 100%) !important;
+  }
+  main.shell > nav button {
+    width: auto !important;
+    min-width: max-content !important;
+    min-height: 36px !important;
+    padding: 7px 12px !important;
+    white-space: nowrap !important;
+  }
+}
+</style>
+
+
+<style id="projetos-por-ciclo-mesmo-padrao-carteira">
+/* Projetos por Ciclo: mesmo comportamento de rolagem da tabela Carteira de Projetos.
+   A rolagem fica dentro da tabela; cabeçalho e filtros permanecem visíveis. */
+#page-finalizing .tablepanel {
+  overflow: hidden !important;
+}
+#page-finalizing .tablewrap {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: 650px !important;
+  overflow: auto !important;
+  overscroll-behavior: auto;
+  scrollbar-gutter: stable;
+}
+#page-finalizing .final-table {
+  width: 100% !important;
+  min-width: 1050px;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+#page-finalizing .final-table thead th {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 5 !important;
+  background: #222 !important;
+  color: #fff !important;
+  box-shadow: 0 1px 0 #111;
+}
+#page-finalizing .final-table thead tr.summary-filters th {
+  position: sticky !important;
+  top: 38px !important;
+  z-index: 6 !important;
+  background: #fff7f0 !important;
+  color: #42566d !important;
+  padding: 5px 6px !important;
+}
+#page-finalizing .final-table thead tr.summary-filters select {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 30px !important;
+  box-sizing: border-box !important;
+  padding: 4px !important;
+  font-size: 10px !important;
+}
+</style>
+
+
+
+
 </body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
