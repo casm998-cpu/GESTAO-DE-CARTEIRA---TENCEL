@@ -1,4 +1,4 @@
-[index_producao_projeto_melhorado (1).html](https://github.com/user-attachments/files/36224960/index_producao_projeto_melhorado.1.html)<!doctype html>
+[index (1) (1) (1).html](https://github.com/user-attachments/files/36571067/index.1.1.1.html)<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestão de Carteira Tencel</title>\n
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -268,6 +268,39 @@ body:not(.admin-mode) #adequacao-form,body:not(.admin-mode) #page-adequacao .ade
 #page-project-production .pp-delete{background:#fdeaea;color:#a53e3e;padding:6px 9px}
 @media(max-width:700px){#page-project-production #pp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
+
+<style id="outside-cycle-and-production-import-style">
+#page-outside-cycle .outside-cycle-table{min-width:1120px;width:100%;table-layout:auto}
+#page-outside-cycle .outside-cycle-table th{background:#222;color:#fff;position:sticky;top:0;z-index:3}
+#page-outside-cycle .outside-cycle-table thead tr.summary-filters th{top:38px;background:#fff7f0;color:#42566d;padding:5px;z-index:2}
+#page-outside-cycle .outside-cycle-table .independent-filter{min-width:90px;width:100%;font-size:10px;padding:6px}
+#page-outside-cycle .outside-cycle-table td{vertical-align:middle;white-space:normal;min-width:115px}
+#page-outside-cycle .outside-cycle-table td:nth-child(6){min-width:220px}
+#page-outside-cycle .outside-cycle-table input,#page-outside-cycle .outside-cycle-table textarea{box-sizing:border-box;width:100%;min-width:95px;padding:7px;border:1px solid #dedede;border-radius:6px;font:inherit;font-size:11px;background:#fff;color:#202020}
+#page-outside-cycle .outside-cycle-table textarea{min-width:210px;min-height:48px;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}
+#page-outside-cycle .outside-cycle-table .oc-delete{background:#fdeaea;color:#a53e3e;padding:6px 9px}
+#page-production #production-bulk-file{display:none}
+body:not(.admin-mode) #outside-cycle-add,body:not(.admin-mode) #oc-new-save,body:not(.admin-mode) #oc-new-cancel,body:not(.admin-mode) #production-bulk-file,body:not(.admin-mode) #production-bulk-template{display:none!important}
+#page-production label.upload{font-size:12px;letter-spacing:0;cursor:pointer}
+body:not(.admin-mode) #page-production label.upload{display:none!important}
+@media(max-width:650px){#page-outside-cycle #outside-cycle-form{grid-template-columns:1fr 1fr}}
+</style>
+
+<style id="outside-cycle-dedicated-page-style">
+#page-outside-cycle .outside-cycle-kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0}
+#page-outside-cycle .outside-cycle-table{min-width:1120px;width:100%;table-layout:auto}
+#page-outside-cycle .outside-cycle-table th{background:#222;color:#fff;position:sticky;top:0;z-index:3}
+#page-outside-cycle .outside-cycle-table thead tr.summary-filters th{top:38px;background:#fff7f0;color:#42566d;padding:5px;z-index:2}
+#page-outside-cycle .outside-cycle-table .independent-filter{min-width:90px;width:100%;font-size:10px;padding:6px}
+#page-outside-cycle .outside-cycle-table td{vertical-align:middle;white-space:normal;min-width:115px}
+#page-outside-cycle .outside-cycle-table td:nth-child(6){min-width:220px}
+#page-outside-cycle .outside-cycle-table input,#page-outside-cycle .outside-cycle-table textarea{box-sizing:border-box;width:100%;min-width:95px;padding:7px;border:1px solid #dedede;border-radius:6px;font:inherit;font-size:11px;background:#fff;color:#202020}
+#page-outside-cycle .outside-cycle-table textarea{min-width:210px;min-height:48px;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}
+#page-outside-cycle .outside-cycle-table .oc-delete{background:#fdeaea;color:#a53e3e;padding:6px 9px}
+#page-outside-cycle #outside-cycle-panel{margin-top:0!important}
+@media(max-width:850px){#page-outside-cycle .outside-cycle-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#page-outside-cycle #outside-cycle-form{grid-template-columns:1fr 1fr}.outside-cycle-charts{grid-template-columns:1fr}}
+</style>
 </head><body>
 <header><div class="brand-lockup"><img class="brand-logo" src="data:image/png;base64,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" alt="Logo Tencel Engenharia"><div><h1>Gestão de Carteira Tencel</h1><div class="subtitle">Painel integrado de carteira, programação, pendências, execução e metas</div></div></div><div class="header-right"><div id="updated">Aguardando planilha Excel</div><div>Gestão operacional e gerencial</div></div></header>
 <div id="cloudBar" style="max-width:1500px;margin:12px auto 0;padding:10px 16px;background:#fff;border:1px solid #dbe4ee;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px">
@@ -286,7 +319,7 @@ body:not(.admin-mode) #adequacao-form,body:not(.admin-mode) #page-adequacao .ade
 <button class="service-tab works" data-service="Obras RD">Obras RD <span id="count-works">0</span></button>
 </div>
 <nav>
-<button class="active" data-page="overview">Visão geral</button><button data-page="projects">Carteira de projetos</button><button data-page="programming">Programação</button><button data-page="execution">Execução</button><button data-page="finalizing">Projetos por ciclo</button><button data-page="finance">Controle financeiro</button><button data-page="targets">Metas e prazos</button><button data-page="pending">Pendências</button><button data-page="adequacao">Adequação de material</button><button data-page="production">Produção diária</button><button data-page="project-production">Produção de projeto</button><button data-page="health" id="healthNav" style="display:none">Saúde do sistema 🔒</button>
+<button class="active" data-page="overview">Visão geral</button><button data-page="projects">Carteira de projetos</button><button data-page="programming">Programação</button><button data-page="execution">Execução</button><button data-page="finalizing">Projetos por ciclo</button><button data-page="outside-cycle">Projetos fora do ciclo</button><button data-page="finance">Controle financeiro</button><button data-page="targets">Metas e prazos</button><button data-page="pending">Pendências</button><button data-page="adequacao">Adequação de material</button><button data-page="production">Produção diária</button><button data-page="project-production">Produção de projeto</button><button data-page="health" id="healthNav" style="display:none">Saúde do sistema 🔒</button>
 </nav>
 <section class="filters">
 <div><label>PESQUISA LIVRE</label><input id="q" placeholder="Projeto, cidade ou observação"></div>
@@ -388,8 +421,38 @@ body:not(.admin-mode) #adequacao-form,body:not(.admin-mode) #page-adequacao .ade
   </div>
 
  <div class="tablewrap"><table class="final-table"><thead><tr><th>PROJETOS</th><th>STATUS</th><th>TIPO</th><th>CICLO</th><th>DATA DE CONCLUSÃO</th><th>VALOR ORÇ.</th><th>VALOR AS BUILT</th><th>IMPREVISTO / MOTIVO DA NÃO FINALIZAÇÃO</th></tr><tr class="summary-filters" data-summary-filter-row="finalizing"><th><select multiple size="1" data-summary-filter="project" data-summary-table="finalizing"></select></th><th><select multiple size="1" data-summary-filter="status" data-summary-table="finalizing"></select></th><th><select multiple size="1" data-summary-filter="type" data-summary-table="finalizing"></select></th><th><select multiple size="1" data-summary-filter="cycle" data-summary-table="finalizing"></select></th><th><select multiple size="1" data-summary-filter="doneDate" data-summary-table="finalizing"></select></th><th></th><th></th><th></th></tr></thead><tbody id="finalizingTable"></tbody><tfoot><tr><td id="ft-total-projects">Total: 0</td><td>—</td><td>—</td><td>—</td><td>—</td><td id="ft-budget">R$ 0,00</td><td id="ft-asbuilt">R$ 0,00</td><td>—</td></tr></tfoot></table></div>
+
+
 </div>
 </section>
+<section class="page" id="page-outside-cycle">
+ <div class="notice">Cadastro independente dos projetos que não entraram no ciclo. Os registros desta aba não alteram a carteira principal nem a relação de projetos por ciclo.</div>
+ <div class="final-kpis outside-cycle-kpis">
+  <div class="kpi"><div class="name">TOTAL DE PROJETOS</div><div class="value" id="outside-cycle-total">0</div><div class="detail">Registros cadastrados após os filtros</div></div>
+  <div class="kpi"><div class="name">VALOR ORÇADO FILTRADO</div><div class="value" id="outside-cycle-budget">R$ 0,00</div><div class="detail">Soma dos projetos exibidos</div></div>
+  <div class="kpi"><div class="name">COM DATA DE CONCLUSÃO</div><div class="value" id="outside-cycle-with-date">0</div><div class="detail">Projetos com data informada</div></div>
+  <div class="kpi"><div class="name">SEM CICLO DEFINIDO</div><div class="value" id="outside-cycle-no-cycle">0</div><div class="detail">Projetos sem ciclo preenchido</div></div>
+ </div>
+ <div class="grid outside-cycle-charts">
+  <div class="panel"><h3>Projetos por situação</h3><div class="chartbox"><canvas id="outside-cycle-status-chart"></canvas></div></div>
+  <div class="panel"><h3>Projetos por ciclo</h3><div class="chartbox"><canvas id="outside-cycle-cycle-chart"></canvas></div></div>
+ </div>
+ <div class="panel" id="outside-cycle-panel" style="margin-top:16px">
+  <div class="tabletop" style="padding:0 0 12px"><div><h3 style="margin:0">Projetos que não entraram no ciclo</h3><span class="small muted">Cadastro independente da carteira principal e da relação de projetos por ciclo.</span></div><span class="tag blue" id="outside-cycle-count">0 projetos</span></div>
+  <div class="editbar" style="padding:10px 0"><span class="hint">Inclua projetos que ficaram fora do ciclo. As alterações são salvas automaticamente no Supabase.</span><button type="button" id="outside-cycle-add" class="rowbtn">＋ Adicionar projeto</button><button type="button" id="outside-cycle-export" class="ghost rowbtn">Exportar Excel</button></div>
+  <div id="outside-cycle-form" class="formgrid" style="display:none;padding:12px;background:#fbfcfe;border:1px solid var(--line);border-radius:8px;margin-bottom:12px">
+   <div><label>PROJETO</label><input id="oc-new-project" placeholder="Número do projeto"></div>
+   <div><label>SITUAÇÃO</label><input id="oc-new-status" placeholder="Situação"></div>
+   <div><label>VALOR ORÇADO (R$)</label><input id="oc-new-budget" inputmode="decimal" placeholder="R$ 0,00"></div>
+   <div><label>DATA DE CONCLUSÃO</label><input id="oc-new-date" type="date"></div>
+   <div><label>CICLO</label><input id="oc-new-cycle" placeholder="Ciclo"></div>
+   <div class="span2"><label>OBSERVAÇÕES</label><input id="oc-new-obs" placeholder="Observações"></div>
+   <div class="span4" style="display:flex;gap:8px"><button type="button" id="oc-new-save">Incluir</button><button type="button" class="secondary" id="oc-new-cancel">Cancelar</button></div>
+  </div>
+  <div class="tablewrap" style="max-height:480px"><table class="outside-cycle-table"><thead><tr><th>PROJETO</th><th>SITUAÇÃO</th><th>VALOR ORÇADO</th><th>DATA DE CONCLUSÃO</th><th>CICLO</th><th>OBSERVAÇÕES</th><th>AÇÕES</th></tr><tr class="summary-filters"><th><input class="independent-filter" data-oc-filter="project" placeholder="Filtrar projeto"></th><th><input class="independent-filter" data-oc-filter="status" placeholder="Filtrar situação"></th><th><input class="independent-filter" data-oc-filter="budget" placeholder="Filtrar valor"></th><th><input class="independent-filter" data-oc-filter="doneDate" placeholder="Filtrar data"></th><th><input class="independent-filter" data-oc-filter="cycle" placeholder="Filtrar ciclo"></th><th><input class="independent-filter" data-oc-filter="obs" placeholder="Filtrar observações"></th><th></th></tr></thead><tbody id="outside-cycle-body"></tbody></table></div>
+ </div>
+</section>
+
 <section class="page" id="page-targets">
 <div class="notice">Os prazos são calculados a partir de DATA REGULATÓRIA em relação à data atual do computador. A meta é lida da aba de metas, se existir informação tabular reconhecível. Confira os valores importados antes de utilizá-los em reporte oficial.</div>
 <div class="kpis"><div class="kpi"><div class="name">VENCIDOS</div><div class="value" id="t-overdue">0</div></div><div class="kpi"><div class="name">VENCEM EM ATÉ 15 DIAS</div><div class="value" id="t-15">0</div></div><div class="kpi"><div class="name">VENCEM EM 16 A 30 DIAS</div><div class="value" id="t-30">0</div></div><div class="kpi"><div class="name">ACIMA DE 30 DIAS</div><div class="value" id="t-30plus">0</div></div><div class="kpi"><div class="name">SEM DATA REGULATÓRIA</div><div class="value" id="t-nodate">0</div></div><div class="kpi"><div class="name">META IDENTIFICADA</div><div class="value" id="t-target">—</div><div class="detail" id="t-targetlabel">Aba de metas</div></div></div>
@@ -502,9 +565,9 @@ body:not(.admin-mode) #adequacao-form,body:not(.admin-mode) #page-adequacao .ade
    <div><label for="production-date">DATA DA PRODUÇÃO / EDIÇÃO</label><input type="date" id="production-date"></div>
    <div><label for="production-period-start">PERÍODO — DE</label><input type="date" id="production-period-start"></div>
    <div><label for="production-period-end">PERÍODO — ATÉ</label><input type="date" id="production-period-end"></div>
-   <div style="flex:0 0 auto;display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="production-export" class="secondary">Exportar período para Excel</button><button type="button" id="production-save">Salvar produção do dia</button></div>
+   <div style="flex:0 0 auto;display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="production-export" class="secondary">Exportar período para Excel</button><label class="upload" for="production-bulk-file" style="margin:0">Importar produção em massa (Excel)<input id="production-bulk-file" type="file" accept=".xlsx,.xls,.csv"></label><button type="button" class="ghost" id="production-bulk-template">Baixar modelo</button><button type="button" id="production-save">Salvar produção do dia</button></div>
   </div>
-  <div class="small muted" id="production-save-info">As alterações serão compartilhadas com os demais usuários após confirmação do Supabase.</div>
+  <div class="small muted" id="production-save-info">As alterações serão compartilhadas com os demais usuários após confirmação do Supabase.</div><div class="small muted" id="production-bulk-info" style="margin-top:6px">Importação em massa: planilha com as colunas DATA, EQUIPE e PRODUÇÃO (R$). A data pode ser omitida para usar a data selecionada acima.</div>
  </div>
  <div class="kpis production-kpis">
   <div class="kpi"><div class="name">EQUIPES CADASTRADAS</div><div class="value" id="prod-total">8</div><div class="detail">Equipes acompanhadas</div></div>
@@ -608,7 +671,7 @@ body:not(.admin-mode) #adequacao-form,body:not(.admin-mode) #page-adequacao .ade
 <p class="small muted" style="margin:13px 3px">Carteira compartilhada: os dados são carregados e armazenados no Supabase. As alterações feitas pelo administrador são sincronizadas para os demais usuários. Exporte uma cópia Excel periodicamente como backup.</p>
 </main>
 <script>
-let data=[], metas=[], manualPendencias=[], adequacaoMateriais=[], producaoDiaria=[], chartRefs={}, pendingCharts={};
+let data=[], metas=[], manualPendencias=[], adequacaoMateriais=[], producaoDiaria=[], projetosForaCiclo=[], chartRefs={}, pendingCharts={};
 // Índice temporário por identidade: evita data.indexOf() repetido em cada linha renderizada.
 let dataIndexMap=new Map();
 const getDataIndex=row=>dataIndexMap.has(row)?dataIndexMap.get(row):data.indexOf(row);
@@ -1418,7 +1481,7 @@ $('exportXlsx').onclick=()=>{
  window.__tencelRenderHealth=renderSystemHealth;
  const downloadSystemBackup=()=>{
    if(!isAdmin){alert('Somente o administrador pode gerar o backup.');return;}
-   const payload={sistema:'Gestão de Carteira Tencel',geradoEm:new Date().toISOString(),data,metas,pendenciasManuais:manualPendencias,adequacaoMateriais,producaoDiaria};
+   const payload={sistema:'Gestão de Carteira Tencel',geradoEm:new Date().toISOString(),data,metas,pendenciasManuais:manualPendencias,adequacaoMateriais,producaoDiaria,projetosForaCiclo};
    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
    const url=URL.createObjectURL(blob);const a=document.createElement('a');
    a.href=url;a.download='backup_gestao_carteira_tencel_'+new Date().toISOString().slice(0,10)+'.json';
@@ -1430,7 +1493,7 @@ $('exportXlsx').onclick=()=>{
  document.getElementById('healthRefresh')?.addEventListener('click',renderSystemHealth);
  document.getElementById('healthUsageRefresh')?.addEventListener('click',refreshStorageUsage);
  document.getElementById('healthBackup')?.addEventListener('click',downloadSystemBackup);
- const guardSelector = '.editcell,[data-delete],[data-row][data-key],[data-finance-row],[data-asbuilt-row],#file,#bulkFile,#bulkImport,#asbuiltBulkApply,#addProject,#saveNewProject,#saveLocal,#saveFinalizing,#resetPortfolio,#am-add,[data-delete-adequacao]';
+ const guardSelector = '.editcell,[data-delete],[data-row][data-key],[data-finance-row],[data-asbuilt-row],#file,#bulkFile,#bulkImport,#asbuiltBulkApply,#addProject,#saveNewProject,#saveLocal,#saveFinalizing,#resetPortfolio,#am-add,[data-delete-adequacao],[data-oc-key],[data-oc-delete],#outside-cycle-add,#oc-new-save,#production-bulk-file';
  const deny = e => {
    const target=e.target && e.target.closest ? e.target.closest(guardSelector) : null;
    if(!target) return;
@@ -1462,7 +1525,7 @@ $('exportXlsx').onclick=()=>{
    if(row && row.payload){
      const payload=row.payload;
      data=normalizeEmptyDates(Array.isArray(payload.data)?payload.data:[]);
-     metas=Array.isArray(payload.metas)?payload.metas:[]; manualPendencias=Array.isArray(payload.pendenciasManuais)?payload.pendenciasManuais:[]; producaoDiaria=Array.isArray(payload.producaoDiaria)?payload.producaoDiaria:[];
+     metas=Array.isArray(payload.metas)?payload.metas:[]; manualPendencias=Array.isArray(payload.pendenciasManuais)?payload.pendenciasManuais:[]; producaoDiaria=Array.isArray(payload.producaoDiaria)?payload.producaoDiaria:[]; projetosForaCiclo=Array.isArray(payload.projetosForaCiclo)?payload.projetosForaCiclo:[];
      window.__setProjectProductionRows?.(Array.isArray(payload.producaoProjeto)?payload.producaoProjeto:[]);
      // Recupera a cópia antiga do navegador SOMENTE para o administrador quando a nuvem ainda está vazia.
      // Isso evita perder a carteira que já havia sido importada localmente antes da integração.
@@ -1486,7 +1549,7 @@ $('exportXlsx').onclick=()=>{
      }
      // A resposta da nuvem precisa também alternar os painéis da interface.
      // Sem isso, os contadores são atualizados, mas #app continua oculto e #noData permanece visível.
-     const hasProjects = data.length > 0 || adequacaoMateriais.length > 0 || manualPendencias.length > 0 || producaoDiaria.length > 0 || (window.__getProjectProductionRows?.()||[]).length > 0;
+     const hasProjects = data.length > 0 || adequacaoMateriais.length > 0 || manualPendencias.length > 0 || producaoDiaria.length > 0 || projetosForaCiclo.length > 0 || (window.__getProjectProductionRows?.()||[]).length > 0;
      document.getElementById('noData').style.display = hasProjects ? 'none' : 'block';
      document.getElementById('app').style.display = 'block';
      if(typeof refreshFilters==='function') refreshFilters();
@@ -1515,7 +1578,7 @@ $('exportXlsx').onclick=()=>{
    // Serializa as gravações e monta o payload quando cada gravação chega à fila,
    // evitando que uma gravação antiga sobrescreva uma inclusão recente da aba Adequação.
    saveQueue=saveQueue.then(async()=>{
-     const payload={data,metas,pendenciasManuais:manualPendencias,adequacaoMateriais,producaoDiaria,producaoProjeto:(window.__getProjectProductionRows?.()||[])};
+     const payload={data,metas,pendenciasManuais:manualPendencias,adequacaoMateriais,producaoDiaria,producaoProjeto:(window.__getProjectProductionRows?.()||[]),projetosForaCiclo};
      try{
        localStorage.setItem('centralGestaoObrasRD_v2',JSON.stringify(data));
        localStorage.setItem('centralGestaoObrasRD_cloud_backup_v1',JSON.stringify(payload));
@@ -1548,7 +1611,7 @@ $('exportXlsx').onclick=()=>{
    if(!confirm('ATENÇÃO: esta ação apagará TODOS os projetos, metas e informações financeiras da carteira compartilhada para todos os usuários. Exporte um backup antes, se precisar conservar os dados. Deseja continuar?')) return;
    const confirmation=prompt('Para confirmar a exclusão total, digite ZERAR:');
    if(confirmation!=='ZERAR'){ alert('Operação cancelada. Nenhum dado foi alterado.'); return; }
-   data=[]; metas=[];
+   data=[]; metas=[]; projetosForaCiclo=[];
    try{ localStorage.setItem('centralGestaoObrasRD_reset_v1','1'); }catch(e){ console.warn('Não foi possível registrar a limpeza local:',e); }
    if(typeof refreshFilters==='function') refreshFilters();
    if(typeof updateServiceCounts==='function') updateServiceCounts();
@@ -1604,10 +1667,10 @@ $('exportXlsx').onclick=()=>{
        if(isAdmin) return;
        const p=payload.new?.payload;
        if(!p) return;
-       data=Array.isArray(p.data)?normalizeEmptyDates(p.data):[]; metas=Array.isArray(p.metas)?p.metas:[]; manualPendencias=Array.isArray(p.pendenciasManuais)?p.pendenciasManuais:[]; adequacaoMateriais=Array.isArray(p.adequacaoMateriais)?p.adequacaoMateriais:[]; producaoDiaria=Array.isArray(p.producaoDiaria)?p.producaoDiaria:[];
+       data=Array.isArray(p.data)?normalizeEmptyDates(p.data):[]; metas=Array.isArray(p.metas)?p.metas:[]; manualPendencias=Array.isArray(p.pendenciasManuais)?p.pendenciasManuais:[]; adequacaoMateriais=Array.isArray(p.adequacaoMateriais)?p.adequacaoMateriais:[]; producaoDiaria=Array.isArray(p.producaoDiaria)?p.producaoDiaria:[]; projetosForaCiclo=Array.isArray(p.projetosForaCiclo)?p.projetosForaCiclo:[];
        window.__setProjectProductionRows?.(Array.isArray(p.producaoProjeto)?p.producaoProjeto:[]);
        if(document.getElementById('page-production')?.classList.contains('active'))renderProductionDaily();
-       const hasProjects=data.length>0||adequacaoMateriais.length>0||manualPendencias.length>0||producaoDiaria.length>0||(window.__getProjectProductionRows?.()||[]).length>0;
+       const hasProjects=data.length>0||adequacaoMateriais.length>0||manualPendencias.length>0||producaoDiaria.length>0||projetosForaCiclo.length>0||(window.__getProjectProductionRows?.()||[]).length>0;
        document.getElementById('noData').style.display=hasProjects?'none':'block';
        document.getElementById('app').style.display='block';
        if(typeof refreshFilters==='function') refreshFilters();
@@ -2326,7 +2389,187 @@ main.shell {
  setTimeout(render,0);
 })();
 </script>
+
+<script id="outside-cycle-and-production-bulk-module">
+(()=>{
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+ const money=v=>{if(typeof moneyNumber==='function')return moneyNumber(v);let x=String(v??'').replace(/R\$/gi,'').replace(/\s/g,'');if(x.includes(',')&&x.includes('.'))x=x.replace(/\./g,'').replace(',','.');else if(x.includes(','))x=x.replace(',','.');const n=Number(x);return Number.isFinite(n)?n:0};
+ const brlLocal=v=>money(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+ const filters={project:'',status:'',budget:'',doneDate:'',cycle:'',obs:''};
+ let outsideStatusChart=null,outsideCycleChart=null;
+ const keyOf=(r)=>String(r.id||'');
+ function visibleOutsideRows(){return (projetosForaCiclo||[]).filter(r=>Object.entries(filters).every(([k,v])=>!v||String(r[k]??'').toLocaleLowerCase('pt-BR').includes(v.toLocaleLowerCase('pt-BR'))));}
+ function renderOutsideCycle(){
+  const body=$('outside-cycle-body');if(!body)return;
+  const rows=visibleOutsideRows(),admin=!!window.__tencelIsAdmin;
+  body.innerHTML=rows.length?rows.map(r=>`<tr data-oc-id="${esc(keyOf(r))}">
+   <td><input data-oc-key="project" value="${esc(r.project)}" aria-label="Projeto" ${admin?'':'disabled'}></td>
+   <td><input data-oc-key="status" value="${esc(r.status)}" aria-label="Situação" ${admin?'':'disabled'}></td>
+   <td><input data-oc-key="budget" inputmode="decimal" value="${esc(r.budget===''?'':brlLocal(r.budget))}" aria-label="Valor orçado" ${admin?'':'disabled'}></td>
+   <td><input data-oc-key="doneDate" type="date" value="${esc(r.doneDate)}" aria-label="Data de conclusão" ${admin?'':'disabled'}></td>
+   <td><input data-oc-key="cycle" value="${esc(r.cycle)}" aria-label="Ciclo" ${admin?'':'disabled'}></td>
+   <td><textarea data-oc-key="obs" aria-label="Observações" ${admin?'':'disabled'}>${esc(r.obs)}</textarea></td>
+   <td>${admin?`<button type="button" class="rowbtn oc-delete" data-oc-delete="${esc(keyOf(r))}">Excluir</button>`:'—'}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">Nenhum projeto cadastrado ou encontrado com os filtros selecionados.</td></tr>';
+  const totalBudget=rows.reduce((sum,r)=>sum+money(r.budget),0);
+  $('outside-cycle-budget').textContent=brlLocal(totalBudget);
+  $('outside-cycle-count').textContent=rows.length+' de '+(projetosForaCiclo||[]).length+' projetos';
+  $('outside-cycle-total').textContent=rows.length;
+  $('outside-cycle-with-date').textContent=rows.filter(r=>String(r.doneDate||'').trim()).length;
+  $('outside-cycle-no-cycle').textContent=rows.filter(r=>!String(r.cycle||'').trim()).length;
+  if(window.Chart){
+   const countBy=key=>{const out={};rows.forEach(r=>{const label=String(r[key]||'Não informado').trim()||'Não informado';out[label]=(out[label]||0)+1;});return out;};
+   const draw=(id,old,values)=>{const canvas=$(id);if(!canvas)return old;if(old)old.destroy();return new Chart(canvas,{type:'bar',data:{labels:Object.keys(values),datasets:[{label:'Projetos',data:Object.values(values),backgroundColor:'#ed7416'}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{precision:0}}}}});};
+   outsideStatusChart=draw('outside-cycle-status-chart',outsideStatusChart,countBy('status'));
+   outsideCycleChart=draw('outside-cycle-cycle-chart',outsideCycleChart,countBy('cycle'));
+  }
+ }
+ async function persistOutside(previous){
+  if(!window.__tencelIsAdmin){alert('Somente o administrador pode alterar esta tabela.');return false;}
+  if(typeof window.persistLocal!=='function'||!await window.persistLocal()){
+   projetosForaCiclo=previous;renderOutsideCycle();return false;
+  }
+  renderOutsideCycle();return true;
+ }
+ $('outside-cycle-add')?.addEventListener('click',()=>{
+  if(!window.__tencelIsAdmin){alert('Somente o administrador pode incluir projetos.');return;}
+  $('outside-cycle-form').style.display='grid';$('oc-new-project').focus();
+ });
+ $('oc-new-cancel')?.addEventListener('click',()=>{$('outside-cycle-form').style.display='none';['project','status','budget','date','cycle','obs'].forEach(k=>{const id=k==='date'?'oc-new-date':'oc-new-'+k;$(id).value='';});});
+ $('oc-new-save')?.addEventListener('click',async()=>{
+  const project=$('oc-new-project').value.trim();if(!project){alert('Informe o número ou identificação do projeto.');$('oc-new-project').focus();return;}
+  const previous=JSON.parse(JSON.stringify(projetosForaCiclo||[]));
+  const budgetRaw=$('oc-new-budget').value.trim();const row={id:'oc-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),project,status:$('oc-new-status').value.trim(),budget:budgetRaw?money(budgetRaw):'',doneDate:$('oc-new-date').value,cycle:$('oc-new-cycle').value.trim(),obs:$('oc-new-obs').value.trim()};
+  projetosForaCiclo=[...(projetosForaCiclo||[]),row];
+  const ok=await persistOutside(previous);if(!ok)return;
+  $('outside-cycle-form').style.display='none';['oc-new-project','oc-new-status','oc-new-budget','oc-new-date','oc-new-cycle','oc-new-obs'].forEach(id=>$(id).value='');
+ });
+ document.addEventListener('change',async e=>{
+  const el=e.target.closest('[data-oc-key]');if(!el)return;
+  if(!window.__tencelIsAdmin){alert('Somente o administrador pode editar.');renderOutsideCycle();return;}
+  const tr=el.closest('[data-oc-id]'),id=tr?.dataset.ocId,row=(projetosForaCiclo||[]).find(x=>keyOf(x)===id);if(!row)return;
+  const previous=JSON.parse(JSON.stringify(projetosForaCiclo));const k=el.dataset.ocKey;row[k]=k==='budget'?(el.value.trim()?money(el.value):''):el.value.trim();
+  if(!await persistOutside(previous))return;
+ });
+ document.addEventListener('click',async e=>{
+  const del=e.target.closest('[data-oc-delete]');if(!del)return;
+  if(!window.__tencelIsAdmin){alert('Somente o administrador pode excluir projetos.');return;}
+  const id=del.dataset.ocDelete,row=(projetosForaCiclo||[]).find(x=>keyOf(x)===id);if(!row)return;
+  if(!confirm('Excluir o projeto '+row.project+' da relação de projetos que não entraram no ciclo?'))return;
+  const previous=JSON.parse(JSON.stringify(projetosForaCiclo));projetosForaCiclo=projetosForaCiclo.filter(x=>keyOf(x)!==id);await persistOutside(previous);
+ });
+ document.querySelectorAll('[data-oc-filter]').forEach(el=>el.addEventListener('input',()=>{filters[el.dataset.ocFilter]=el.value.trim();renderOutsideCycle();}));
+ $('outside-cycle-export')?.addEventListener('click',()=>{
+  if(!window.XLSX){alert('Biblioteca Excel não carregada.');return;}
+  const rows=visibleOutsideRows().map(r=>({Projeto:r.project,Situação:r.status,'Valor orçado (R$)':money(r.budget),'Data de conclusão':r.doneDate,Ciclo:r.cycle,Observações:r.obs}));
+  const wb=XLSX.utils.book_new(),ws=XLSX.utils.json_to_sheet(rows);XLSX.utils.book_append_sheet(wb,ws,'Fora do ciclo');XLSX.writeFile(wb,'projetos_fora_do_ciclo.xlsx');
+ });
+
+ // Importação em massa: DATA, EQUIPE e PRODUÇÃO (R$). Cada linha atualiza um par data/equipe.
+ const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().trim().replace(/\s+/g,' ');
+ function dateFromCell(v){
+  if(v instanceof Date&&!isNaN(v))return v.toISOString().slice(0,10);
+  if(typeof v==='number'&&window.XLSX?.SSF){const d=XLSX.SSF.parse_date_code(v);if(d)return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`;}
+  const x=String(v??'').trim();if(!x)return '';
+  if(/^\d{4}-\d{2}-\d{2}$/.test(x))return x;
+  const m=x.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);if(m)return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+  return '';
+ }
+ $('production-bulk-template')?.addEventListener('click',()=>{
+  if(!window.XLSX){alert('Biblioteca Excel não carregada.');return;}
+  const ws=XLSX.utils.aoa_to_sheet([['DATA','EQUIPE','PRODUÇÃO (R$)'],[ $('production-date')?.value||new Date().toISOString().slice(0,10),'APAU030M',1250.50],[ $('production-date')?.value||new Date().toISOString().slice(0,10),'APAU031M',980.00]]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Producao diaria');XLSX.writeFile(wb,'modelo_importacao_producao_diaria.xlsx');
+ });
+ $('production-bulk-file')?.addEventListener('change',async e=>{
+  const file=e.target.files?.[0];if(!file)return;
+  const info=$('production-bulk-info');
+  if(!window.__tencelIsAdmin){alert('Somente o administrador pode importar produção.');e.target.value='';return;}
+  if(!window.XLSX){alert('Biblioteca de Excel não carregada.');e.target.value='';return;}
+  const previous=JSON.parse(JSON.stringify(producaoDiaria||[]));
+  try{
+   info.textContent='Lendo e validando a planilha...';
+   const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});const ws=wb.Sheets[wb.SheetNames[0]];const matrix=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
+   if(matrix.length<2)throw new Error('A planilha não possui linhas de dados.');
+   const headers=matrix[0].map(norm);const find=(names)=>headers.findIndex(h=>names.includes(h));
+   const di=find(['DATA','DATA DA PRODUCAO','DATA PRODUCAO']),ti=find(['EQUIPE','TIME','TURMA']),pi=find(['PRODUCAO','PRODUCAO R$','VALOR PRODUCAO','VALOR DA PRODUCAO','PRODUCAO (R$)','VALOR (R$)']);
+   if(ti<0||pi<0)throw new Error('Cabeçalhos obrigatórios não encontrados. Use EQUIPE e PRODUÇÃO (R$). DATA é opcional.');
+   const defaultDate=$('production-date')?.value||new Date().toISOString().slice(0,10),validTeams=Array.isArray(productionTeams)?productionTeams:[];
+   const updates=[],errors=[];
+   matrix.slice(1).forEach((line,index)=>{
+    if(!line.some(v=>String(v??'').trim()))return;
+    const team=String(line[ti]??'').trim().toUpperCase(),date=di>=0?(dateFromCell(line[di])||defaultDate):defaultDate;
+    const raw=line[pi],parsed=typeof parseProductionQuantity==='function'?parseProductionQuantity(raw):money(raw);
+    if(!validTeams.includes(team)){errors.push(`Linha ${index+2}: equipe inválida (${team||'vazia'}).`);return;}
+    if(!date){errors.push(`Linha ${index+2}: data inválida.`);return;}
+    if(parsed===null||parsed===''){errors.push(`Linha ${index+2}: valor de produção inválido.`);return;}
+    updates.push({team,date,production:String(Number(parsed))});
+   });
+   if(!updates.length)throw new Error('Nenhum registro válido foi encontrado.'+(errors.length?' '+errors.slice(0,4).join(' '):''));
+   const byKey=new Map((producaoDiaria||[]).map(r=>[`${r.date}|${r.team}`,{...r}]));
+   updates.forEach(u=>{const key=`${u.date}|${u.team}`,old=byKey.get(key)||{team:u.team,date:u.date,rodara:'',reason:'',obs:''};byKey.set(key,{...old,production:u.production,updatedAt:new Date().toISOString()});});
+   producaoDiaria=[...byKey.values()];
+   const ok=await window.persistLocal();if(!ok)throw new Error('O Supabase não confirmou a gravação. A importação foi revertida.');
+   if(typeof renderProductionDaily==='function')renderProductionDaily();
+   info.textContent=`Importação concluída: ${updates.length} valor(es) atualizado(s) e salvo(s) no Supabase.`+(errors.length?` Ignorados ${errors.length}: ${errors.slice(0,4).join(' | ')}`:'');
+   alert(`${updates.length} valor(es) de produção importado(s) e salvo(s) no Supabase.`+(errors.length?`\n${errors.length} linha(s) ignorada(s). Consulte o aviso na tela.`:''));
+  }catch(err){producaoDiaria=previous;if(typeof renderProductionDaily==='function')renderProductionDaily();info.textContent='Falha na importação: '+(err.message||err);alert('Não foi possível importar a produção: '+(err.message||err));}
+  finally{e.target.value='';}
+ });
+ document.addEventListener('DOMContentLoaded',renderOutsideCycle);
+ const oldRender=window.render;
+ if(typeof oldRender==='function')window.render=function(...args){const result=oldRender.apply(this,args);renderOutsideCycle();return result;};
+ setTimeout(renderOutsideCycle,0);
+ // Re-render após login e sincronização, sem interferir na renderização das demais abas.
+ const nav=document.querySelector('nav button[data-page="outside-cycle"]');nav?.addEventListener('click',renderOutsideCycle);
+})();
+</script>
+
 </body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
