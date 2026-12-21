@@ -301,7 +301,85 @@ body:not(.admin-mode) #page-production label.upload{display:none!important}
 @media(max-width:850px){#page-outside-cycle .outside-cycle-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){#page-outside-cycle #outside-cycle-form{grid-template-columns:1fr 1fr}.outside-cycle-charts{grid-template-columns:1fr}}
 </style>
+
+<style id="welcome-screen-style">
+  body:not(.system-entered)>header,
+  body:not(.system-entered)>#cloudBar,
+  body:not(.system-entered)>main.shell { display:none !important; }
+
+  #tencelSessionTimer{
+    position:fixed;bottom:12px;right:12px;z-index:99998;display:none;align-items:center;gap:9px;
+    padding:8px 10px;border:1px solid rgba(237,116,22,.38);border-radius:9px;
+    background:rgba(20,20,20,.88);color:#f4f4f4;box-shadow:0 3px 12px rgba(0,0,0,.16);
+    font:600 11px/1.2 "Segoe UI",Arial,sans-serif;backdrop-filter:blur(8px);max-width:calc(100vw - 24px)
+  }
+  #tencelEndSession{padding:6px 9px;border-radius:6px;font-size:10px;white-space:nowrap;background:#ed7416;color:#fff}
+  #tencelEndSession:hover{background:#c85d08}
+  @media(max-width:600px){#tencelSessionTimer{bottom:8px;right:8px;padding:7px 8px;gap:6px;font-size:10px}#tencelSessionCountdown{font-size:12px}#tencelEndSession{padding:5px 7px;font-size:9px}}
+  #tencelSessionTimer .timer-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#f07818;box-shadow:0 0 10px rgba(240,120,24,.65)}
+  #tencelSessionTimer .timer-label{color:#c7c7c7;font-weight:500}
+  #tencelSessionCountdown{color:#fff;font-variant-numeric:tabular-nums;font-size:14px;letter-spacing:.04em}
+  @media(max-width:600px){#tencelSessionTimer{top:8px;right:8px;padding:8px 10px;gap:7px;font-size:11px}#tencelSessionCountdown{font-size:13px}}
+  #welcomeScreen{
+    position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;padding:28px;background:
+      radial-gradient(ellipse at 85% 18%,rgba(237,116,22,.22),transparent 34%),
+      radial-gradient(ellipse at 12% 88%,rgba(237,116,22,.12),transparent 32%),
+      linear-gradient(135deg,#101010 0%,#1d1d1d 58%,#292929 100%);
+    color:#fff;font-family:"Segoe UI",Arial,sans-serif;
+  }
+  #welcomeScreen::before,#welcomeScreen::after{
+    content:"";position:absolute;border:1px solid rgba(255,255,255,.07);border-radius:50%;
+    width:540px;height:540px;pointer-events:none
+  }
+  #welcomeScreen::before{right:-230px;top:-260px}
+  #welcomeScreen::after{left:-300px;bottom:-360px;width:680px;height:680px;border-color:rgba(237,116,22,.16)}
+  .welcome-content{position:relative;z-index:1;width:min(760px,100%);text-align:center}
+  .welcome-mark{
+    width:76px;height:76px;margin:0 auto 25px;border-radius:22px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#f58a2c,#dc620b);box-shadow:0 14px 38px rgba(237,116,22,.25)
+  }
+  .welcome-mark svg{width:39px;height:39px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .welcome-eyebrow{margin:0 0 12px;color:#f28a35;font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+  .welcome-title{margin:0;color:#fff;font-size:clamp(34px,6vw,58px);line-height:1.08;font-weight:800;letter-spacing:-.035em}
+  .welcome-title span{color:#f07818}
+  .welcome-description{max-width:560px;margin:20px auto 0;color:#c6c6c6;font-size:clamp(14px,2vw,17px);line-height:1.7}
+  .welcome-divider{width:58px;height:3px;margin:29px auto;background:#ed7416;border-radius:9px}
+  #welcomeAccess{
+    min-width:220px;justify-content:center;margin-top:5px;padding:15px 28px;border:0;border-radius:9px;
+    background:linear-gradient(110deg,#f1872b,#e66b10);color:#fff;font-size:14px;font-weight:800;
+    letter-spacing:.08em;box-shadow:0 10px 28px rgba(237,116,22,.22);transition:transform .2s,box-shadow .2s
+  }
+  #welcomeAccess:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(237,116,22,.32)}
+  #welcomeAccess:focus-visible{outline:3px solid #fff;outline-offset:4px}
+  .welcome-footer{margin-top:54px;color:#858585;font-size:11px;letter-spacing:.08em}
+  .welcome-footer strong{color:#bdbdbd;font-weight:650}
+  @media(max-width:600px){
+    #welcomeScreen{padding:22px}.welcome-mark{width:66px;height:66px;border-radius:19px}
+    .welcome-description{line-height:1.6}.welcome-footer{margin-top:40px}
+  }
+  @media(prefers-reduced-motion:reduce){#welcomeAccess{transition:none}}
+</style>
+
 </head><body>
+
+<section id="welcomeScreen" aria-label="Tela de entrada do sistema">
+  <div class="welcome-content">
+    <div class="welcome-mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48">
+        <rect x="5.5" y="14" width="37" height="27" rx="4"></rect>
+        <path d="M17 14v-3.5A3.5 3.5 0 0 1 20.5 7h7a3.5 3.5 0 0 1 3.5 3.5V14M5.5 24h37M20 24v4h8v-4"></path>
+      </svg>
+    </div>
+    <p class="welcome-eyebrow">Tencel Engenharia</p>
+    <h1 class="welcome-title">Gestão de Carteira <span>Tencel</span></h1>
+    <p class="welcome-description">Acompanhe projetos, programação, execução e indicadores em um único ambiente integrado de gestão.</p>
+    <div class="welcome-divider"></div>
+    <button id="welcomeAccess" type="button">ACESSAR SISTEMA <span aria-hidden="true">→</span></button>
+    <div class="welcome-footer">PLATAFORMA DE GESTÃO OPERACIONAL <strong>•</strong> TENCEL</div>
+  </div>
+</section>
+
 <header><div class="brand-lockup"><img class="brand-logo" src="data:image/png;base64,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" alt="Logo Tencel Engenharia"><div><h1>Gestão de Carteira Tencel</h1><div class="subtitle">Painel integrado de carteira, programação, pendências, execução e metas</div></div></div><div class="header-right"><div id="updated">Aguardando planilha Excel</div><div>Gestão operacional e gerencial</div></div></header>
 <div id="cloudBar" style="max-width:1500px;margin:12px auto 0;padding:10px 16px;background:#fff;border:1px solid #dbe4ee;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px">
  <span><strong id="cloudStatus">Conectando ao banco de dados...</strong><span id="cloudDetail" style="margin-left:8px;color:#68788c">Aguarde o carregamento da carteira.</span></span>
@@ -1641,7 +1719,16 @@ $('exportXlsx').onclick=()=>{
    await refreshAuth(result.session);
    await loadState();
  });
- logoutBtn.addEventListener('click',async()=>{const {error}=await client.auth.signOut();if(error)alert(error.message);});
+ window.__tencelLogoutAdmin=async()=>{
+   if(!client)return;
+   const {error}=await client.auth.signOut({scope:'local'});
+   if(error)throw error;
+   await refreshAuth(null);
+ };
+ logoutBtn.addEventListener('click',async()=>{
+   try{await window.__tencelLogoutAdmin();}
+   catch(error){alert('Não foi possível sair: '+(error?.message||error));}
+ });
  (async()=>{
    try{
      if(!window.supabase?.createClient) throw new Error('A biblioteca do Supabase não carregou. Verifique a internet e recarregue a página.');
@@ -2524,7 +2611,267 @@ main.shell {
 })();
 </script>
 
+
+<script id="welcome-screen-script">
+(function(){
+  const screen=document.getElementById('welcomeScreen');
+  const access=document.getElementById('welcomeAccess');
+  if(!screen||!access)return;
+
+  // Acesso permanece válido por 5 horas, mesmo após atualizar ou fechar o navegador.
+  const SESSION_KEY='tencel_welcome_access_expires_at';
+  const FIVE_HOURS=5*60*60*1000;
+  let expiryTimer=null;
+  let countdownInterval=null;
+  const timerBadge=document.createElement('div');
+  timerBadge.id='tencelSessionTimer';
+  timerBadge.setAttribute('role','timer');
+  timerBadge.setAttribute('aria-live','off');
+  timerBadge.innerHTML='<span class="timer-dot" aria-hidden="true"></span><span class="timer-label">Sessão expira em</span><strong id="tencelSessionCountdown">05:00:00</strong><button type="button" id="tencelEndSession">Encerrar sessão</button>';
+  document.body.appendChild(timerBadge);
+  const countdownLabel=timerBadge.querySelector('#tencelSessionCountdown');
+
+  function updateCountdown(expiresAt){
+    const remaining=Math.max(0,expiresAt-Date.now());
+    const totalSeconds=Math.ceil(remaining/1000);
+    const hours=String(Math.floor(totalSeconds/3600)).padStart(2,'0');
+    const minutes=String(Math.floor((totalSeconds%3600)/60)).padStart(2,'0');
+    const seconds=String(totalSeconds%60).padStart(2,'0');
+    countdownLabel.textContent=hours+':'+minutes+':'+seconds;
+    if(remaining<=0)expireAndRestart();
+  }
+
+  function startCountdown(expiresAt){
+    if(countdownInterval)clearInterval(countdownInterval);
+    timerBadge.style.display='flex';
+    updateCountdown(expiresAt);
+    countdownInterval=setInterval(()=>updateCountdown(expiresAt),1000);
+  }
+
+  function stopCountdown(){
+    if(countdownInterval)clearInterval(countdownInterval);
+    countdownInterval=null;
+    timerBadge.style.display='none';
+  }
+
+  function showSystem(expiresAt){
+    document.body.classList.add('system-entered');
+    screen.style.display='none';
+    if(expiresAt)startCountdown(expiresAt);
+  }
+
+  function showWelcome(){
+    stopCountdown();
+    document.body.classList.remove('system-entered');
+    screen.style.display='flex';
+  }
+
+  function expireAndRestart(){
+    try{localStorage.removeItem(SESSION_KEY);}catch(error){}
+    // Reinicia a aplicação; ao carregar novamente, a tela de entrada será exibida.
+    window.location.reload();
+  }
+
+  async function endSession(){
+    if(expiryTimer)clearTimeout(expiryTimer);
+    expiryTimer=null;
+    stopCountdown();
+    try{localStorage.removeItem(SESSION_KEY);}catch(error){}
+    // Se houver administrador autenticado, encerra também a sessão do Supabase.
+    if(window.__tencelIsAdmin && typeof window.__tencelLogoutAdmin==='function'){
+      try{
+        await window.__tencelLogoutAdmin();
+      }catch(error){
+        alert('Não foi possível sair da conta administradora: '+(error?.message||error));
+        return;
+      }
+    }
+    showWelcome();
+  }
+
+  function scheduleExpiry(expiresAt){
+    if(expiryTimer)clearTimeout(expiryTimer);
+    const remaining=expiresAt-Date.now();
+    if(remaining<=0){expireAndRestart();return;}
+    expiryTimer=setTimeout(expireAndRestart,remaining);
+  }
+
+  function restoreAccess(){
+    let expiresAt=0;
+    try{expiresAt=Number(localStorage.getItem(SESSION_KEY)||0);}catch(error){}
+    if(expiresAt>Date.now()){
+      showSystem(expiresAt);
+      scheduleExpiry(expiresAt);
+      return;
+    }
+    try{localStorage.removeItem(SESSION_KEY);}catch(error){}
+    showWelcome();
+  }
+
+  access.addEventListener('click',function(){
+    const expiresAt=Date.now()+FIVE_HOURS;
+    try{localStorage.setItem(SESSION_KEY,String(expiresAt));}catch(error){}
+    showSystem(expiresAt);
+    scheduleExpiry(expiresAt);
+    window.scrollTo({top:0,behavior:'instant'});
+  });
+
+  timerBadge.querySelector('#tencelEndSession').addEventListener('click',function(event){
+    event.preventDefault();
+    if(window.confirm('Deseja realmente encerrar esta sessão?'))endSession();
+  });
+
+  // Também verifica o prazo ao voltar para a aba ou restaurar uma página suspensa.
+  window.addEventListener('pageshow',function(){
+    let expiresAt=0;
+    try{expiresAt=Number(localStorage.getItem(SESSION_KEY)||0);}catch(error){}
+    if(expiresAt&&expiresAt<=Date.now())expireAndRestart();
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='visible'){
+      let expiresAt=0;
+      try{expiresAt=Number(localStorage.getItem(SESSION_KEY)||0);}catch(error){}
+      if(expiresAt&&expiresAt<=Date.now())expireAndRestart();
+    }
+  });
+
+  restoreAccess();
+})();
+</script>
+
 </body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
