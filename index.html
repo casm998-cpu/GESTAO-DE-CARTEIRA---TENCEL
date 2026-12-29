@@ -46,6 +46,7 @@ td.actions{position:sticky;right:0;background:#fff}
 .status-pend-programacao{background:#123b70!important;color:#fff!important}
 .status-programacao-parcial{background:#f4a340!important;color:#492600!important}
 .status-executado{background:#176b3a!important;color:#fff!important}
+.status-retorno-de-susp{background:#c45a00!important;color:#fff!important}
 .projects-table{min-width:2250px;table-layout:fixed}.projects-table th,.projects-table td{padding:10px 9px;vertical-align:middle;text-align:left}.projects-table th{white-space:normal;line-height:1.25}.projects-table td{white-space:normal}.projects-table th:last-child,.projects-table td:last-child{width:330px;min-width:330px}.projects-table th:last-child{padding-left:16px;padding-right:16px}.projects-table th:nth-child(17),.projects-table td:nth-child(17){width:360px!important;min-width:360px!important;max-width:360px!important}.projects-table th:nth-child(17){text-align:left;white-space:normal;overflow-wrap:anywhere}.projects-table .editcell{box-sizing:border-box;max-width:100%;min-width:0;width:100%;padding:7px 8px}.projects-table td.actions{white-space:nowrap;text-align:center}.projects-table td.computed{text-align:center}.projects-table th:nth-child(1),.projects-table td:nth-child(1){width:130px}.projects-table th:nth-child(2),.projects-table td:nth-child(2){width:145px}.projects-table th:nth-child(3),.projects-table td:nth-child(3){width:115px}.projects-table th:nth-child(4),.projects-table td:nth-child(4){width:70px}.projects-table th:nth-child(5),.projects-table td:nth-child(5){width:230px}.projects-table th:nth-child(6),.projects-table td:nth-child(6){width:140px}.projects-table th:nth-child(7),.projects-table td:nth-child(7){width:95px}.projects-table th:nth-child(8),.projects-table td:nth-child(8){width:190px}.projects-table th:nth-child(9),.projects-table td:nth-child(9){width:125px}.projects-table th:nth-child(10),.projects-table td:nth-child(10){width:90px}.projects-table th:nth-child(11),.projects-table td:nth-child(11){width:110px}.projects-table th:nth-child(12),.projects-table td:nth-child(12){width:75px}.projects-table th:nth-child(13),.projects-table td:nth-child(13){width:130px}.projects-table th:nth-child(14),.projects-table td:nth-child(14){width:115px}.projects-table th:nth-child(15),.projects-table td:nth-child(15){width:115px}.projects-table th:nth-child(16),.projects-table td:nth-child(16){width:145px}.projects-table th:nth-child(17),.projects-table td:nth-child(17){width:85px}
 .projects-table th:nth-child(2),.projects-table td:nth-child(2){min-width:145px;width:145px}
 .projects-table td:nth-child(2) .editcell{min-width:135px;width:135px}
@@ -555,7 +556,7 @@ body:not(.admin-mode) #page-production label.upload{display:none!important}
   <div><label>PRAZO</label><input id="np-deadline" placeholder="Ex.: 30 dias / data"></div>
   <div><label>DATA DE CONCLUSÃO</label><input id="np-doneDate" type="date"></div>
   <div><label>CICLO</label><input id="np-cycle" placeholder="Ex.: JAN-2027"></div>
-  <div><label>SITUAÇÃO *</label><select id="np-status" required><option>EM VIABILIDADE</option><option>PEND PROGRAMAÇÃO</option><option>PROGRAMAÇÃO PARCIAL</option><option>FINALIZAR</option><option>REPROGRAMAR</option><option>SUSPENSO</option><option>EXECUTADO</option><option>CANCELADO</option></select></div>
+  <div><label>SITUAÇÃO *</label><select id="np-status" required><option>EM VIABILIDADE</option><option>PEND PROGRAMAÇÃO</option><option>PROGRAMAÇÃO PARCIAL</option><option>FINALIZAR</option><option>REPROGRAMAR</option><option>SUSPENSO</option><option>RETORNO DE SUSP</option><option>EXECUTADO</option><option>CANCELADO</option></select></div>
   <div><label>FOTOS ANEXADAS?</label><select id="np-photos"><option>NÃO</option><option>SIM</option></select></div>
   <div class="span2"><label>OBSERVAÇÃO / PENDÊNCIA</label><input id="np-obs" placeholder="Descreva informações relevantes"></div>
  </div>
@@ -850,6 +851,7 @@ function statusClass(v){
  const n=norm(v);
  if(n==='CANCELADO')return 'status-cancelado';
  if(n==='SUSPENSO')return 'status-suspenso';
+ if(n==='RETORNO DE SUSP')return 'status-retorno-de-susp';
  if(n==='FINALIZAR')return 'status-finalizar';
  if(n==='EM VIABILIDADE')return 'status-viabilidade';
  if(n==='REPROGRAMAR')return 'status-reprogramar';
@@ -867,7 +869,7 @@ function filtered(){let q=norm($('q').value),doneDate=$('f-doneDate').value,chos
 function group(rows,k){let m={};rows.forEach(r=>{let x=str(get(r,k))||'Não informado';m[x]=(m[x]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
 function stableColor(label){
  const key=norm(label);
- const statusColors={'CANCELADO':'#8b0000','SUSPENSO':'#e5a0a0','FINALIZAR':'#69a9e8','EM VIABILIDADE':'#a986d1','REPROGRAMAR':'#333333','PEND PROGRAMACAO':'#123b70','PROGRAMACAO PARCIAL':'#f4a340','EXECUTADO':'#23834d','VIABILIZADO':'#2c9caa'};
+ const statusColors={'CANCELADO':'#8b0000','SUSPENSO':'#e5a0a0','RETORNO DE SUSP':'#c45a00','FINALIZAR':'#69a9e8','EM VIABILIDADE':'#a986d1','REPROGRAMAR':'#333333','PEND PROGRAMACAO':'#123b70','PROGRAMACAO PARCIAL':'#f4a340','EXECUTADO':'#23834d','VIABILIZADO':'#2c9caa'};
  if(statusColors[key])return statusColors[key];
  const palette=['#2563a6','#2c9caa','#d39a37','#7d79b7','#ca6d62','#4d9b70','#8192a5','#bd83a7','#8da94a','#a88762','#4f7599','#b7a24a'];
  let hash=0;for(let i=0;i<key.length;i++)hash=(hash*31+key.charCodeAt(i))>>>0;
@@ -1249,9 +1251,9 @@ function editableInput(r,k,idx){
  }
  if(k==='photos')return `<select class="editcell" data-row="${idx}" data-key="photos"><option ${norm(val)==='SIM'?'selected':''}>SIM</option><option ${norm(val)==='NAO'?'selected':''}>NÃO</option><option ${!val?'selected':''} value="">—</option></select>`;
   if(k==='status'){
-   const options=['CANCELADO','SUSPENSO','FINALIZAR','EM VIABILIDADE','REPROGRAMAR','PEND PROGRAMAÇÃO','PROGRAMAÇÃO PARCIAL','EXECUTADO'];
+   const options=['CANCELADO','SUSPENSO','RETORNO DE SUSP','FINALIZAR','EM VIABILIDADE','REPROGRAMAR','PEND PROGRAMAÇÃO','PROGRAMAÇÃO PARCIAL','EXECUTADO'];
    const current=val||'';
-   const optionStyles={'CANCELADO':'background:#8b0000;color:#fff','SUSPENSO':'background:#f4a6a6;color:#651515','FINALIZAR':'background:#b9dcff;color:#123b63','EM VIABILIDADE':'background:#d9c2f0;color:#45206b','REPROGRAMAR':'background:#222;color:#fff','PEND PROGRAMAÇÃO':'background:#123b70;color:#fff','PROGRAMAÇÃO PARCIAL':'background:#f4a340;color:#492600','EXECUTADO':'background:#176b3a;color:#fff'};
+   const optionStyles={'CANCELADO':'background:#8b0000;color:#fff','SUSPENSO':'background:#f4a6a6;color:#651515','RETORNO DE SUSP':'background:#c45a00;color:#fff','FINALIZAR':'background:#b9dcff;color:#123b63','EM VIABILIDADE':'background:#d9c2f0;color:#45206b','REPROGRAMAR':'background:#222;color:#fff','PEND PROGRAMAÇÃO':'background:#123b70;color:#fff','PROGRAMAÇÃO PARCIAL':'background:#f4a340;color:#492600','EXECUTADO':'background:#176b3a;color:#fff'};
    return `<select class="editcell status-cell ${statusClass(current)}" data-row="${idx}" data-key="status"><option value="">Selecione</option>${options.map(x=>`<option style="${optionStyles[x]||''}" ${norm(current)===norm(x)?'selected':''}>${x}</option>`).join('')}${current&&!options.some(x=>norm(x)===norm(current))?`<option selected>${esc(current)}</option>`:''}</select>`;
   }
   if(k==='year')return `<input class="editcell year-cell" type="number" min="2000" max="2100" data-row="${idx}" data-key="year" value="${esc(val|| (dateVal(get(r,'reg'))?dateVal(get(r,'reg')).getFullYear():'') )}">`;
@@ -2740,6 +2742,227 @@ main.shell {
 </script>
 
 </body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
